@@ -35,14 +35,14 @@ export interface Photo {
 export const IMAGES = {
   hero: {
     src: hero,
-    alt: '新竹青草湖湖面與環湖山景',
+    alt: 'Green Grass Lake 青草湖 - Main view in Hsinchu City, Taiwan 新竹市東區湖面與環湖山景',
     credit: 'lienyuan lee',
     license: 'CC BY 3.0',
     source: 'https://commons.wikimedia.org/wiki/File:青草湖_Qingcao_Lake_-_panoramio.jpg',
   },
   panorama: {
     src: panorama,
-    alt: '青草湖湖面全景與周邊綠意',
+    alt: 'Green Grass Lake 青草湖 - 湖面全景與周邊綠意',
     credit: 'lienyuan lee',
     license: 'CC BY 3.0',
     source: 'https://commons.wikimedia.org/wiki/File:青草湖_Qingcao_Lake_-_panoramio_(1).jpg',
@@ -56,7 +56,7 @@ export const IMAGES = {
   },
   yingyueBridge: {
     src: yingyueBridge,
-    alt: '新竹青草湖映月橋橫跨湖面',
+    alt: 'Yingyue Bridge 映月橋 near Qingcao Lake 青草湖 - 橫跨湖面的主要地標',
     credit: '創造未來，迎接康莊',
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:映月橋.jpg',
@@ -70,28 +70,28 @@ export const IMAGES = {
   },
   yufeiIsland: {
     src: yufeiIsland,
-    alt: '青草湖於飛島與環湖步道',
+    alt: 'Yufei Island 於飛島 near Qingcao Lake 青草湖 - 湖中小島與環湖步道',
     credit: '創造未來，迎接康莊',
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Yu-Fei_island_in_Green_Grass_Lake（Taiwan）.jpg',
   },
   fenghuangBridge: {
     src: fenghuangBridge,
-    alt: '青草湖鳳凰橋',
+    alt: 'Fenghuang Bridge 鳳凰橋 near Qingcao Lake 青草湖',
     credit: '弧微分',
     license: 'CC BY-SA 3.0',
     source: 'https://commons.wikimedia.org/wiki/File:Phoenix_Bridge（凤凰桥）in_Green_Grass_Lake（Taiwan）.png',
   },
   lingyinTemple: {
     src: lingyinTemple,
-    alt: '青草湖畔靈隱寺',
+    alt: 'Lingyin Temple 靈隱寺 near Green Grass Lake 青草湖',
     credit: 'lienyuan lee',
     license: 'CC BY 3.0',
     source: 'https://commons.wikimedia.org/wiki/File:青草湖靈隱寺_Lingyin_Monastery_at_Qingcao_Lake_-_panoramio.jpg',
   },
   lake2022: {
     src: lake2022,
-    alt: '2022 年新竹市東區青草湖景色',
+    alt: 'Green Grass Lake 青草湖 2022 - East District, Hsinchu City, Taiwan 新竹市東區湖景',
     credit: 'Taiwankengo',
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:2022_Green_Grass_Lake_in_East_District,_Hsinchu_City.jpg',
@@ -126,7 +126,7 @@ export const IMAGES = {
   },
   panorama2022: {
     src: panorama2022,
-    alt: '青草湖湖面、映月橋與水域遊憩中心全景',
+    alt: 'Green Grass Lake 青草湖全景 - 湖面、映月橋與水域遊憩中心',
     credit: 'Taiwankengo',
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:2022_Green_Grass_Lake_in_East_District,_Hsinchu_City_ii.jpg',

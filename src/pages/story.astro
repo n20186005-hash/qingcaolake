@@ -1,0 +1,153 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import SourceList from '../components/SourceList.astro';
+import Photo from '../components/Photo.astro';
+import { TIMELINE, LEGENDS, SPECIES, SPECIES_NOTE, ECOLOGY_SCIENCE } from '../data/story';
+import { SOURCES, SITE } from '../data/site';
+import { ENTITY, ATTRACTION_ENTITY_ID, ORGANIZATION_ENTITY_ID } from '../data/entity';
+
+const certaintyClass: Record<string, string> = {
+  文獻記載: 'chip chip--doc',
+  命名典故: 'chip chip--witness',
+  地方流傳: 'chip chip--legend',
+};
+
+const storySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '青草湖的故事：從草澤、水庫到城市湖泊',
+  description:
+    '青草湖（Green Grass Lake）的歷史沿革、地名典故、地方記憶與湖泊生態科普，並標示文獻記載與地方流傳的差異。',
+  about: { '@id': ATTRACTION_ENTITY_ID },
+  mainEntityOfPage: new URL('/story/', SITE.url).href,
+  inLanguage: 'zh-Hant-TW',
+  isAccessibleForFree: true,
+  publisher: { '@id': ORGANIZATION_ENTITY_ID },
+  dateModified: ENTITY.rating.checkedAt,
+};
+---
+<ContentPage
+  title="青草湖的故事｜歷史沿革、地名典故與湖泊生態科普"
+  h1="青草湖的故事：從草澤、水庫到城市湖泊"
+  description="青草湖（Green Grass Lake）的歷史沿革、地名由來、鳳凰橋與《難忘的鳳凰橋》的地方記憶、於飛島命名典故，以及水庫淤積、優養化、外來種等湖泊生態科普。文獻記載與地方流傳分開標示。"
+  path="/story/"
+  ogImage="old"
+  intro="青草湖不是一座天生的湖。它先是一片草澤，後來被人為築壩變成水庫，最後又轉型成城市旁的親水場域。理解這三段變化，才看得懂今天湖畔的每一座橋與每一塊碑。"
+  crumbs={[{ label: '青草湖的故事' }]}
+  jsonld={[storySchema]}
+>
+  <p class="lead">
+    很多遊客以為青草湖自古就是一片湖，但它的身世其實是一座「水庫」。
+    這一頁分成三部分：歷史沿革、地方記憶與傳說、以及湖泊生態科普。
+    凡是無法確定的說法，我們會明確標示為「地方流傳」，不會把它寫成史實。
+  </p>
+
+  <h2 id="timeline">歷史沿革：一座湖的三段身世</h2>
+  <ol class="timeline">
+    {TIMELINE.map((entry) => (
+      <li>
+        <time>{entry.period}</time>
+        <strong>{entry.title}</strong>
+        <p>{entry.text}</p>
+        {entry.sourceKey && (
+          <span class="sources__meta">
+            來源：<a href={SOURCES[entry.sourceKey].url} rel="nofollow noopener" target="_blank">
+              {SOURCES[entry.sourceKey].label}
+            </a>
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  <Photo name="old" caption="湖畔留存的舊設施與水利痕跡，是理解青草湖身世的線索" />
+
+  <h2 id="legends">地方記憶與傳說</h2>
+  <p>
+    以下幾則與青草湖有關的說法，有的見於文獻，有的來自地方長輩的口述。
+    我們把「確定的程度」標在標題旁，方便你判斷該把它當成歷史，還是當成故事。
+  </p>
+  <div class="legend-grid">
+    {LEGENDS.map((legend) => (
+      <article class="legend">
+        <p class="legend__tag">
+          <span class={certaintyClass[legend.certainty] ?? 'chip'}>{legend.certainty}</span>
+        </p>
+        <h3>{legend.title}</h3>
+        <p>{legend.text}</p>
+        {legend.sourceKey && (
+          <span class="sources__meta">
+            參考：<a href={SOURCES[legend.sourceKey].url} rel="nofollow noopener" target="_blank">
+              {SOURCES[legend.sourceKey].label}
+            </a>
+          </span>
+        )}
+      </article>
+    ))}
+  </div>
+
+  <h2 id="ecology">湖裡住著誰：生態觀察名錄</h2>
+  <p>
+    青草湖的觀察重點是「水鳥」。湖面不深、岸邊有水草，加上冬季候鳥南下，
+    讓這裡成為新竹市區最容易觀察水鳥的地點之一。
+  </p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col">類群</th>
+          <th scope="col">常見種類</th>
+          <th scope="col">觀察重點</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SPECIES.map((item) => (
+          <tr>
+            <th scope="row">{item.group}</th>
+            <td>{item.species}</td>
+            <td>{item.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="sources__meta">{SPECIES_NOTE}</p>
+
+  <div class="callout">
+    <strong>觀察禮儀：</strong>保持距離、不餵食、不播放鳥音、不為拍照驚飛水鳥。
+    繁殖期（春夏季）尤其重要，驚擾一次可能讓整巢繁殖失敗。
+  </div>
+
+  <h2 id="science">湖泊科普：為什麼青草湖會變成現在這樣</h2>
+  <p>
+    湖泊不是靜止的風景，而是一個不斷變化的系統。以下六個觀念，
+    可以解釋你在青草湖看到的淤積、水色、風勢與鳥況。
+  </p>
+  <div class="science-grid">
+    {ECOLOGY_SCIENCE.map((item) => (
+      <article class="science">
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="why-matters">為什麼要理解這些</h2>
+  <p>
+    當你知道青草湖是一座「會淤積的水庫」，就會理解清淤為什麼重要；
+    當你知道水色變綠是優養化的訊號，就會理解為什麼不能餵魚；
+    當你知道枯水期的泥灘是水鳥的餐桌，就會理解「水位低」不一定是壞事。
+    科普的價值不在記住名詞，而在讓每一次造訪都更有判斷力。
+  </p>
+
+  <SourceList
+    keys={['taiwan-culture-memory-lake', 'taiwan-tourism-spotlight', 'hsinchu-tourism-lake']}
+    note="歷史與地方記憶涉及多種說法，本站以官方文獻與地方史料為主，無法確認者一律標示為地方流傳。"
+  />
+  <SourcesSection
+    title="歷史與生態內容的資料來源"
+    keys={['taiwan-culture-memory-lake', 'taiwan-water-resources', 'hsinchu-culture', 'taiwan-biodiversity', 'taiwan-tourism-spotlight']}
+    showRatingSource={false}
+  />
+</ContentPage>

@@ -3,11 +3,12 @@ import ContentPage from '../layouts/ContentPage.astro';
 import QuickFacts from '../components/QuickFacts.astro';
 import Photo from '../components/Photo.astro';
 import SourceList from '../components/SourceList.astro';
+import SourcesSection from '../components/SourcesSection.astro';
 ---
 <ContentPage
   title="第一次來青草湖攻略｜怎麼玩、要多久、好玩嗎？"
   h1="第一次來青草湖：怎麼玩、要多久、好不好玩"
-  description="第一次到新竹青草湖的完整攻略：停車、環湖時間、適合誰、必看地標與最容易踩到的雷，一次看懂。"
+  description="第一次到新竹青草湖（Green Grass Lake）的完整攻略：停車、環湖時間、適合誰、必看地標與最容易踩到的雷，一次看懂。"
   path="/guide/"
   ogImage="panorama"
   intro="青草湖是新竹市區旁最容易親近的湖泊景點。免門票、全日開放、環湖一圈約 1.5 小時。這篇幫你判斷值不值得來、要留多少時間，以及第一次來最該注意什麼。"
@@ -59,4 +60,6 @@ import SourceList from '../components/SourceList.astro';
   </ul>
 
   <SourceList keys={['hsinchu-tourism-lake', 'hsinchu-tourism-water', 'hsinchu-city-parking']} />
+
+  <SourcesSection title="本篇攻略的資料來源" />
 </ContentPage>

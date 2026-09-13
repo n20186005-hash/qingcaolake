@@ -9,50 +9,49 @@ import RouteCard from '../components/RouteCard.astro';
 import LakeMap from '../components/LakeMap.astro';
 import Faq from '../components/Faq.astro';
 import PageGallery from '../components/PageGallery.astro';
+import GoogleRating from '../components/GoogleRating.astro';
+import EntitySections from '../components/EntitySections.astro';
+import SourcesSection from '../components/SourcesSection.astro';
 import { IMAGES } from '../data/images';
 import { HOME_ATTRACTIONS } from '../data/places';
 import { ROUTES, INTENTS } from '../data/routes';
 import { WATER_PRICES } from '../data/facts';
 import { FAQ } from '../data/faq';
-import { GOOGLE_MAPS, SITE } from '../data/site';
+import { SITE } from '../data/site';
+import { ENTITY, formatNumber } from '../data/entity';
+import { SEASONS } from '../data/seasonal';
+import { AUDIENCE_PLANS } from '../data/audiences';
 
 const heroImg = IMAGES.hero;
 
 // 首頁 6 張景點卡
 const homeAttractions = HOME_ATTRACTIONS;
-// TouristAttraction schema：把青草湖描述為文章實體，而非本站擁有的場所
-const attractionSchema = {
+
+// TouristAttraction 實體由 BaseHead 全站輸出（@id: #attraction）；
+// 此處補充周邊地標的 ItemList，強化「青草湖 → 周邊地標」的實體關聯。
+const landmarksSchema = {
   '@context': 'https://schema.org',
-  '@type': 'TouristAttraction',
-  name: '青草湖',
-  alternateName: SITE.altNames,
-  description:
-    '新竹市東區的湖泊景點，設有環湖步道、映月橋、於飛島、鳳凰橋與水域遊憩活動，適合親子、情侶與長者的半日遊。',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: '新竹市東區',
-    addressRegion: '新竹市',
-    addressCountry: 'TW',
-    streetAddress: '明湖路 1075 巷 82 號',
-  },
-  isAccessibleForFree: true,
-  publicAccess: true,
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 24.7749348,
-    longitude: 120.9709015,
-  },
-  sameAs: [GOOGLE_MAPS.placeUrl],
-  touristType: ['家庭親子', '情侶', '長者', '攝影'],
-  image: new URL('/favicon.svg', SITE.url).href,
+  '@type': 'ItemList',
+  name: `Landmarks around ${ENTITY.fullName}（青草湖周邊地標）`,
+  itemListElement: HOME_ATTRACTIONS.map((place, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'TouristAttraction',
+      name: place.name,
+      alternateName: place.nameEn,
+      url: new URL(place.href, SITE.url).href,
+      containedInPlace: { '@id': `${SITE.url}/#attraction` },
+    },
+  })),
 };
 ---
 <Base
-  title="青草湖旅遊指南｜停車、環湖步道、天鵝船與新竹半日遊"
-  description="整理新竹青草湖開放時間、停車收費、交通方式、環湖步道、映月橋、於飛島、天鵝船、SUP 及親子半日遊路線。"
+  title="青草湖旅遊指南｜Green Grass Lake 天氣、停車、環湖步道與路線規劃"
+  description="Green Grass Lake（青草湖）位於新竹市東區，公共湖區免門票、全日開放。整理即時天氣與一週預報、停車收費、交通方式、環湖步道、季節攻略、訪客服務、天鵝船與 SUP 價格，以及半日、全日與按人群定制路線。"
   path="/"
   ogImage="hero"
-  jsonld={[attractionSchema]}
+  jsonld={[landmarksSchema]}
 >
   <!-- 1. Hero -->
   <section class="hero" style="padding:0">
@@ -75,13 +74,21 @@ const attractionSchema = {
         <p class="eyebrow">新竹 · 青草湖 Green Grass Lake</p>
         <h1>新竹青草湖旅遊指南</h1>
         <p class="lead">
-          整理青草湖停車、交通、環湖步道、映月橋、於飛島、天鵝船、SUP 與半日遊路線。
-          第一次來也能快速知道怎麼走、停哪裡、玩多久。
+          整理青草湖的天氣、停車、交通、環湖步道、映月橋、於飛島、天鵝船、SUP 與路線規劃。
+          第一次來也能快速知道怎麼走、停哪裡、玩多久、什麼季節最合適。
+        </p>
+        <p class="hero__score">
+          <span class="hero__score-star" aria-hidden="true">★</span>
+          <strong>{ENTITY.rating.value}</strong>
+          <span class="hero__score-out">／{ENTITY.rating.bestRating}</span>
+          <a href={ENTITY.rating.sourceUrl} rel="nofollow noopener" target="_blank">
+            Google {formatNumber(ENTITY.rating.reviewCount)} 則評論
+          </a>
         </p>
         <div class="hero__cta">
           <a class="btn" href="/map/">查看環湖地圖</a>
           <a class="btn btn--ghost" href="/parking/">查詢停車資訊</a>
-          <a class="btn btn--ghost" href="/routes/half-day/">選擇遊玩路線</a>
+          <a class="btn btn--ghost" href="/routes/">選擇遊玩路線</a>
         </div>
       </div>
     </div>
@@ -96,13 +103,37 @@ const attractionSchema = {
         <p>青草湖，又稱 Qingcao Lake、Qing Cao Lake，官方英文旅遊資料常使用 Green Grass Lake。以下為出發前最常需要的資訊。</p>
       </div>
       <QuickFacts />
+      <div class="hero-rating-wrap">
+        <GoogleRating />
+      </div>
     </div>
   </section>
 
-  <!-- 3. 即時天氣 -->
+  <!-- 3. 即時天氣與多日預報（伺服器端取得並快取） -->
   <section class="section--alt" id="weather">
     <div class="container">
-      <WeatherCard />
+      <WeatherCard server:defer>
+        <div slot="fallback" class="weather-card">
+          <div class="weather-loading">
+            <span class="weather-loading-dot" aria-hidden="true"></span>
+            正在取得湖區天氣與未來一週預報…
+          </div>
+        </div>
+      </WeatherCard>
+    </div>
+  </section>
+
+  <!-- 3.5 景點實體語義（單景點 SEO 實體綁定） -->
+  <section id="entity">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Green Grass Lake · 青草湖</p>
+        <h2 style="margin-top:0">Green Grass Lake（青草湖）實體資訊</h2>
+        <p>以下整理青草湖的官方名稱、別名、地理位置、周邊地標與歷史背景，並標註每一項資訊的來源。</p>
+      </div>
+      <div class="prose">
+        <EntitySections />
+      </div>
     </div>
   </section>
 
@@ -152,7 +183,47 @@ const attractionSchema = {
       <div class="grid grid--3">
         {ROUTES.map((r) => <RouteCard route={r} />)}
       </div>
-      <p class="center mt-lg"><a class="btn" href="/routes/half-day/">看完整路線說明 ›</a></p>
+      <p class="center mt-lg"><a class="btn" href="/routes/">路線總覽與選擇器 ›</a></p>
+
+      <div class="section-head" style="margin-top:3.5em">
+        <p class="eyebrow">按人群挑</p>
+        <h3>親子、攝影、低體力，三條不同節奏的路線</h3>
+      </div>
+      <div class="topic-grid">
+        {AUDIENCE_PLANS.map((plan) => (
+          <a class="topic" href={`/routes/by-audience/#${plan.id}`}>
+            <b>{plan.name}</b>
+            <span>{plan.forWho}</span>
+            <i>{plan.duration} · {plan.distance} ›</i>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6.5 季節策略摘要 -->
+  <section id="seasonal">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">看季節再排日期</p>
+        <h2>青草湖四季：什麼時候來最合適？</h2>
+        <p>風勢決定能不能拍到倒影，水位決定岸邊能不能走，季節決定你會不會遇到候鳥或雷雨。</p>
+      </div>
+      <div class="season-grid">
+        {SEASONS.map((season) => (
+          <article class="season-card">
+            <div class="season-card__head">
+              <h3>{season.name}</h3>
+              <span>{season.months}</span>
+            </div>
+            <p class="season-card__headline">{season.headline}</p>
+            <p>{season.bestFor}</p>
+          </article>
+        ))}
+      </div>
+      <p class="center mt-lg">
+        <a class="btn btn--ghost" href="/seasonal/">看完整季節策略表（氣象 × 水況 × 生態）›</a>
+      </p>
     </div>
   </section>
 
@@ -225,6 +296,34 @@ const attractionSchema = {
     </div>
   </section>
 
+  <!-- 7.5 更多主題 -->
+  <section class="section--alt" id="topics">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">出發前後都用得到</p>
+        <h2>訪客服務、故事與責任</h2>
+        <p>除了怎麼玩，這些資訊同樣影響行程品質：哪裡補給、這座湖的來歷，以及怎麼玩才不傷害它。</p>
+      </div>
+      <div class="topic-grid">
+        <a class="topic" href="/facilities/">
+          <b>訪客服務與周邊設施</b>
+          <span>洗手間與無障礙、停車、餐飲與住宿類型、商超補給、加油與充電、醫藥與通訊。只說明類型與判斷方式，不推薦特定店家。</span>
+          <i>查看 8 類服務 ›</i>
+        </a>
+        <a class="topic" href="/story/">
+          <b>青草湖的故事</b>
+          <span>從草澤、水庫到城市湖泊的歷史沿革，鳳凰橋的地方記憶、於飛島的命名典故，以及湖泊生態科普。</span>
+          <i>讀歷史與傳說 ›</i>
+        </a>
+        <a class="topic" href="/stewardship/">
+          <b>科普與訪客責任</b>
+          <span>水域安全、生態觀察禮儀、無痕原則的湖泊版，以及承載力為什麼讓假日體驗變差。</span>
+          <i>看責任指南 ›</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- 8. 常見問題 -->
   <section id="faq">
     <div class="container narrow">
@@ -244,6 +343,13 @@ const attractionSchema = {
         湖區為公共開放空間。水上活動可能因天候、水位、活動或維護暫停，
         出發前請查看經營單位最新公告。
       </p>
+    </div>
+  </section>
+
+  <!-- 資料來源與可信度（E-E-A-T） -->
+  <section>
+    <div class="container">
+      <SourcesSection />
     </div>
   </section>
 </Base>

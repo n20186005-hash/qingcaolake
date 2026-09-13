@@ -1,12 +1,13 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
 import SourceList from '../components/SourceList.astro';
+import SourcesSection from '../components/SourcesSection.astro';
 import { WATER_HOURS, LAKE } from '../data/facts';
 ---
 <ContentPage
   title="青草湖開放時間與門票｜湖區免費、水上活動另有時段"
   h1="青草湖開放時間與門票"
-  description="青草湖公共湖區全日開放、免門票；水域遊憩活動另有營業時間，固定星期二休息。完整時段與注意事項一次看懂。"
+  description="青草湖（Green Grass Lake）公共湖區全日開放、免門票；水域遊憩活動另有營業時間，固定星期二休息。完整時段與注意事項一次看懂。"
   path="/opening-hours/"
   ogImage="view"
   intro="重點先講：青草湖公共湖區免門票、全日開放；會有營業時間的是「水上活動」，不是整個湖區。兩者常被混為一談。"
@@ -51,4 +52,6 @@ import { WATER_HOURS, LAKE } from '../data/facts';
   </ul>
 
   <SourceList keys={['hsinchu-tourism-lake', 'hsinchu-tourism-water']} />
+
+  <SourcesSection title="開放時間與門票的資料來源" />
 </ContentPage>

@@ -1,5 +1,12 @@
 ---
 import { SITE } from '../data/site';
+import {
+  ENTITY,
+  buildAttractionSchema,
+  WEBSITE_ENTITY_ID,
+  ORGANIZATION_ENTITY_ID,
+  ATTRACTION_ENTITY_ID,
+} from '../data/entity';
 import { getImage } from 'astro:assets';
 import { IMAGES } from '../data/images';
 
@@ -11,7 +18,7 @@ interface Props {
   /** OG 圖片 key，預設用 hero */
   ogImage?: keyof typeof IMAGES;
   type?: 'website' | 'article';
-  /** 額外 JSON-LD 物件（會與預設的 WebSite/Organization 併入） */
+  /** 額外 JSON-LD 物件（會與預設的 WebSite/Organization/TouristAttraction 併入） */
   jsonld?: object[];
   noindex?: boolean;
 }
@@ -37,28 +44,50 @@ const og = await getImage({
 });
 const ogUrl = new URL(og.src, SITE.url).href;
 
+// 實體固定圖片：讓 Google 在任何頁面都能取得同一個 TouristAttraction 圖片節點
+const entityImage = await getImage({
+  src: IMAGES.hero.src,
+  width: 1200,
+  height: 630,
+  format: 'jpg',
+});
+const entityImageUrl = new URL(entityImage.src, SITE.url).href;
+
+const logoUrl = new URL('/favicon.svg', SITE.url).href;
+
 // 全站共用結構化資料
 const baseJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ENTITY_ID,
     name: SITE.name,
     alternateName: SITE.nameEn,
     url: SITE.url,
     inLanguage: 'zh-Hant-TW',
     description: SITE.description,
+    publisher: { '@id': ORGANIZATION_ENTITY_ID },
+    about: { '@id': ATTRACTION_ENTITY_ID },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ENTITY_ID,
     name: SITE.name,
     alternateName: SITE.nameEn,
     url: SITE.url,
     email: SITE.email,
     description:
       '獨立經營的新竹青草湖遊客資訊網站，提供交通、停車、環湖步道、水上活動與路線指南。並非官方單位。',
-    logo: new URL('/favicon.svg', SITE.url).href,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE.url}/#logo`,
+      url: logoUrl,
+      contentUrl: logoUrl,
+    },
   },
+  // 景點地理實體（Knowledge Graph 錨定）
+  buildAttractionSchema(entityImageUrl),
   ...jsonld,
 ];
 ---
@@ -67,11 +96,19 @@ const baseJsonLd = [
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{noindex
+  ? <meta name="robots" content="noindex, nofollow" />
+  : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
 
 <meta name="theme-color" content="#1f5c4d" />
 <meta name="author" content={SITE.name} />
 <meta name="generator" content={Astro.generator} />
+
+<!-- 地理實體定位（Google 明確認定站點對應的地理實體） -->
+<meta name="geo.region" content={ENTITY.countryCode} />
+<meta name="geo.placename" content={`${ENTITY.region}, ${ENTITY.country}`} />
+<meta name="geo.position" content={`${ENTITY.latitude};${ENTITY.longitude}`} />
+<meta name="ICBM" content={`${ENTITY.latitude}, ${ENTITY.longitude}`} />
 
 <!-- hreflang：單一台灣繁中版本 -->
 <link rel="alternate" hreflang="zh-Hant-TW" href={canonical} />
@@ -87,17 +124,26 @@ const baseJsonLd = [
 <meta property="og:image" content={ogUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={IMAGES[ogImage].alt} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogUrl} />
+<meta name="twitter:image:alt" content={IMAGES[ogImage].alt} />
 
 <!-- Icons -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content={SITE.name} />
 
 <link rel="preconnect" href={SITE.url} />
 

@@ -1,0 +1,113 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import SourceList from '../components/SourceList.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import { FACILITIES, NEUTRALITY_NOTE, NEUTRAL_PRACTICE } from '../data/facilities';
+import { ENTITY } from '../data/entity';
+
+const preTripChecklist = [
+  { label: '洗手間', note: '先確認最近的公廁位置，環湖中段選擇較少。' },
+  { label: '飲水', note: '每人至少 500—1000 ml，夏天再增加。' },
+  { label: '雨具', note: '湖區風大，輕便雨衣比折傘實用。' },
+  { label: '防蚊與防曬', note: '夏季必備，冬季也要防風。' },
+  { label: '停車', note: '假日建議上午 10 點前抵達。' },
+  { label: '油量與電量', note: '加油與充電請在市區完成。' },
+  { label: '現金與行動支付', note: '兩者都帶著最保險。' },
+  { label: '緊急聯絡', note: '把 110／119 與同行者電話存好。' },
+];
+---
+<ContentPage
+  title="青草湖訪客服務與周邊設施｜洗手間、餐飲、住宿、加油充電整理"
+  h1="訪客服務與周邊設施"
+  description="青草湖（Green Grass Lake）訪客服務整理：洗手間與無障礙設施、停車、餐飲與住宿類型、商超補給、加油與電動車充電、醫藥與通訊。只說明類型與判斷方式，不推薦特定店家。"
+  path="/facilities/"
+  ogImage="classicView"
+  intro="這一頁回答出發前最實際的問題：哪裡上廁所、車停哪、吃的喝的在哪一帶、要不要先加油或充電。我們只整理「類型」與「怎麼判斷」，不推薦任何特定店家。"
+  crumbs={[{ label: '訪客服務' }]}
+>
+  <div class="callout">
+    <strong>中立原則：</strong>{NEUTRALITY_NOTE}
+  </div>
+
+  <p class="lead">
+    青草湖的遊憩範圍不大，但「補給」分散在湖區、周邊道路與新竹市區三個層次。
+    先分清楚你要的東西在哪一層，就不會發生「走了半圈才發現沒有廁所」這種事。
+  </p>
+
+  <h2 id="overview">八類服務，一次看懂</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col">項目</th>
+          <th scope="col">大概在哪裡</th>
+          <th scope="col">有沒有可預期</th>
+        </tr>
+      </thead>
+      <tbody>
+        {FACILITIES.map((item) => (
+          <tr>
+            <th scope="row"><a href={`#${item.id}`}>{item.icon} {item.name}</a></th>
+            <td>{item.proximity}</td>
+            <td>{item.types.length} 種類型</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="checklist">出發前 10 分鐘檢查清單</h2>
+  <ul>
+    {preTripChecklist.map((item) => (
+      <li><strong>{item.label}</strong>：{item.note}</li>
+    ))}
+  </ul>
+
+  <h2 id="detail">各類服務與判斷方式</h2>
+  <div class="facility-grid">
+    {FACILITIES.map((item) => (
+      <section class="facility" id={item.id}>
+        <div class="facility__head">
+          <span aria-hidden="true">{item.icon}</span>
+          <h3>{item.name}</h3>
+        </div>
+        <span class="facility__proximity">{item.proximity}</span>
+        <ul class="facility__list">
+          {item.types.map((type) => <li>{type}</li>)}
+        </ul>
+        <p class="facility__judge">{item.howToJudge}</p>
+        <ul class="facility__tips">
+          {item.tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <h2 id="neutral">我們如何保持中立</h2>
+  <p>
+    景點指南很容易變成推薦清單，但那會讓內容失去可信度，也會誤導讀者。
+    以下是本站的具體做法：
+  </p>
+  <ul>
+    {NEUTRAL_PRACTICE.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2 id="emergency">緊急狀況怎麼處理</h2>
+  <ul>
+    <li><strong>報案與救護</strong>：撥打 110（警察）或 119（消防與救護）。</li>
+    <li>
+      <strong>說清楚位置</strong>：直接說「青草湖」加上現場地標（停車場、水域遊憩中心、映月橋、於飛島、鳳凰橋），
+      或提供 Plus Code <code>{ENTITY.plusCode}</code>。
+    </li>
+    <li><strong>水域事故</strong>：不要貿然下水救人，先通報並利用現場救生設備，等待專業人員到達。</li>
+    <li><strong>中暑與失溫</strong>：先移到樹蔭或室內、補充水分並保暖，狀況未改善立即送醫。</li>
+  </ul>
+
+  <div class="callout">
+    停車費率、公廁開放狀況、店家營業時間與充電樁規格都屬易變資訊，
+    本站不逐一追蹤；請以現場告示與地圖服務的即時資訊為準。若你發現我們的描述與現況不同，歡迎來信勘誤。
+  </div>
+
+  <SourceList keys={['hsinchu-city-parking', 'hsinchu-tourism-lake', 'taiwan-tourism-eng']} />
+  <SourcesSection title="訪客服務資訊的資料來源" keys={['hsinchu-city-parking', 'hsinchu-tourism-lake', 'taiwan-tourism-safety']} />
+</ContentPage>

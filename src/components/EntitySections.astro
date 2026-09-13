@@ -1,0 +1,132 @@
+---
+// 景點實體語義區塊：About / Location / Landmarks / History
+// 依「單景點 SEO 實體綁定配置」模板，把域名含義（Qingcao Lake）
+// 與官方全稱（Green Grass Lake）在語義層面等同。
+import { ENTITY, GEO_BREADCRUMB, formatNumber } from '../data/entity';
+import { HOME_ATTRACTIONS } from '../data/places';
+
+const rating = ENTITY.rating;
+---
+
+<div class="entity-content">
+  <!-- H2：About（首段等位聲明） -->
+  <h2 id="about">About {ENTITY.fullName}（關於青草湖）</h2>
+  <p>
+    Welcome to <strong>{ENTITY.fullName}</strong>, widely recognized as the central
+    <strong>{ENTITY.shortName}</strong>. Located in the heart of {ENTITY.locality},
+    {ENTITY.region}, {ENTITY.country}, this destination serves as a primary hub for travelers
+    visiting the region.
+  </p>
+  <p>
+    青草湖（{ENTITY.fullName}），又稱 {ENTITY.shortName}、Qing Cao Lake，位於
+    {ENTITY.countryLocal}{ENTITY.regionLocal}{ENTITY.localityLocal}，官方英文旅遊資料常使用
+    Green Grass Lake。它是新竹市區旁最容易親近的湖泊景點，公共湖區全日開放、免門票，
+    並設有環湖步道、映月橋、於飛島、鳳凰橋與水域遊憩中心，適合親子、情侶與長者的半日遊。
+  </p>
+
+  <!-- 地理麵包屑與歸屬層級 -->
+  <nav class="geo-breadcrumb" aria-label="地理歸屬層級">
+    {GEO_BREADCRUMB.map((item, index) => (
+      <>
+        <span class:list={['geo-breadcrumb__item', index === GEO_BREADCRUMB.length - 1 && 'is-last']}>{item}</span>
+        {index < GEO_BREADCRUMB.length - 1 && <span class="geo-breadcrumb__sep" aria-hidden="true">›</span>}
+      </>
+    ))}
+  </nav>
+
+  <dl class="entity-facts">
+    <div><dt>官方英文全稱</dt><dd>{ENTITY.fullName}</dd></div>
+    <div><dt>域名對應名稱</dt><dd>{ENTITY.shortName}</dd></div>
+    <div><dt>地址</dt><dd>{ENTITY.regionLocal}{ENTITY.localityLocal}·{ENTITY.streetAddress}（{ENTITY.postalCode}）</dd></div>
+    <div><dt>Plus Code</dt><dd>{ENTITY.plusCode}</dd></div>
+    <div><dt>座標</dt><dd>{ENTITY.latitude}, {ENTITY.longitude}</dd></div>
+    <div>
+      <dt>Google 評分</dt>
+      <dd>
+        {rating.value}／{rating.bestRating}
+        <small>（{formatNumber(rating.reviewCount)} 則評論，查詢日期 {rating.checkedAt.replace(/-/g, '/')}）</small>
+      </dd>
+    </div>
+  </dl>
+
+  <!-- H2：Location & How to Visit -->
+  <h2 id="location">Location &amp; How to Visit {ENTITY.shortName} in {ENTITY.region}</h2>
+  <p>
+    {ENTITY.fullName} is located in {ENTITY.locality}, {ENTITY.region}, {ENTITY.country}
+    （{ENTITY.countryLocal}{ENTITY.regionLocal}{ENTITY.localityLocal}），地址為
+    {ENTITY.streetAddress}，郵遞區號 {ENTITY.postalCode}，Plus Code 為 {ENTITY.plusCode}。
+    開車前來可利用湖區旁的青草湖停車場，停好車步行約 5—8 分鐘即可抵達映月橋一帶；
+    也可搭乘市區公車或 YouBike 前往。
+  </p>
+  <p>
+    交通與停車細節請見<a href="/transport/">青草湖交通方式</a>與<a href="/parking/">停車場指南</a>，
+    完整動線可參考<a href="/map/">環湖導覽地圖</a>。
+  </p>
+
+  <div class="google-map-embed">
+    <iframe
+      src={ENTITY.mapsEmbedSrc}
+      width="600"
+      height="450"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      title={`${ENTITY.fullName} ${ENTITY.localName} Google Maps 地圖`}
+    ></iframe>
+  </div>
+  <p class="mt-lg">
+    <a class="btn" href={ENTITY.mapsShareUrl} rel="noopener" target="_blank">
+      在 Google Maps 開啟 {ENTITY.fullName}
+    </a>
+  </p>
+
+  <!-- H2：Landmarks & Attractions Around -->
+  <h2 id="landmarks">Landmarks &amp; Attractions Around {ENTITY.shortName}</h2>
+  <p>
+    When visiting <strong>{ENTITY.fullName}</strong>, visitors can easily explore surrounding
+    historical landmarks and points of interest, including
+    <strong>{ENTITY.nearbyLandmark1}（{ENTITY.nearbyLandmark1Local}）</strong> and
+    <strong>{ENTITY.nearbyLandmark2}（{ENTITY.nearbyLandmark2Local}）</strong>.
+  </p>
+  <p>
+    以青草湖為中心，周邊可順遊的地標如下；每一站都整理了位置、從停車場怎麼走、建議停留時間與下一站建議。
+  </p>
+  <ul class="entity-landmarks">
+    {HOME_ATTRACTIONS.map((place) => (
+      <li>
+        <a href={place.href}>
+          <strong>{place.name}</strong>
+          {place.nameEn && <small>{place.nameEn}</small>}
+        </a>
+        <span>{place.feature}</span>
+      </li>
+    ))}
+  </ul>
+  <p>
+    想進一步延伸，可參考<a href="/routes/half-day/">半日遊路線</a>，
+    或閱讀<a href="/guide/">第一次來青草湖攻略</a>。
+  </p>
+
+  <!-- H2：History & Significance -->
+  <h2 id="history">History &amp; Significance of {ENTITY.fullName}</h2>
+  <p>
+    青草湖是{ENTITY.regionLocal}{ENTITY.localityLocal}的人工湖，早期為灌溉與水利用途的離槽水庫，
+    湖畔立有建壩紀念碑，碑面題字「澤週利溥」「其利厚哉」，保留的是青草湖作為水利設施的歷史，
+    而不只是後來的觀光記憶（資料來源：國家文化記憶庫）。
+    1950 年代台語電影《難忘的鳳凰橋》曾在此取景，使鳳凰橋成為連結青草湖與在地影像記憶的地標
+    （資料來源：交通部觀光署）。
+  </p>
+  <p>
+    今日的青草湖設有環湖步道、映月橋、於飛島、心心相映亭與水域遊憩中心，
+    並由新竹市政府持續以親水、親子與休閒景點推廣，是新竹市區旁最容易親近的湖泊景點之一。
+  </p>
+
+  <!-- 權威出站連結 -->
+  <p class="entity-authority">
+    For official updates and regional tourism information, visit
+    <a href={ENTITY.govtTourismUrl} target="_blank" rel="noopener noreferrer">
+      {ENTITY.country} / {ENTITY.region} Official Tourism Portal（{ENTITY.govtTourismLabel}）
+    </a>.
+  </p>
+</div>

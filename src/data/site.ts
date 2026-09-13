@@ -29,8 +29,9 @@ export const NAV: { label: string; href: string }[] = [
   { label: '交通停車', href: '/transport/' },
   { label: '環湖地圖', href: '/map/' },
   { label: '水上活動', href: '/water-activities/' },
-  { label: '遊玩路線', href: '/routes/half-day/' },
-  { label: '常見問題', href: '/#faq' },
+  { label: '遊玩路線', href: '/routes/' },
+  { label: '季節攻略', href: '/seasonal/' },
+  { label: '訪客服務', href: '/facilities/' },
 ];
 
 // 頁尾非官方聲明（依需求：只在底部聲明非官方）
@@ -66,6 +67,34 @@ export const SOURCES = {
   'taiwan-tourism-spotlight': {
     label: '交通部觀光署觀光亮點獎－青草湖',
     url: 'https://spotlightaward.taiwan.net.tw/tourpage.php?id=679521fd-3f82-406c-98dd-dce9b67373a5&tag=1',
+  },
+  'taiwan-water-resources': {
+    label: '經濟部水利署－水庫與水源相關資訊',
+    url: 'https://www.wra.gov.tw/',
+  },
+  'cwa-weather': {
+    label: '中央氣象署－天氣預報與觀測',
+    url: 'https://www.cwa.gov.tw/',
+  },
+  'cwa-climate': {
+    label: '中央氣象署－氣候統計（月平均）',
+    url: 'https://www.cwa.gov.tw/V8/C/C/Statistics/monthlymean.html',
+  },
+  'taiwan-biodiversity': {
+    label: '農業部生物多樣性研究所－臺灣物種與生態資料',
+    url: 'https://www.tbri.gov.tw/',
+  },
+  'hsinchu-culture': {
+    label: '新竹市文化局－地方文化與文資資料',
+    url: 'https://culture.hccg.gov.tw/',
+  },
+  'hsinchu-environment': {
+    label: '新竹市環境保護局－環境與水質相關公告',
+    url: 'https://www.hccepb.gov.tw/',
+  },
+  'taiwan-tourism-safety': {
+    label: '交通部觀光署－旅遊安全與注意事項',
+    url: 'https://www.taiwan.net.tw/',
   },
 } as const;
 

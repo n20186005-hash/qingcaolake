@@ -1,12 +1,13 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
 import SourceList from '../components/SourceList.astro';
-import { GOOGLE_MAPS } from '../data/site';
+import SourcesSection from '../components/SourcesSection.astro';
+import { ENTITY } from '../data/entity';
 ---
 <ContentPage
   title="青草湖怎麼去｜開車、公車、YouBike 交通全攻略"
   h1="青草湖交通：開車、公車、YouBike 怎麼去"
-  description="從新竹火車站到青草湖的交通方式：自行開車、公車路線、YouBike 與計程車。含停車、路程時間與建議。"
+  description="從新竹火車站到青草湖（Green Grass Lake）的交通方式：自行開車、公車路線、YouBike 與計程車。含停車、路程時間與建議。"
   path="/transport/"
   ogImage="trees"
   intro="青草湖就在新竹市區旁，交通不複雜。開車最方便，也可搭公車或騎 YouBike。以下依交通方式分別說明。"
@@ -23,7 +24,7 @@ import { GOOGLE_MAPS } from '../data/site';
 
   <h2>開車</h2>
   <p>
-    使用 <a href={GOOGLE_MAPS.placeUrl} rel="noopener" target="_blank">Google Maps 青草湖正確地標</a>導航。從新竹火車站出發約 15—20 分鐘，
+    使用 <a href={ENTITY.mapsShareUrl} rel="noopener" target="_blank">Google Maps Green Grass Lake（青草湖）地標</a>導航。從新竹火車站出發約 15—20 分鐘，
     沿明湖路即可抵達。停車費、車位與備案詳見<a href="/parking/">停車場指南</a>。
   </p>
 
@@ -50,4 +51,6 @@ import { GOOGLE_MAPS } from '../data/site';
   <p>從新竹火車站搭計程車前往，車程短、適合帶長者或行李較多時；回程可請店家或現場協助叫車。</p>
 
   <SourceList keys={['taiwan-tourism-eng', 'hsinchu-tourism-lake']} />
+
+  <SourcesSection title="交通資訊的資料來源" />
 </ContentPage>

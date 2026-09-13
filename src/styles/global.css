@@ -229,6 +229,67 @@ section { padding-block: clamp(40px, 6vw, 68px); }
 .weather-advice[data-level="avoid"] .weather-advice-dot {
   background: #a84e3d; box-shadow: 0 0 0 5px rgba(168, 78, 61, .14);
 }
+
+/* 快速標籤：晴朗、紫外線強、風 5 級…… */
+.weather-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 10px 0 0; padding: 0; list-style: none;
+}
+.weather-tags li {
+  border: 1px solid rgba(35, 55, 47, .1); border-radius: 999px;
+  background: rgba(255, 255, 255, .78); padding: .2em .78em;
+  color: var(--ink); font-size: .76rem;
+}
+
+/* 風險提醒：只有達到門檻才出現，置頂顯示 */
+.weather-alerts { display: grid; gap: 10px; padding: 24px 30px 0; }
+.weather-alert {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start;
+  border: 1px solid #e6bdb5; border-left: 5px solid #a84e3d; border-radius: 12px;
+  background: #fff4f1; padding: 14px 18px;
+}
+.weather-alert[data-level="caution"] {
+  border-color: #ecd69d; border-left-color: #d99a22; background: #fffaf0;
+}
+.weather-alerts__note { margin: 0; color: var(--muted); font-size: .76rem; }
+.weather-alert__icon { font-size: 1.3rem; line-height: 1.25; }
+.weather-alert strong { display: block; color: #7d3626; font-size: .98rem; }
+.weather-alert[data-level="caution"] strong { color: #7a5713; }
+.weather-alert p { margin: 3px 0 0; color: var(--text); font-size: .87rem; line-height: 1.7; }
+.weather-alerts + .weather-summary { padding-top: 18px; }
+
+/* 今天怎麼玩：出行穿搭／遊玩安排／隨身物品，只顯示今天需要的項目 */
+.weather-guidance { border-top: 1px solid var(--card-line); padding: 22px 30px 4px; }
+.weather-guidance h3 { margin: 0 0 14px; color: var(--ink); font-size: .95rem; }
+.weather-guidance__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.weather-guide {
+  border: 1px solid var(--card-line); border-radius: 14px;
+  background: #fbfaf6; padding: 16px 18px;
+}
+.weather-guide h4 {
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 10px; color: var(--lake-dark); font-size: .95rem;
+}
+.weather-guide ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.weather-guide li {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px;
+  color: var(--text); font-size: .86rem; line-height: 1.7;
+}
+.weather-guide li > span { line-height: 1.5; }
+.weather-guidance__note { margin: 14px 0 0; color: var(--muted); font-size: .78rem; }
+
+@media (max-width: 900px) {
+  .weather-guidance__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .weather-alerts { padding-inline: 20px; }
+  .weather-alert { grid-template-columns: 26px minmax(0, 1fr); padding: 12px 14px; }
+  .weather-guidance { padding-inline: 20px; }
+  .weather-guide { padding: 14px 15px; }
+}
+
 .weather-metrics {
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 10px; margin: 0; padding: 0 30px 24px;
@@ -236,35 +297,80 @@ section { padding-block: clamp(40px, 6vw, 68px); }
 .weather-metrics div { border-radius: 12px; background: var(--card); padding: 13px 15px; }
 .weather-metrics dt { color: var(--muted); font-size: .7rem; }
 .weather-metrics dd { margin: 3px 0 0; color: var(--ink); font-size: .98rem; font-weight: 700; }
-.weather-days {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  margin: 0; border-top: 1px solid var(--card-line); padding: 0; list-style: none;
+/* 未來 12 小時 */
+.weather-hours { border-top: 1px solid var(--card-line); padding: 20px 30px; }
+.weather-hours h3, .weather-forecast h3 {
+  margin: 0 0 12px; color: var(--ink); font-size: .95rem; letter-spacing: .01em;
 }
-.weather-days li {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 15px; border-right: 1px solid var(--card-line); padding: 17px 23px;
+.weather-hours__list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(56px, 1fr);
+  gap: 8px; margin: 0; padding: 0 2px 4px; list-style: none; overflow-x: auto;
 }
-.weather-days li:last-child { border-right: 0; }
-.weather-days li > div { display: grid; }
-.weather-days li > div:last-child { text-align: right; }
-.weather-days strong { color: var(--ink); font-size: .88rem; }
-.weather-days span { margin-top: 2px; color: var(--muted); font-size: .7rem; }
-.weather-days li > div:last-child span { color: var(--lake); font-weight: 600; }
+.weather-hours__item {
+  display: grid; justify-items: center; gap: 3px;
+  background: var(--card); border-radius: 12px; padding: 10px 6px;
+}
+.weather-hours__time { color: var(--muted); font-size: .7rem; }
+.weather-hours__icon { font-size: 1.15rem; line-height: 1; }
+.weather-hours__temp { color: var(--ink); font-weight: 700; font-size: .9rem; }
+.weather-hours__rain { color: var(--muted); font-size: .7rem; }
+.weather-hours__rain[data-wet="true"] { color: #2c5468; font-weight: 700; }
+
+/* 一週預報 */
+.weather-forecast { border-top: 1px solid var(--card-line); padding: 20px 30px 22px; }
+.weather-forecast__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.weather-forecast__row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1.2fr) minmax(0, .9fr) 84px 110px;
+  grid-template-areas: "day cond rain temp bar";
+  align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px; background: var(--card);
+}
+.weather-forecast__day { grid-area: day; display: grid; }
+.weather-forecast__day strong { color: var(--ink); font-size: .88rem; }
+.weather-forecast__day span { color: var(--muted); font-size: .7rem; }
+.weather-forecast__condition {
+  grid-area: cond; display: flex; align-items: center; gap: 6px;
+  color: var(--text); font-size: .86rem;
+}
+.weather-forecast__rain { grid-area: rain; color: var(--muted); font-size: .78rem; }
+.weather-forecast__rain[data-wet="true"] { color: #2c5468; font-weight: 700; }
+.weather-forecast__temp {
+  grid-area: temp; display: flex; align-items: baseline; gap: 8px; justify-content: flex-end;
+}
+.weather-forecast__temp strong { color: var(--ink); font-size: .95rem; }
+.weather-forecast__temp span { color: var(--muted); font-size: .82rem; }
+.weather-forecast__bar {
+  grid-area: bar; position: relative; height: 6px; border-radius: 999px; background: #e4ded1;
+}
+.weather-forecast__bar span {
+  position: absolute; top: -3px; bottom: -3px; border-radius: 999px;
+  background: linear-gradient(90deg, #7fb3c8, #d5a447 70%, #d08a4a);
+}
+
 .weather-footer {
   display: flex; justify-content: space-between; gap: 25px;
   border-top: 1px solid var(--card-line); background: #faf9f5;
-  padding: 12px 23px; color: var(--muted); font-size: .69rem;
+  padding: 12px 30px; color: var(--muted); font-size: .69rem;
 }
 .weather-footer p { margin: 0; }
 .weather-footer a { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .weather-forecast__row {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "day cond temp"
+      "day rain bar";
+    row-gap: 5px;
+  }
+  .weather-forecast__temp { justify-content: flex-start; }
+}
 
 @media (max-width: 780px) {
   .weather-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
   .weather-summary { grid-template-columns: 1fr; }
   .weather-metrics { grid-template-columns: repeat(2, 1fr); }
-  .weather-days { grid-template-columns: 1fr; }
-  .weather-days li { border-right: 0; border-bottom: 1px solid var(--card-line); }
-  .weather-days li:last-child { border-bottom: 0; }
 }
 
 @media (max-width: 560px) {
@@ -275,6 +381,14 @@ section { padding-block: clamp(40px, 6vw, 68px); }
   .weather-advice { padding: 15px 17px; }
   .weather-metrics { gap: 8px; padding: 0 20px 20px; }
   .weather-metrics div { padding: 12px; }
+  .weather-hours, .weather-forecast { padding-inline: 20px; }
+  .weather-forecast__bar { display: none; }
+  .weather-forecast__row {
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "day cond temp"
+      "day rain rain";
+  }
   .weather-footer { align-items: flex-start; flex-direction: column; gap: 4px; padding-inline: 20px; }
 }
 
@@ -474,7 +588,8 @@ table.data tr:last-child td { border-bottom: none; }
   padding-block: 44px 32px; font-size: .92rem;
 }
 .site-footer a { color: #eaf0ec; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 28px; }
+@media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 .footer-grid h4 { color: #fff; font-size: .95rem; margin: 0 0 .8em; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .site-footer .brand__text b { color: #fff; }
@@ -508,6 +623,293 @@ table.data tr:last-child td { border-bottom: none; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* ---------- 評分同步（Google 評分） ---------- */
+.hero__score {
+  display: inline-flex; align-items: center; gap: .45em;
+  margin: 1em 0 0; padding: .35em .9em; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35);
+  color: #fff; font-size: .92rem;
+}
+.hero__score-star { color: #f5c451; font-size: 1.05rem; }
+.hero__score strong { font-size: 1.08rem; }
+.hero__score-out { color: rgba(255, 255, 255, .75); }
+.hero__score a { color: #fff; text-decoration: underline; }
+
+.hero-rating-wrap { margin-top: 18px; }
+.hero-rating-wrap .rating-card { max-width: 620px; }
+
+.rating-card {
+  background: #fff; border: 1px solid var(--card-line);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+}
+.rating-card__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rating-card__score { color: var(--ink); font-size: 2rem; font-weight: 700; line-height: 1; }
+.rating-card__stars { position: relative; display: inline-block; font-size: 1.3rem; line-height: 1; letter-spacing: .04em; }
+.rating-card__stars-bg { color: #d8d2c6; }
+.rating-card__stars-fg {
+  position: absolute; inset: 0; overflow: hidden; white-space: nowrap; color: var(--gold);
+}
+.rating-card__count { color: var(--muted); font-size: .92rem; }
+.rating-card__facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px; margin: 16px 0 0;
+}
+.rating-card__facts div { background: var(--card); border-radius: 10px; padding: 10px 12px; }
+.rating-card__facts dt { color: var(--muted); font-size: .74rem; }
+.rating-card__facts dd { margin: 3px 0 0; color: var(--ink); font-weight: 700; font-size: .92rem; }
+.rating-card__source { margin: 14px 0 0; font-size: .82rem; color: var(--muted); }
+
+/* ---------- 實體語義區塊（About / Location / Landmarks / History） ---------- */
+.geo-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1.2em 0; }
+.geo-breadcrumb__item {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 999px;
+  padding: .25em .85em; font-size: .85rem; color: var(--ink); font-weight: 600;
+}
+.geo-breadcrumb__item.is-last { background: #e0ece7; border-color: #cfe0d4; color: var(--lake-dark); }
+.geo-breadcrumb__sep { color: var(--muted); }
+
+.entity-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; margin: 1.4em 0 2em;
+}
+.entity-facts div {
+  background: var(--card); border: 1px solid var(--card-line);
+  border-radius: 10px; padding: 13px 15px;
+}
+.entity-facts dt { color: var(--muted); font-size: .78rem; }
+.entity-facts dd { margin: .2em 0 0; color: var(--ink); font-weight: 600; }
+.entity-facts dd small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
+
+.entity-landmarks { list-style: none; padding: 0; margin: 1.2em 0 2em; display: grid; gap: 10px; }
+.entity-landmarks li {
+  border: 1px solid var(--card-line); border-left: 4px solid var(--lake);
+  border-radius: 10px; background: #fff; padding: 12px 16px;
+}
+.entity-landmarks a { display: flex; align-items: baseline; gap: 8px; }
+.entity-landmarks a small { color: var(--muted); font-weight: 400; font-size: .78rem; }
+.entity-landmarks span { display: block; color: var(--muted); font-size: .9rem; }
+
+.entity-authority {
+  border-left: 4px solid var(--gold); background: var(--gold-soft);
+  border-radius: 10px; padding: 14px 18px; margin: 2em 0; font-size: .95rem;
+}
+
+/* ---------- 資料來源區塊（E-E-A-T） ---------- */
+.sources-section { margin-top: 1em; }
+.sources__meta { display: block; color: var(--muted); font-size: .82rem; }
+.sources-section__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 1.6em 0;
+}
+.sources-section__grid h3 { margin-top: 0; font-size: 1rem; }
+.sources-section__grid ul, .sources-section__grid ol {
+  padding-left: 1.15em; margin: 0; font-size: .9rem; color: var(--muted);
+}
+.sources-section__grid li { margin-bottom: .35em; }
+.sources-section__footer { font-size: .88rem; color: var(--muted); }
+
+@media (max-width: 780px) {
+  .rating-card__facts { grid-template-columns: repeat(2, 1fr); }
+  .entity-facts, .sources-section__grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 季節策略 ---------- */
+.season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.season-card {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.season-card__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.season-card__head h3 { margin: 0; font-size: 1.15rem; }
+.season-card__head span { color: var(--muted); font-size: .82rem; }
+.season-card__headline { color: var(--lake-dark); font-weight: 600; margin: .4em 0 1em; }
+.season-card dl { display: grid; gap: 8px; margin: 0; }
+.season-card dt { color: var(--gold); font-size: .74rem; font-weight: 700; letter-spacing: .06em; }
+.season-card dd { margin: 0 0 .3em; color: var(--text); font-size: .93rem; }
+.season-card__watch { margin: 1em 0 0; padding-left: 1.2em; font-size: .88rem; color: var(--muted); }
+.season-card__watch li { margin-bottom: .25em; }
+@media (max-width: 780px) { .season-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 訪客服務與設施 ---------- */
+.facility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.facility {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.facility__head { display: flex; align-items: center; gap: 10px; }
+.facility__head span[aria-hidden] { font-size: 1.4rem; line-height: 1; }
+.facility__head h3 { margin: 0; font-size: 1.12rem; }
+.facility__proximity { display: block; color: var(--muted); font-size: .78rem; margin: .35em 0 .9em; }
+.facility__list { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: 6px; }
+.facility__list li {
+  background: var(--card); border-radius: 8px; padding: 8px 12px; font-size: .9rem;
+}
+.facility__list li::before { content: "·"; color: var(--gold); font-weight: 700; margin-right: 6px; }
+.facility__judge { font-size: .88rem; color: var(--text); margin: 0 0 .9em; }
+.facility__tips { margin: 0; padding-left: 1.15em; font-size: .85rem; color: var(--muted); }
+.facility__tips li { margin-bottom: .25em; }
+@media (max-width: 780px) { .facility-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 人群路線 ---------- */
+.audience {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 26px;
+}
+.audience__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.audience__media { position: relative; min-height: 220px; background: var(--card); overflow: hidden; }
+.audience__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.audience__credit {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .62));
+  color: #fff; font-size: .68rem; padding: 18px 12px 8px;
+}
+.audience__credit a { color: #fff; }
+.audience__body { padding: 24px 26px; }
+.audience__body h3 { margin: 0; font-size: 1.3rem; }
+.audience__body h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+.audience__facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin: 1.1em 0;
+}
+.audience__facts div { background: var(--card); border-radius: 10px; padding: 10px 12px; }
+.audience__facts dt { color: var(--muted); font-size: .72rem; }
+.audience__facts dd { margin: 3px 0 0; color: var(--ink); font-weight: 700; font-size: .9rem; }
+.audience__why { font-size: .95rem; }
+.audience__steps { list-style: none; padding: 0; margin: 1.2em 0; display: grid; gap: 8px; counter-reset: step; }
+.audience__steps li {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px;
+  border-left: 3px solid var(--lake); background: var(--card);
+  border-radius: 0 10px 10px 0; padding: 12px 16px;
+}
+.audience__steps li::before {
+  counter-increment: step; content: counter(step);
+  display: grid; place-items: center; width: 24px; height: 24px;
+  border-radius: 50%; background: var(--lake); color: #fff; font-size: .78rem; font-weight: 700;
+}
+.audience__steps strong { color: var(--ink); }
+.audience__steps em { color: var(--gold); font-style: normal; font-size: .82rem; margin-left: 6px; }
+.audience__steps p { margin: .2em 0 0; color: var(--muted); font-size: .88rem; }
+.audience__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 1.2em; }
+.audience__cols h4 { margin: 0 0 .5em; font-size: .95rem; }
+.audience__cols ul { margin: 0; padding-left: 1.15em; font-size: .88rem; color: var(--muted); }
+.audience__shorten {
+  margin-top: 1.2em; padding: 12px 16px; border-radius: 10px;
+  background: var(--gold-soft); border: 1px solid #e6d6b3; color: #6d4a12; font-size: .9rem;
+}
+@media (max-width: 860px) {
+  .audience__grid { grid-template-columns: 1fr; }
+  .audience__media { min-height: 200px; aspect-ratio: 16 / 9; }
+  .audience__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .audience__cols { grid-template-columns: 1fr; }
+}
+
+/* ---------- 時間軸（歷史） ---------- */
+.timeline { list-style: none; padding: 0; margin: 1.6em 0; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--card-line);
+}
+.timeline li { position: relative; padding-left: 34px; margin-bottom: 22px; }
+.timeline li::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--lake);
+}
+.timeline time { display: block; color: var(--gold); font-weight: 700; font-size: .8rem; letter-spacing: .05em; }
+.timeline strong { display: block; color: var(--ink); font-size: 1.05rem; margin: .15em 0 .3em; }
+.timeline p { margin: 0; color: var(--text); font-size: .94rem; }
+.timeline .sources__meta { margin-top: .4em; }
+
+/* ---------- 傳說與地方記憶 ---------- */
+.legend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.legend {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.legend h3 { margin: 0 0 .5em; font-size: 1.05rem; }
+.legend p { margin: 0; font-size: .93rem; }
+.legend__tag { margin-bottom: .7em; }
+.chip--witness { background: #dbe8f0; color: #2c5468; }
+.chip--legend { background: #f0e2ea; color: #7a3f63; }
+.chip--doc { background: #e0ece7; color: var(--lake-dark); }
+@media (max-width: 780px) { .legend-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 科普條目 ---------- */
+.science-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.science {
+  background: var(--card); border: 1px solid var(--card-line);
+  border-left: 4px solid var(--lake); border-radius: 10px; padding: 18px 20px;
+}
+.science h3 { margin: 0 0 .5em; font-size: 1.02rem; }
+.science p { margin: 0; font-size: .92rem; }
+@media (max-width: 780px) { .science-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 訪客責任 ---------- */
+.responsibility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.responsibility {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.responsibility h3 { margin: 0 0 .4em; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.responsibility > p { color: var(--muted); font-size: .88rem; margin: 0 0 1em; }
+.responsibility__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.responsibility__cols h4 { margin: 0 0 .4em; font-size: .8rem; letter-spacing: .04em; }
+.responsibility__cols h4.is-do { color: var(--lake); }
+.responsibility__cols h4.is-dont { color: #a84e3d; }
+.responsibility__cols ul { margin: 0; padding-left: 1.1em; font-size: .85rem; color: var(--text); }
+.responsibility__cols li { margin-bottom: .3em; }
+@media (max-width: 860px) { .responsibility-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .responsibility__cols { grid-template-columns: 1fr; } }
+
+.rules { counter-reset: rule; list-style: none; padding: 0; margin: 1.4em 0; display: grid; gap: 10px; }
+.rules li {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start;
+  background: #e8efe9; border: 1px solid #cfe0d4; border-radius: 12px; padding: 14px 18px;
+  font-size: .95rem; color: var(--lake-dark);
+}
+.rules li::before {
+  counter-increment: rule; content: counter(rule);
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--lake); color: #fff; font-size: .8rem; font-weight: 700;
+}
+
+/* ---------- 全站主題入口 ---------- */
+.topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.topic {
+  display: flex; flex-direction: column; gap: 6px;
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.topic:hover { border-color: var(--lake); text-decoration: none; transform: translateY(-2px); }
+.topic b { color: var(--ink); font-size: 1.05rem; }
+.topic span { color: var(--muted); font-size: .9rem; }
+.topic i { color: var(--lake); font-style: normal; font-weight: 700; font-size: .88rem; margin-top: auto; padding-top: 6px; }
+@media (max-width: 860px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .topic-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 路線選擇器 ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.4em 0 1.8em; }
+.filters button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  background: #fff; border: 1px solid var(--card-line); border-radius: 999px;
+  padding: .45em 1em; color: var(--ink);
+}
+.filters button:hover { border-color: var(--lake); }
+.filters button[aria-pressed="true"] { background: var(--lake); border-color: var(--lake); color: #fff; font-weight: 600; }
+.filters__group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.filters__group > span { color: var(--muted); font-size: .82rem; min-width: 4.5em; }
+.pick-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pick {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.pick[hidden] { display: none; }
+.pick h3 { margin: 0 0 .3em; font-size: 1.1rem; }
+.pick__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: .5em 0 .8em; }
+.pick p { font-size: .9rem; margin: 0 0 .7em; }
+.pick__meta { color: var(--muted); font-size: .84rem; display: grid; gap: 3px; }
+.pick__empty { color: var(--muted); }
+@media (max-width: 780px) { .pick-list { grid-template-columns: 1fr; } }
 
 /* 列印友善 */
 @media print {

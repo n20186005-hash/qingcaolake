@@ -1,196 +1,242 @@
-<article class="weather-card" data-weather-card aria-labelledby="weather-title" aria-busy="true">
+---
+// 湖區天氣：在伺服器端取得並快取後再輸出。
+// 訪客看到的不是氣象數字，而是「今天該穿什麼、行程怎麼排、帶什麼、有什麼風險」。
+import { getWeatherReport, type WeatherReport } from '../lib/weather';
+import { ENTITY } from '../data/entity';
+
+let report: WeatherReport | null = null;
+try {
+  report = (await getWeatherReport()).report;
+} catch (error) {
+  console.error(
+    JSON.stringify({
+      message: 'weather render failed',
+      error: error instanceof Error ? error.message : String(error),
+    }),
+  );
+}
+
+const stamp = report
+  ? new Intl.DateTimeFormat('zh-TW', {
+      month: 'numeric',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Asia/Taipei',
+    }).format(new Date(report.updatedAt))
+  : '';
+
+const weekMin = report ? Math.min(...report.daily.map((day) => day.minTemperature)) : 0;
+const weekMax = report ? Math.max(...report.daily.map((day) => day.maxTemperature)) : 1;
+const weekSpan = Math.max(1, weekMax - weekMin);
+
+function barStyle(min: number, max: number) {
+  const left = ((min - weekMin) / weekSpan) * 100;
+  const right = 100 - ((max - weekMin) / weekSpan) * 100;
+  return `left:${left.toFixed(1)}%;right:${Math.max(0, right).toFixed(1)}%`;
+}
+---
+
+<article class="weather-card" aria-labelledby="weather-title">
   <header class="weather-heading">
     <div>
-      <p class="eyebrow">青草湖即時天氣</p>
-      <h2 id="weather-title">今天的湖區天氣</h2>
-      <p>固定查詢青草湖周邊，提供目前天氣、湖區提醒與三日預報。</p>
+      <p class="eyebrow">湖區即時天氣</p>
+      <h2 id="weather-title">今天的天氣與未來一週</h2>
+      <p>以 {ENTITY.localName}湖區座標為準，直接告訴你今天該怎麼穿、怎麼玩、帶什麼。</p>
     </div>
-    <p class="weather-updated" data-weather-updated aria-live="polite">正在取得最新資料…</p>
+    {report && <p class="weather-updated">更新於 {stamp}</p>}
   </header>
 
   <div class="weather-shell">
-    <div class="weather-loading" data-weather-loading>
-      <span class="weather-loading-icon" aria-hidden="true"></span>
-      <div><strong>天氣資料載入中</strong><p>正在連線至本站的天氣服務…</p></div>
-    </div>
+    {report ? (
+      <div class="weather-content">
+        {report.guidance.alerts.length > 0 && (
+          <section class="weather-alerts" aria-label="天氣風險提醒">
+            {report.guidance.alerts.map((alert) => (
+              <div class="weather-alert" data-level={alert.level}>
+                <span class="weather-alert__icon" aria-hidden="true">{alert.icon}</span>
+                <div>
+                  <strong>{alert.title}</strong>
+                  <p>{alert.text}</p>
+                </div>
+              </div>
+            ))}
+            <p class="weather-alerts__note">以上為依今日預報推估的風險提醒；實際狀況與官方公告請以現場及中央氣象署為準。</p>
+          </section>
+        )}
 
-    <div class="weather-content" data-weather-content hidden>
-      <div class="weather-summary">
-        <div class="weather-current">
-          <span class="weather-icon" aria-hidden="true" data-weather-icon>🌤️</span>
-          <div>
-            <p class="weather-condition" data-weather-condition>--</p>
-            <div class="weather-temperature">
-              <strong data-weather-temperature>--°</strong>
-              <span>體感 <b data-weather-apparent>--°</b></span>
+        <div class="weather-summary">
+          <div class="weather-current">
+            <span class="weather-icon" aria-hidden="true">{report.current.icon}</span>
+            <div>
+              <p class="weather-condition">
+                {report.current.isDay ? '日間' : '夜間'} · {report.current.condition}
+              </p>
+              <div class="weather-temperature">
+                <strong>{Math.round(report.current.temperature)}°</strong>
+                <span>體感 <b>{Math.round(report.current.apparentTemperature)}°</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="weather-advice" data-level={report.guidance.level}>
+            <span class="weather-advice-dot" aria-hidden="true"></span>
+            <div>
+              <strong>{report.guidance.headline}</strong>
+              <p>
+                {report.guidance.umbrella}（今日降雨機率 {report.guidance.rainChance}%）
+              </p>
+              <ul class="weather-tags">
+                {report.guidance.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
             </div>
           </div>
         </div>
-        <div class="weather-advice" data-weather-advice data-level="good">
-          <span class="weather-advice-dot" aria-hidden="true"></span>
-          <div>
-            <strong data-weather-advice-title>取得湖區提醒中</strong>
-            <p data-weather-advice-text>請稍候。</p>
+
+        <section class="weather-guidance" aria-label="今天怎麼玩">
+          <h3>今天怎麼玩</h3>
+          <div class="weather-guidance__grid">
+            <div class="weather-guide" data-category="outfit">
+              <h4><span aria-hidden="true">🧥</span>出行穿搭</h4>
+              <ul>
+                {report.guidance.outfit.map((entry) => (
+                  <li><span aria-hidden="true">{entry.icon}</span>{entry.text}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="weather-guide" data-category="plan">
+              <h4><span aria-hidden="true">🗺️</span>遊玩安排</h4>
+              <ul>
+                {report.guidance.plan.map((entry) => (
+                  <li><span aria-hidden="true">{entry.icon}</span>{entry.text}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="weather-guide" data-category="pack">
+              <h4><span aria-hidden="true">🎒</span>隨身物品</h4>
+              <ul>
+                {report.guidance.pack.map((entry) => (
+                  <li><span aria-hidden="true">{entry.icon}</span>{entry.text}</li>
+                ))}
+              </ul>
+            </div>
           </div>
+          <p class="weather-guidance__note">
+            以上依今天的預報條件自動篩選；沒有列出的項目，代表今天不需要特別準備。
+          </p>
+        </section>
+
+        <dl class="weather-metrics">
+          <div>
+            <dt>今日高／低</dt>
+            <dd>{Math.round(report.today.maxTemperature)}°／{Math.round(report.today.minTemperature)}°</dd>
+          </div>
+          <div>
+            <dt>降雨機率</dt>
+            <dd>{Math.round(report.today.precipitationProbability)}%</dd>
+          </div>
+          <div>
+            <dt>風勢</dt>
+            <dd>{report.current.windDirectionLabel} {report.current.windLevel} 級</dd>
+          </div>
+          <div>
+            <dt>目前風速</dt>
+            <dd>{Math.round(report.current.windSpeed)} km/h</dd>
+          </div>
+          <div>
+            <dt>今日最大陣風</dt>
+            <dd>{Math.round(report.today.maxWindGust)} km/h</dd>
+          </div>
+          <div>
+            <dt>紫外線指數</dt>
+            <dd>{report.today.uvIndexMax.toFixed(1)}</dd>
+          </div>
+          <div>
+            <dt>相對濕度</dt>
+            <dd>{Math.round(report.current.humidity)}%</dd>
+          </div>
+          <div>
+            <dt>日出／日落</dt>
+            <dd>{report.today.sunrise}／{report.today.sunset}</dd>
+          </div>
+          <div>
+            <dt>今日累積雨量</dt>
+            <dd>{report.today.precipitationSum.toFixed(1)} mm</dd>
+          </div>
+          {report.air && (
+            <div>
+              <dt>空氣品質</dt>
+              <dd>PM2.5 {Math.round(report.air.pm25)} · {report.air.level}</dd>
+            </div>
+          )}
+        </dl>
+
+        {report.hourly.length > 0 && (
+          <section class="weather-hours" aria-label="未來十二小時天氣">
+            <h3>未來 12 小時</h3>
+            <ul class="weather-hours__list">
+              {report.hourly.map((hour) => (
+                <li class="weather-hours__item">
+                  <span class="weather-hours__time">{hour.label}</span>
+                  <span class="weather-hours__icon" aria-hidden="true">{hour.icon}</span>
+                  <span class="weather-hours__temp">{Math.round(hour.temperature)}°</span>
+                  <span class="weather-hours__rain" data-wet={hour.precipitationProbability >= 30 ? 'true' : 'false'}>
+                    {Math.round(hour.precipitationProbability)}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section class="weather-forecast" aria-label="未來七日天氣預報">
+          <h3>未來一週</h3>
+          <ul class="weather-forecast__list">
+            {report.daily.map((day) => (
+              <li class="weather-forecast__row">
+                <div class="weather-forecast__day">
+                  <strong>{day.label}</strong>
+                  <span>{day.dateLabel}</span>
+                </div>
+                <div class="weather-forecast__condition">
+                  <span aria-hidden="true">{day.icon}</span>
+                  {day.condition}
+                </div>
+                <div class="weather-forecast__rain" data-wet={day.precipitationProbability >= 30 ? 'true' : 'false'}>
+                  降雨 {Math.round(day.precipitationProbability)}%
+                </div>
+                <div class="weather-forecast__temp">
+                  <strong>{Math.round(day.maxTemperature)}°</strong>
+                  <span>{Math.round(day.minTemperature)}°</span>
+                </div>
+                <div class="weather-forecast__bar" aria-hidden="true">
+                  <span style={barStyle(day.minTemperature, day.maxTemperature)}></span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <footer class="weather-footer">
+          <p>自動預報與現場狀況可能有落差，步道、碼頭與水上活動是否開放請以現場公告為準。</p>
+          <p>
+            氣象資料：<a href={report.source.url} target="_blank" rel="noopener">{report.source.name}</a>
+            ；亦可對照 <a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署</a>。
+          </p>
+        </footer>
+      </div>
+    ) : (
+      <div class="weather-error">
+        <span aria-hidden="true">☁️</span>
+        <div>
+          <strong>暫時無法取得天氣資料</strong>
+          <p>
+            請稍後重新整理，或直接查看
+            <a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署</a>
+            的即時預報。
+          </p>
         </div>
       </div>
-
-      <dl class="weather-metrics">
-        <div><dt>今日高／低</dt><dd data-weather-range>--°／--°</dd></div>
-        <div><dt>最高降雨機率</dt><dd data-weather-rain>--%</dd></div>
-        <div><dt>目前風速</dt><dd data-weather-wind>-- km/h</dd></div>
-        <div><dt>今日最大陣風</dt><dd data-weather-gust>-- km/h</dd></div>
-      </dl>
-
-      <ul class="weather-days" data-weather-days aria-label="青草湖三日天氣預報"></ul>
-
-      <footer class="weather-footer">
-        <p>自動預報不代表步道、碼頭或水上活動已確認開放。</p>
-        <p>
-          資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener" data-weather-source>Open-Meteo</a>
-        </p>
-      </footer>
-    </div>
-
-    <div class="weather-error" data-weather-error hidden>
-      <span aria-hidden="true">☁️</span>
-      <div>
-        <strong>暫時無法取得天氣資料</strong>
-        <p>請稍後再試，或直接查看<a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署</a>。</p>
-      </div>
-    </div>
+    )}
   </div>
 </article>
-
-<script>
-  interface WeatherDay {
-    label: string;
-    icon: string;
-    condition: string;
-    maxTemperature: number;
-    minTemperature: number;
-    precipitationProbability: number;
-  }
-
-  interface WeatherResponse {
-    updatedAt: string;
-    current: {
-      icon: string;
-      condition: string;
-      weatherCode: number;
-      isDay: boolean;
-      temperature: number;
-      apparentTemperature: number;
-      windSpeed: number;
-    };
-    today: {
-      maxTemperature: number;
-      minTemperature: number;
-      precipitationProbability: number;
-      maxWindGust: number;
-    };
-    daily: WeatherDay[];
-    advice: {
-      level: 'good' | 'watch' | 'avoid';
-      title: string;
-      text: string;
-    };
-    source: {
-      name: string;
-      url: string;
-    };
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-weather-card]').forEach((card) => {
-    const loading = card.querySelector('[data-weather-loading]');
-    const content = card.querySelector('[data-weather-content]');
-    const error = card.querySelector('[data-weather-error]');
-
-    const setText = (selector: string, value: string) => {
-      const element = card.querySelector(selector);
-      if (element) element.textContent = value;
-    };
-
-    fetch('/api/weather', { headers: { Accept: 'application/json' } })
-      .then((response) => {
-        if (!response.ok) throw new Error('Weather request failed');
-        return response.json();
-      })
-      .then((weather: WeatherResponse) => {
-        setText('[data-weather-icon]', weather.current.icon);
-        setText('[data-weather-temperature]', `${Math.round(weather.current.temperature)}°`);
-        const thunder = [82, 95, 96, 99].includes(weather.current.weatherCode);
-        setText(
-          '[data-weather-condition]',
-          `${weather.current.isDay !== false ? '日間' : '夜間'} · ${thunder ? '雷雨警示' : weather.current.condition}`,
-        );
-        setText('[data-weather-apparent]', `${Math.round(weather.current.apparentTemperature)}°`);
-        setText(
-          '[data-weather-range]',
-          `${Math.round(weather.today.maxTemperature)}°／${Math.round(weather.today.minTemperature)}°`,
-        );
-        setText('[data-weather-rain]', `${Math.round(weather.today.precipitationProbability)}%`);
-        setText('[data-weather-wind]', `${Math.round(weather.current.windSpeed)} km/h`);
-        setText('[data-weather-gust]', `${Math.round(weather.today.maxWindGust)} km/h`);
-        setText('[data-weather-advice-title]', weather.advice.title);
-        setText('[data-weather-advice-text]', weather.advice.text);
-
-        const advice = card.querySelector('[data-weather-advice]');
-        if (advice instanceof HTMLElement) advice.dataset.level = weather.advice.level;
-
-        const updated = new Date(weather.updatedAt);
-        setText(
-          '[data-weather-updated]',
-          `更新於 ${new Intl.DateTimeFormat('zh-TW', {
-            month: 'numeric',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false,
-          }).format(updated)}`,
-        );
-
-        const source = card.querySelector('[data-weather-source]');
-        if (source instanceof HTMLAnchorElement) {
-          source.textContent = weather.source.name;
-          source.href = weather.source.url;
-        }
-
-        const days = card.querySelector('[data-weather-days]');
-        if (days instanceof HTMLUListElement) {
-          days.replaceChildren(
-            ...weather.daily.map((day) => {
-              const item = document.createElement('li');
-              const lead = document.createElement('div');
-              const label = document.createElement('strong');
-              const condition = document.createElement('span');
-              const values = document.createElement('div');
-              const temperatures = document.createElement('strong');
-              const rain = document.createElement('span');
-
-              label.textContent = day.label;
-              condition.textContent = `${day.icon} ${day.condition}`;
-              temperatures.textContent = `${Math.round(day.maxTemperature)}°／${Math.round(day.minTemperature)}°`;
-              rain.textContent = `降雨 ${Math.round(day.precipitationProbability)}%`;
-              lead.append(label, condition);
-              values.append(temperatures, rain);
-              item.append(lead, values);
-              return item;
-            }),
-          );
-        }
-
-        if (loading instanceof HTMLElement) loading.hidden = true;
-        if (error instanceof HTMLElement) error.hidden = true;
-        if (content instanceof HTMLElement) content.hidden = false;
-        card.setAttribute('aria-busy', 'false');
-      })
-      .catch(() => {
-        if (loading instanceof HTMLElement) loading.hidden = true;
-        if (content instanceof HTMLElement) content.hidden = true;
-        if (error instanceof HTMLElement) error.hidden = false;
-        setText('[data-weather-updated]', '資料暫時無法取得');
-        card.setAttribute('aria-busy', 'false');
-      });
-  });
-</script>

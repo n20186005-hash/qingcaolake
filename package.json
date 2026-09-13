@@ -6,12 +6,15 @@
   "description": "青草湖旅遊指南 — 獨立遊客指南",
   "scripts": {
     "dev": "astro dev",
-    "dev:cloudflare": "pnpm build && wrangler pages dev dist",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "pnpm build && wrangler dev",
+    "preview:astro": "astro preview",
+    "deploy": "pnpm build && wrangler deploy",
+    "cf-typegen": "wrangler types",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^5.1.0",
     "sharp": "^0.33.5"

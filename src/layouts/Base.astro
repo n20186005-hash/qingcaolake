@@ -28,5 +28,15 @@ const props = Astro.props;
       <slot />
     </main>
     <Footer />
+    <script>
+      // PWA：僅在正式建置環境註冊 Service Worker，避免開發時讀到舊快取
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            /* 註冊失敗不影響瀏覽 */
+          });
+        });
+      }
+    </script>
   </body>
 </html>

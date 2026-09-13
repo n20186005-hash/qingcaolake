@@ -1,0 +1,291 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import SourceList from '../../components/SourceList.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
+import { ROUTES } from '../../data/routes';
+import { AUDIENCE_PLANS } from '../../data/audiences';
+import { INTENTS } from '../../data/routes';
+import { SITE } from '../../data/site';
+import { ENTITY, ATTRACTION_ENTITY_ID } from '../../data/entity';
+
+interface Pick {
+  id: string;
+  title: string;
+  href: string;
+  summary: string;
+  duration: string;
+  walk: string;
+  audience: string;
+  time: string[];
+  company: string[];
+  goal: string[];
+}
+
+const picks: Pick[] = [
+  {
+    id: 'one-hour',
+    title: '一小時精華路線',
+    href: '/routes/half-day/#one-hour',
+    summary: '停車場 → 水域遊憩中心 → 映月橋 → 於飛島 → 返回，把最具代表性的畫面收進一小時。',
+    duration: '約 1 小時',
+    walk: '約 1.5 公里',
+    audience: '第一次來、長者、情侶、時間有限',
+    time: ['1h'],
+    company: ['family', 'senior', 'any'],
+    goal: ['photo', 'walk'],
+  },
+  {
+    id: 'two-hours',
+    title: '兩小時環湖路線',
+    href: '/routes/half-day/#two-hours',
+    summary: '完整繞湖一圈，串連映月橋、於飛島、鳳凰橋與明湖公園，是最標準的青草湖走法。',
+    duration: '約 2 小時',
+    walk: '約 3 公里',
+    audience: '腳力正常、想完整看完一圈',
+    time: ['2h'],
+    company: ['any'],
+    goal: ['walk', 'eco'],
+  },
+  {
+    id: 'half-day-family',
+    title: '半日親子路線',
+    href: '/routes/half-day/#family',
+    summary: '明湖公園放電＋搭船＋散步，中間安排用餐與休息，全程可隨時縮短。',
+    duration: '約 3—4 小時',
+    walk: '彈性，含休息與用餐',
+    audience: '帶孩子、想坐船、想慢慢玩',
+    time: ['half'],
+    company: ['family'],
+    goal: ['water', 'walk'],
+  },
+  {
+    id: 'full-day',
+    title: '全日路線',
+    href: '/routes/full-day/',
+    summary: '上午環湖、中午市區用餐、下午串連周邊景點，把新竹東區的行程排成一整天。',
+    duration: '約 6—8 小時',
+    walk: '約 4—6 公里',
+    audience: '自駕、想把周邊一起玩完',
+    time: ['full'],
+    company: ['any'],
+    goal: ['walk', 'eco', 'photo'],
+  },
+  {
+    id: 'audience-family',
+    title: '親子家庭路線',
+    href: '/routes/by-audience/#family',
+    summary: '以廁所、樹蔭與草地為節點規劃，隨時能折返，重點是讓孩子有地方跑。',
+    duration: '約 2—2.5 小時',
+    walk: '約 1.5 公里（可縮短）',
+    audience: '有 3 歲以上幼童、推車同行',
+    time: ['2h'],
+    company: ['family'],
+    goal: ['water', 'walk'],
+  },
+  {
+    id: 'audience-photography',
+    title: '攝影與自然觀察路線',
+    href: '/routes/by-audience/#photography',
+    summary: '依光線安排動線：清晨拍倒影、黃昏拍剪影，冬季還能同時賞候鳥。',
+    duration: '約 3—4 小時',
+    walk: '約 3 公里',
+    audience: '攝影愛好者、賞鳥者',
+    time: ['half'],
+    company: ['photo'],
+    goal: ['photo', 'eco'],
+  },
+  {
+    id: 'audience-accessible',
+    title: '低體力與無障礙優先路線',
+    href: '/routes/by-audience/#accessible',
+    summary: '只取起伏最小、鋪面最完整的路段，全程可坐下休息，原路折返。',
+    duration: '約 1—1.5 小時',
+    walk: '約 0.8—1 公里',
+    audience: '長者、輪椅或助行器使用者、推車家庭',
+    time: ['1h'],
+    company: ['senior'],
+    goal: ['walk'],
+  },
+];
+
+const filters = [
+  { key: 'time', label: '可用時間', options: [
+    { value: '1h', label: '1 小時' },
+    { value: '2h', label: '2 小時' },
+    { value: 'half', label: '半日' },
+    { value: 'full', label: '全日' },
+  ] },
+  { key: 'company', label: '同行者', options: [
+    { value: 'family', label: '親子家庭' },
+    { value: 'senior', label: '長者／低體力' },
+    { value: 'photo', label: '攝影與自然' },
+    { value: 'any', label: '情侶朋友' },
+  ] },
+  { key: 'goal', label: '主要目的', options: [
+    { value: 'photo', label: '拍照' },
+    { value: 'water', label: '水上活動' },
+    { value: 'walk', label: '走步道' },
+    { value: 'eco', label: '認識生態' },
+  ] },
+];
+
+const routeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${ENTITY.fullName}（${ENTITY.localName}）建議遊覽路線`,
+  itemListElement: picks.map((pick, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pick.title,
+    url: new URL(pick.href, SITE.url).href,
+    item: {
+      '@type': 'TouristTrip',
+      name: pick.title,
+      description: pick.summary,
+      itinerary: { '@id': ATTRACTION_ENTITY_ID },
+    },
+  })),
+};
+---
+<ContentPage
+  title="青草湖遊玩路線總覽｜半日、全日與按人群選擇"
+  h1="青草湖遊玩路線總覽"
+  description="青草湖（Green Grass Lake）路線總覽與選擇器：依可用時間、同行者與目的，挑出一小時精華、兩小時環湖、半日親子、全日行程，以及親子家庭、攝影自然、低體力無障礙三條定制路線。"
+  path="/routes/"
+  ogImage="yingyueReflection"
+  intro="青草湖可以走一小時，也可以玩一整天。這個頁面把七條路線放在一起，用三個問題幫你挑出最合適的一條。"
+  crumbs={[{ label: '遊玩路線' }]}
+  jsonld={[routeSchema]}
+>
+  <p class="lead">
+    路線沒有好壞，只有適不適合。先回答三個問題——你有多少時間、跟誰來、最想做什麼——
+    下面的選擇器就會幫你篩出適合的路線。
+  </p>
+
+  <h2 id="selector">路線選擇器</h2>
+  <div class="filters" data-route-filters>
+    {filters.map((group) => (
+      <div class="filters__group" data-filter-group={group.key}>
+        <span>{group.label}</span>
+        <button type="button" data-filter="all" aria-pressed="true">不限</button>
+        {group.options.map((option) => (
+          <button type="button" data-filter={option.value} aria-pressed="false">{option.label}</button>
+        ))}
+      </div>
+    ))}
+  </div>
+  <p class="pick__empty" data-route-empty hidden>目前條件沒有完全符合的路線，建議放寬其中一項條件，或直接看下方的完整清單。</p>
+
+  <div class="pick-list" data-route-list>
+    {picks.map((pick) => (
+      <article
+        class="pick"
+        data-time={pick.time.join(' ')}
+        data-company={pick.company.join(' ')}
+        data-goal={pick.goal.join(' ')}
+      >
+        <h3><a href={pick.href}>{pick.title}</a></h3>
+        <div class="pick__tags">
+          <span class="chip">{pick.duration}</span>
+          <span class="chip">{pick.walk}</span>
+        </div>
+        <p>{pick.summary}</p>
+        <div class="pick__meta">
+          <span>適合：{pick.audience}</span>
+          <a href={pick.href}>看這條路線的逐站說明 ›</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="by-time">按時間挑：一小時到一整天</h2>
+  <ul>
+    {ROUTES.map((route) => (
+      <li>
+        <strong>{route.name}</strong>（{route.duration}，{route.walk}）——
+        {route.steps.join(' → ')}。適合{route.audience}。
+        <a href={route.href}>看詳細說明 ›</a>
+      </li>
+    ))}
+    <li>
+      <strong>全日路線</strong>（約 6—8 小時）——上午環湖、中午用餐、下午串連周邊景點。
+      <a href="/routes/full-day/">看全日行程 ›</a>
+    </li>
+  </ul>
+
+  <h2 id="by-intent">按目的挑：你今天想怎麼玩</h2>
+  <ul>
+    {INTENTS.map((intent) => (
+      <li>
+        <strong>{intent.need}</strong> → 建議：<a href={intent.href}>{intent.recommend}</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="by-audience">按人群挑：三條客製路線</h2>
+  <div class="topic-grid">
+    {AUDIENCE_PLANS.map((plan) => (
+      <a class="topic" href={`/routes/by-audience/#${plan.id}`}>
+        <b>{plan.name}</b>
+        <span>{plan.forWho}</span>
+        <i>{plan.duration} · {plan.distance} ›</i>
+      </a>
+    ))}
+  </div>
+
+  <h2 id="principles">排路線前的四個原則</h2>
+  <ol>
+    <li><strong>先確認開放狀況</strong>：水上活動固定星期二休息，並可能因天候與水位暫停；把搭船排進行程前先確認當日是否開放。</li>
+    <li><strong>把風勢算進去</strong>：新竹風大，湖面與橋上的體感比市區更明顯，強風時段不建議安排長時間停留或搭船。</li>
+    <li><strong>避開正午</strong>：夏季 11:30—15:00 日照與地面溫度最高，改到清晨或傍晚，體驗差別很大。</li>
+    <li><strong>留折返餘裕</strong>：路線都設計成可以中途縮短，帶著長者或幼童時尤其重要。</li>
+  </ol>
+
+  <SourceList keys={['hsinchu-tourism-lake', 'hsinchu-tourism-water', 'hsinchu-city-parking']} />
+  <SourcesSection title="路線規劃的資料來源" keys={['hsinchu-tourism-lake', 'hsinchu-tourism-water', 'hsinchu-city-parking']} showRatingSource={false} />
+</ContentPage>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-route-filters]');
+  const list = document.querySelector<HTMLElement>('[data-route-list]');
+  const empty = document.querySelector<HTMLElement>('[data-route-empty]');
+
+  if (root && list) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-filter]'));
+    const items = Array.from(list.querySelectorAll<HTMLElement>('.pick'));
+    const state: Record<string, string> = {};
+
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-group]'));
+
+    function apply() {
+      let visible = 0;
+      items.forEach((item) => {
+        const match = Object.entries(state).every(([key, value]) => {
+          if (value === 'all') return true;
+          const raw = item.dataset[key as 'time' | 'company' | 'goal'] ?? '';
+          return raw.split(/\s+/).includes(value);
+        });
+        item.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (empty) empty.hidden = visible > 0;
+    }
+
+    groups.forEach((group) => {
+      const key = group.dataset.filterGroup ?? '';
+      state[key] = 'all';
+      group.querySelectorAll<HTMLButtonElement>('button[data-filter]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const value = button.dataset.filter ?? 'all';
+          state[key] = value;
+          group.querySelectorAll<HTMLButtonElement>('button[data-filter]').forEach((other) => {
+            other.setAttribute('aria-pressed', String(other === button));
+          });
+          apply();
+        });
+      });
+    });
+
+    void buttons;
+  }
+</script>

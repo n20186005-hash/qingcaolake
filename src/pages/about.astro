@@ -1,11 +1,12 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
+import SourcesSection from '../components/SourcesSection.astro';
 import { SITE } from '../data/site';
 ---
 <ContentPage
   title="關於青草湖旅遊指南｜獨立、非官方的遊客資訊網站"
   h1="關於本站"
-  description="青草湖旅遊指南是獨立經營的遊客資訊網站，專注新竹青草湖的出發前決策：交通、停車、環湖、水上活動與路線。"
+  description="青草湖旅遊指南是獨立經營的遊客資訊網站，專注新竹青草湖（Green Grass Lake）的出發前決策：交通、停車、環湖、水上活動與路線。"
   path="/about/"
   ogImage="hero"
   intro="我們只做一件事：把「新竹青草湖」這一個景點的出發前決策，做到最完整、最實用。"
@@ -36,5 +37,14 @@ import { SITE } from '../data/site';
     <li>資料勘誤：<a href={`mailto:${SITE.correctionsEmail}`}>{SITE.correctionsEmail}</a></li>
   </ul>
 
+  <h2>我們如何處理評分與評論</h2>
+  <p>
+    本站會同步顯示青草湖在 Google 地圖上的公開評分與評論數，並在頁面標註來源與查詢日期。
+    評分屬易變資訊，會隨時間與新評論變動，出發前請以 Google 地圖即時資料為準。
+    我們不代為背書，也不使用虛構的評分或評論數。
+  </p>
+
   <p style="margin-top:2em"><a href="/sources/">查看資料來源與核驗機制 ›</a></p>
+
+  <SourcesSection title="關於本站的資料來源" />
 </ContentPage>

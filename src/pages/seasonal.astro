@@ -1,0 +1,143 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import SourceList from '../components/SourceList.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import Photo from '../components/Photo.astro';
+import { CLIMATE_TABLE, CLIMATE_CONTEXT, CLIMATE_NOTE, SEASONS, MONTH_GUIDE } from '../data/seasonal';
+import { ENTITY } from '../data/entity';
+
+const seasonClass: Record<string, string> = {
+  spring: '#4f7d54',
+  summer: '#c98a2b',
+  autumn: '#a1603a',
+  winter: '#3d6079',
+};
+---
+<ContentPage
+  title="青草湖季節攻略｜氣象、水況與生態的四季對照"
+  h1="青草湖季節攻略：什麼時候來、會遇到什麼"
+  description="青草湖（Green Grass Lake）四季遊覽策略：新竹地區長期氣候平均、湖水水位與水色變化、鳥類與生態觀察重點，並附 12 個月速查表與各季注意事項。"
+  path="/seasonal/"
+  ogImage="panorama"
+  intro="同一座湖，四季完全不同。這一頁把「氣象、水況、生態」三件事放在一起對照，讓你在挑日期時就知道會遇到什麼、該帶什麼。"
+  crumbs={[{ label: '季節攻略' }]}
+>
+  <p class="lead">
+    決定哪一天來青草湖，比決定怎麼玩影響更大：風勢決定湖面能不能拍到倒影，
+    水位決定岸邊能不能走，季節決定你會不會遇到候鳥或雷雨。以下整理成可以照著排行程的表格。
+  </p>
+
+  <p>
+    <a class="btn btn--ghost" href="/#weather">先看今天的天氣與未來一週預報 ›</a>
+  </p>
+
+  <h2 id="climate">先理解青草湖的氣候背景</h2>
+  <p>
+    {ENTITY.localName}位於{ENTITY.regionLocal}{ENTITY.localityLocal}，屬副熱帶季風氣候，
+    但因為緊鄰丘陵與湖面，實際體感與市區有明顯差異：
+  </p>
+  <ul>
+    {CLIMATE_CONTEXT.traits.map((trait) => <li>{trait}</li>)}
+  </ul>
+  <p class="sources__meta">氣候統計基準：{CLIMATE_CONTEXT.station}，{CLIMATE_CONTEXT.period}。</p>
+
+  <h2 id="table">季度遊覽策略表：氣象 × 水況 × 生態</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <caption class="visually-hidden">青草湖四季在溫度、降雨、風勢、水位與人潮上的差異</caption>
+      <thead>
+        <tr>
+          <th scope="col">觀察面向</th>
+          <th scope="col">春季 3—5 月</th>
+          <th scope="col">夏季 6—8 月</th>
+          <th scope="col">秋季 9—11 月</th>
+          <th scope="col">冬季 12—2 月</th>
+        </tr>
+      </thead>
+      <tbody>
+        {CLIMATE_TABLE.map((row) => (
+          <tr>
+            <th scope="row">{row.item}</th>
+            <td>{row.spring}</td>
+            <td>{row.summer}</td>
+            <td>{row.autumn}</td>
+            <td>{row.winter}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="sources__meta">{CLIMATE_NOTE}</p>
+
+  <h2 id="seasons">四季怎麼安排</h2>
+  <div class="season-grid">
+    {SEASONS.map((season) => (
+      <article class="season-card" id={season.id} style={`border-top:4px solid ${seasonClass[season.id]}`}>
+        <div class="season-card__head">
+          <h3>{season.name}</h3>
+          <span>{season.months}</span>
+        </div>
+        <p class="season-card__headline">{season.headline}</p>
+        <dl>
+          <dt>氣象</dt>
+          <dd>{season.weather}</dd>
+          <dt>水況與水質</dt>
+          <dd>{season.water}</dd>
+          <dt>生態觀察</dt>
+          <dd>{season.wildlife}</dd>
+          <dt>最適合</dt>
+          <dd>{season.bestFor}</dd>
+        </dl>
+        <ul class="season-card__watch">
+          {season.watch.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <Photo name="lingyinLantern" caption="季節不同，湖畔的光線與人潮也完全不同" />
+
+  <h2 id="months">12 個月速查表</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col">月份</th>
+          <th scope="col">天氣概況</th>
+          <th scope="col">這個月的重點</th>
+        </tr>
+      </thead>
+      <tbody>
+        {MONTH_GUIDE.map((row) => (
+          <tr>
+            <th scope="row">{row.month}</th>
+            <td>{row.weather}</td>
+            <td>{row.focus}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="method">這張表是怎麼做出來的</h2>
+  <p>
+    我們把「氣象長期平均、水位與水色、鳥況與生態」分成三條軸線，再對照實際走訪時的觀察，
+    整理成可以決策的區間，而不是單一數字。這樣做的原因很簡單：
+    訪客要回答的是「這週末要不要去、要帶什麼」，不是「年平均雨量是幾毫米」。
+  </p>
+  <ul>
+    <li><strong>氣象</strong>：以長期氣候平均判斷季節特性（風勢、降雨節奏、體感），單日狀況仍要看即時預報。</li>
+    <li><strong>水況</strong>：水位受降雨與上游調節影響，枯水期與豐水期差異明顯；水色則與泥沙與藻類有關。</li>
+    <li><strong>生態</strong>：以水鳥為主要觀察指標，冬候鳥抵達與北返的時間是最明顯的分界。</li>
+  </ul>
+
+  <div class="callout">
+    <strong>三個常見誤解：</strong>
+    ①「夏天最適合來」——其實夏季正午高溫與午後雷雨風險最高，清晨與傍晚反而更舒服；
+    ②「下雨就別去」——短暫陣雨後的湖區常起霧，是另一種風景，關鍵是避開雷雨與強風；
+    ③「水位低不好看」——枯水期露出的泥灘正是水鳥覓食區，也是觀察湖泊地形最好的時候。
+  </div>
+
+  <SourceList keys={['cwa-climate', 'cwa-weather', 'hsinchu-tourism-lake']} />
+  <SourcesSection title="季節判讀的資料來源" keys={['cwa-climate', 'cwa-weather', 'taiwan-biodiversity', 'hsinchu-environment']} />
+</ContentPage>

@@ -1,13 +1,14 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
 import SourceList from '../components/SourceList.astro';
+import SourcesSection from '../components/SourcesSection.astro';
 import { PARKING } from '../data/facts';
-import { GOOGLE_MAPS } from '../data/site';
+import { ENTITY } from '../data/entity';
 ---
 <ContentPage
   title="青草湖停車場指南｜66 個車位、每小時 30 元、24 小時營運"
   h1="青草湖停車場完整指南"
-  description="青草湖停車位置、費用與替代方案。官方停車場位於明湖路 1075 巷 101 號，66 個汽車位、每小時 30 元、24 小時營運。"
+  description="青草湖（Green Grass Lake）停車位置、費用與替代方案。官方停車場位於明湖路 1075 巷 101 號，66 個汽車位、每小時 30 元、24 小時營運。"
   path="/parking/"
   ogImage="lake2022i"
   intro="開車來青草湖，停車其實不難。官方停車場就在湖區旁，走到映月橋只要幾分鐘。以下整理位置、收費與假日備案。"
@@ -36,7 +37,7 @@ import { GOOGLE_MAPS } from '../data/site';
 
   <h2>實際怎麼使用</h2>
   <ul>
-    <li>可直接開啟 <a href={GOOGLE_MAPS.placeUrl} rel="noopener" target="_blank">Google Maps 青草湖正確地標</a>導航。</li>
+    <li>可直接開啟 <a href={ENTITY.mapsShareUrl} rel="noopener" target="_blank">Google Maps Green Grass Lake（青草湖）地標</a>導航。</li>
     <li>停好車後往水域遊憩中心方向走，即接上環湖步道與映月橋。</li>
     <li>採計時收費，短暫停留成本低；久留野餐則要留意累計時數。</li>
   </ul>
@@ -58,4 +59,6 @@ import { GOOGLE_MAPS } from '../data/site';
   <p>自駕的親子家庭與長者最方便，車程短、下車即達步道。若只是想散步一小時，計時停車很划算。</p>
 
   <SourceList keys={['hsinchu-city-parking', 'hsinchu-tourism-lake']} />
+
+  <SourcesSection title="停車資訊的資料來源" />
 </ContentPage>

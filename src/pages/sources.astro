@@ -1,12 +1,14 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
 import SourceList from '../components/SourceList.astro';
+import GoogleRating from '../components/GoogleRating.astro';
 import { IMAGES } from '../data/images';
+import { ENTITY, formatNumber } from '../data/entity';
 ---
 <ContentPage
   title="資料來源與核驗機制｜青草湖旅遊指南"
   h1="資料來源與核驗機制"
-  description="青草湖旅遊指南的資料來源、核驗頻率與圖片授權說明。資料以官方單位公告為主。"
+  description="青草湖（Green Grass Lake）旅遊指南的資料來源、核驗頻率、Google 評分同步與圖片授權說明。資料以官方單位公告為主。"
   path="/sources/"
   ogImage="old"
   intro="這裡公開我們的資料來源、核驗頻率與圖片授權，讓你判斷資訊的可信度。"
@@ -35,9 +37,22 @@ import { IMAGES } from '../data/images';
         <tr><td>公車路線</td><td>每 3 個月</td></tr>
         <tr><td>景點歷史</td><td>每年檢查</td></tr>
         <tr><td>路線與地圖</td><td>有施工或封閉時更新</td></tr>
+        <tr><td>Google 評分與評論數</td><td>每次改版時同步，並標註查詢日期</td></tr>
       </tbody>
     </table>
   </div>
+
+  <h2>評分與評論來源</h2>
+  <p>
+    頁面上的青草湖評分與評論數同步自 Google 地圖的公開地標，並標註查詢日期，僅供讀者參考，
+    不代表本站對景點的評價。此為易變資訊，會隨新增評論變動，出發前請以
+    <a href={ENTITY.rating.sourceUrl} rel="nofollow noopener" target="_blank">
+      Google 地圖 Green Grass Lake（青草湖）地標
+    </a>
+    的即時資料為準。目前同步值為 {ENTITY.rating.value}／{ENTITY.rating.bestRating}、
+    {formatNumber(ENTITY.rating.reviewCount)} 則評論，查詢日期 {ENTITY.rating.checkedAt.replace(/-/g, '/')}。
+  </p>
+  <GoogleRating />
 
   <h2>圖片授權</h2>
   <p>本站照片均為 Wikimedia Commons 之姓名標示（CC BY / CC BY-SA）授權作品，原作者與授權如下：</p>

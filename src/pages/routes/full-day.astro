@@ -1,0 +1,134 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import SourceList from '../../components/SourceList.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
+import Photo from '../../components/Photo.astro';
+
+const schedule = [
+  { time: '08:40', place: '停車場', stay: '20 分鐘', note: '提早抵達避開假日車潮，先上洗手間、補水。' },
+  { time: '09:00', place: '環湖步道（完整一圈）', stay: '2 小時', note: '順時針或逆時針皆可；建議先走映月橋、於飛島段，光線與人潮都較舒服。' },
+  { time: '11:00', place: '鳳凰橋與青草湖風景紀念碑', stay: '40 分鐘', note: '鳳凰橋是歷史地標，紀念碑需上坡，可俯拍湖面與映月橋。' },
+  { time: '11:40', place: '水域遊憩中心', stay: '30 分鐘', note: '確認當日船班與 SUP 是否開放，順便休息、上洗手間。' },
+  { time: '12:15', place: '用餐（類型：麵食、小吃、合菜、素食皆可）', stay: '1 小時', note: '湖區周邊選擇有限，多數人會往市區移動；先用餐再繼續下午行程。' },
+  { time: '13:30', place: '新竹市區景點擇一', stay: '1.5—2 小時', note: '玻璃工藝博物館、市立動物園、新竹公園一帶，或市區廟宇與老街區。' },
+  { time: '15:30', place: '咖啡或甜點休息', stay: '40 分鐘', note: '下午最熱或起風的時段，安排室內休息，順便等光線轉好。' },
+  { time: '16:30', place: '回到青草湖（黃昏場）', stay: '1.5 小時', note: '傍晚風勢通常較弱，湖面倒影與夕陽是全日最值得留時間的一段。' },
+  { time: '18:00', place: '賦歸或晚餐', stay: '彈性', note: '冬季日落早，建議提早收尾；夏季可延後到 18:30 後。' },
+];
+
+const nearby = [
+  { name: '靈隱寺', note: '湖畔的佛教寺院，與環湖步道相連，可一併造訪。', href: '/attractions/lingyin-temple/' },
+  { name: '明湖公園', note: '開闊草地與休憩空間，適合野餐、放電與短暫休息。', href: '/attractions/minghu-park/' },
+  { name: '鳳凰橋與紀念碑', note: '台語電影取景地與建壩紀念碑，是理解青草湖歷史的入口。', href: '/attractions/fenghuang-bridge/' },
+  { name: '新竹公園一帶', note: '玻璃工藝博物館、市立動物園與湖畔綠地集中在同一區，適合下午串連。' },
+  { name: '市區廟宇與老街區', note: '城隍廟、竹蓮寺一帶是新竹小吃與信仰的核心，用餐與文化體驗一次滿足。' },
+  { name: '十七公里海岸線與南寮', note: '若時間充裕，可接海線行程看夕陽；車程約 20—30 分鐘。' },
+];
+
+const backup = [
+  { condition: '午後雷陣雨', plan: '上午完成環湖，14:00 後改為室內行程（博物館、工藝館、咖啡店），雨停再回湖區拍倒影。' },
+  { condition: '強風（東北季風）', plan: '縮短橋上與湖面停留時間，改走林蔭較多的路段，並把拍照重點放在近景與樹影。' },
+  { condition: '高溫超過 35°C', plan: '把戶外行程移到 08:00—10:30 與 16:30 後，中午全程室內。' },
+  { condition: '颱風或豪雨警報', plan: '取消湖區行程，改為市區室內備案；山區與湖畔落枝風險高，不要勉強前往。' },
+];
+---
+<ContentPage
+  title="青草湖全日遊路線｜一天玩完湖區與新竹市區"
+  h1="青草湖全日遊路線（約 6—8 小時）"
+  description="青草湖（Green Grass Lake）全日行程規劃：上午完整環湖、中午用餐、下午串連新竹市區景點、傍晚回到湖畔拍夕陽，並附雨天與強風的替代方案。"
+  path="/routes/full-day/"
+  ogImage="panorama2022"
+  intro="如果您有一整天，青草湖值得慢慢走，而不是快閃。這條路線把上午的湖區、中午的用餐、下午的市區景點與傍晚的湖畔光線排成一整天。"
+  crumbs={[{ label: '遊玩路線', href: '/routes/' }, { label: '全日路線' }]}
+>
+  <p class="lead">
+    全日行程的關鍵不是「去更多地方」，而是「把對的時間留給對的地點」：
+    上午走步道、中午避太陽、傍晚回湖邊。以下時間可依季節與體力自行前後移動。
+  </p>
+
+  <h2 id="schedule">建議時間表</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col">時間</th>
+          <th scope="col">地點</th>
+          <th scope="col">停留</th>
+          <th scope="col">說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        {schedule.map((row) => (
+          <tr>
+            <th scope="row">{row.time}</th>
+            <td>{row.place}</td>
+            <td>{row.stay}</td>
+            <td>{row.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <Photo name="panorama2022" caption="全日的節奏是「上午走路、中午避熱、傍晚看光」" />
+
+  <h2 id="nearby">下午可以串連的周邊景點</h2>
+  <p>以下都是湖區內或車程 30 分鐘內的選項，挑一到兩個就好，不必全排。</p>
+  <ul class="entity-landmarks">
+    {nearby.map((item) => (
+      <li>
+        {item.href ? (
+          <a href={item.href}>{item.name} <small>站內景點頁</small></a>
+        ) : (
+          <strong>{item.name}</strong>
+        )}
+        <span>{item.note}</span>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="budget">時間與成本預算</h2>
+  <ul>
+    <li><strong>步行量</strong>：環湖約 3 公里，加上紀念碑與市區景點，全日合計約 4—6 公里。</li>
+    <li><strong>交通</strong>：自駕最有效率；以公車與 YouBike 串連時，請多留 30—40 分鐘轉乘時間。</li>
+    <li><strong>費用</strong>：公共湖區免費；支出主要是停車費、餐飲與水上活動（若要搭船）。</li>
+    <li><strong>休息</strong>：建議至少安排兩段室內休息，避免全日曝曬造成疲勞。</li>
+  </ul>
+
+  <h2 id="backup">天候備案</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col">狀況</th>
+          <th scope="col">替代做法</th>
+        </tr>
+      </thead>
+      <tbody>
+        {backup.map((row) => (
+          <tr>
+            <th scope="row">{row.condition}</th>
+            <td>{row.plan}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    出發前請先看<a href="/#weather">即時天氣與一週預報</a>；若想了解各季節的差異，請見
+    <a href="/seasonal/">季節遊覽策略</a>。
+  </p>
+
+  <h2 id="checklist">全日裝備清單</h2>
+  <ul>
+    <li>飲水 1,000 ml 以上、簡單行動糧</li>
+    <li>防曬（帽子、太陽眼鏡、防曬乳）與防蚊液</li>
+    <li>輕便雨衣（湖區風大，雨傘較不實用）與防風外套</li>
+    <li>行動電源、離線地圖、現金與行動支付</li>
+    <li>若安排水上活動：替換衣物、毛巾、防水袋</li>
+    <li>個人常備藥品與簡易外傷處理用品</li>
+  </ul>
+
+  <SourceList keys={['hsinchu-tourism-lake', 'hsinchu-city-parking', 'taiwan-tourism-eng']} />
+  <SourcesSection title="全日路線規劃的資料來源" keys={['hsinchu-tourism-lake', 'hsinchu-city-parking', 'taiwan-tourism-eng']} showRatingSource={false} />
+</ContentPage>

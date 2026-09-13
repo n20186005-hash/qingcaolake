@@ -1,0 +1,44 @@
+---
+import { ENTITY, formatNumber } from '../data/entity';
+
+interface Props {
+  /** 是否顯示「類別」欄位 */
+  showCategory?: boolean;
+}
+
+const { showCategory = true } = Astro.props;
+
+const { value, reviewCount, bestRating, category, categoryLocal, sourceLabel, sourceUrl, checkedAt } =
+  ENTITY.rating;
+
+const pct = Math.max(0, Math.min(100, (value / bestRating) * 100));
+const checkedAtLabel = checkedAt.replace(/-/g, '/');
+---
+
+<div class="rating-card">
+  <div class="rating-card__head">
+    <span class="rating-card__score">{value.toFixed(1)}</span>
+    <span
+      class="rating-card__stars"
+      role="img"
+      aria-label={`Google 評分 ${value} 分，滿分 ${bestRating} 分`}
+    >
+      <span class="rating-card__stars-bg" aria-hidden="true">★★★★★</span>
+      <span class="rating-card__stars-fg" style={`width:${pct}%`} aria-hidden="true">★★★★★</span>
+    </span>
+    <span class="rating-card__count">({formatNumber(reviewCount)})</span>
+  </div>
+
+  <dl class="rating-card__facts">
+    <div><dt>評價來源</dt><dd>Google 地圖</dd></div>
+    <div><dt>評論數</dt><dd>{formatNumber(reviewCount)} 則</dd></div>
+    {showCategory && <div><dt>類別</dt><dd>{categoryLocal} {category}</dd></div>}
+    <div><dt>查詢日期</dt><dd>{checkedAtLabel}</dd></div>
+  </dl>
+
+  <p class="rating-card__source">
+    評分與評論數同步自
+    <a href={sourceUrl} rel="nofollow noopener" target="_blank">{sourceLabel}</a>。
+    評分與評論數會隨時間變動，出發前請以 Google 地圖即時資料為準。
+  </p>
+</div>

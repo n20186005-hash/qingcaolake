@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import ContentPage from '../../layouts/ContentPage.astro';
+import SourceList from '../../components/SourceList.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
+import { AUDIENCE_PLANS } from '../../data/audiences';
+import { IMAGES } from '../../data/images';
+---
+<ContentPage
+  title="青草湖按人群客製路線｜親子家庭、攝影自然、低體力無障礙"
+  h1="按人群定制的青草湖路線"
+  description="青草湖（Green Grass Lake）三條客製路線：親子家庭、攝影與自然觀察、低體力與無障礙優先。含逐站時間、攜帶清單、注意事項與縮短行程的方法。"
+  path="/routes/by-audience/"
+  ogImage="yingyueWide"
+  intro="同一座湖，帶孩子來、帶相機來、帶長輩來，路線就該不一樣。這三條路線的差別不在距離，而在節奏、停留點與風險判斷。"
+  crumbs={[{ label: '遊玩路線', href: '/routes/' }, { label: '按人群選路線' }]}
+>
+  <p class="lead">
+    很多人安排行程時只看「走多久」，但真正決定體驗的是同行者。
+    帶著幼童需要廁所與草地，帶著相機需要光線與等待，帶著長輩需要平坦與座位。
+    以下三條路線分別以這三種需求為主軸設計。
+  </p>
+
+  <h2 id="compare">三條路線快速比較</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col">路線</th>
+          <th scope="col">時間</th>
+          <th scope="col">距離</th>
+          <th scope="col">建議時段</th>
+          <th scope="col">核心考量</th>
+        </tr>
+      </thead>
+      <tbody>
+        {AUDIENCE_PLANS.map((plan) => (
+          <tr>
+            <th scope="row"><a href={`#${plan.id}`}>{plan.name}</a></th>
+            <td>{plan.duration}</td>
+            <td>{plan.distance}</td>
+            <td>{plan.bestTime}</td>
+            <td>{plan.pace}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {AUDIENCE_PLANS.map((plan) => (
+    <article class="audience" id={plan.id}>
+      <div class="audience__grid">
+        <div class="audience__media">
+          <Picture
+            src={IMAGES[plan.image].src}
+            formats={['avif', 'webp']}
+            widths={[420, 640, 900]}
+            sizes="(max-width: 860px) 100vw, 420px"
+            alt={IMAGES[plan.image].alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="audience__credit">
+            攝影：<a href={IMAGES[plan.image].source} rel="nofollow noopener" target="_blank">
+              {IMAGES[plan.image].credit}
+            </a>（{IMAGES[plan.image].license}）
+          </span>
+        </div>
+        <div class="audience__body">
+          <h3>
+            {plan.name}
+            <small>{plan.nameEn}</small>
+          </h3>
+          <dl class="audience__facts">
+            <div><dt>適合誰</dt><dd>{plan.forWho}</dd></div>
+            <div><dt>時間</dt><dd>{plan.duration}</dd></div>
+            <div><dt>距離</dt><dd>{plan.distance}</dd></div>
+            <div><dt>建議時段</dt><dd>{plan.bestTime}</dd></div>
+            <div><dt>節奏</dt><dd>{plan.pace}</dd></div>
+          </dl>
+          <p class="audience__why"><strong>為什麼這樣排：</strong>{plan.why}</p>
+
+          <ol class="audience__steps">
+            {plan.steps.map((step) => (
+              <li>
+                <div>
+                  <strong>{step.place}</strong>
+                  <em>{step.time}</em>
+                  <p>{step.note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="audience__cols">
+            <div>
+              <h4>建議攜帶</h4>
+              <ul>
+                {plan.bring.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h4>注意事項</h4>
+              <ul>
+                {plan.watch.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <p class="audience__shorten"><strong>想更輕鬆？</strong>{plan.shorten}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+
+  <h2 id="principles">三個通用的判斷原則</h2>
+  <ol>
+    <li><strong>以「最後一班回程」決定長度</strong>：不論哪一種人群，都先確認最晚什麼時候必須離開，再往前排行程。</li>
+    <li><strong>不確定就縮短</strong>：三條路線都能中途折返，寧可少走一段，也不要讓同行者勉強撐完。</li>
+    <li><strong>天候優先於行程</strong>：風大、雷雨、高溫時直接改路線或改期，湖區的風險比市區明顯。</li>
+  </ol>
+
+  <SourceList keys={['hsinchu-tourism-lake', 'hsinchu-tourism-water', 'hsinchu-city-parking']} />
+  <SourcesSection
+    title="路線設計的參考依據"
+    keys={['hsinchu-tourism-lake', 'hsinchu-tourism-water', 'hsinchu-city-parking', 'taiwan-tourism-safety']}
+    showRatingSource={false}
+  />
+</ContentPage>

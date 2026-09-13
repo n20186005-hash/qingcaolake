@@ -1,12 +1,13 @@
 ---
 import ContentPage from '../../layouts/ContentPage.astro';
 import SourceList from '../../components/SourceList.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
 import { WATER_PRICES, WATER_HOURS } from '../../data/facts';
 ---
 <ContentPage
   title="青草湖水上活動｜天鵝船、電動船、SUP 總覽與價格"
   h1="青草湖水上活動：天鵝船、電動船與 SUP"
-  description="青草湖水域遊憩活動總覽：造型踩踏船、電動船與 SUP 立式划槳的價格、營業時間、年齡限制與選擇建議。"
+  description="青草湖（Green Grass Lake）水域遊憩活動總覽：造型踩踏船、電動船與 SUP 立式划槳的價格、營業時間、年齡限制與選擇建議。"
   path="/water-activities/"
   ogImage="lake2022"
   intro="青草湖的水上活動由水域遊憩中心經營，有天鵝／踩踏船、電動船與 SUP。先幫你判斷該選哪一種，再看價格與注意事項。"
@@ -67,4 +68,6 @@ import { WATER_PRICES, WATER_HOURS } from '../../data/facts';
   </ul>
 
   <SourceList keys={['hsinchu-tourism-water', 'hsinchu-tourism-lake']} />
+
+  <SourcesSection title="水上活動資訊的資料來源" />
 </ContentPage>

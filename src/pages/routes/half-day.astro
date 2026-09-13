@@ -2,17 +2,25 @@
 import ContentPage from '../../layouts/ContentPage.astro';
 import RouteCard from '../../components/RouteCard.astro';
 import Photo from '../../components/Photo.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
 import { ROUTES } from '../../data/routes';
 ---
 <ContentPage
   title="青草湖半日遊路線｜一小時、兩小時環湖與親子行程"
   h1="青草湖遊玩路線：一小時、兩小時與半日遊"
-  description="青草湖半日遊路線規劃：一小時精華、兩小時環湖與半日親子行程，逐站說明時間、步行量與適合對象。"
+  description="青草湖（Green Grass Lake）半日遊路線規劃：一小時精華、兩小時環湖與半日親子行程，逐站說明時間、步行量與適合對象。"
   path="/routes/half-day/"
   ogImage="yingyueReflection"
   intro="與其記住每個景點，不如依你有多少時間、和誰一起來，直接挑一條路線。以下三條路線可依現場狀況彈性調整。"
-  crumbs={[{ label: '遊玩路線', href: '/routes/half-day/' }]}
+  crumbs={[{ label: '遊玩路線', href: '/routes/' }, { label: '半日與短程路線' }]}
 >
+  <p class="lead">
+    這一頁收錄一小時、兩小時與半日親子三條短程路線。
+    若時間充裕想排一整天，請看<a href="/routes/full-day/">全日路線</a>；
+    若想依同行者挑選（親子、攝影、低體力），請看<a href="/routes/by-audience/">按人群定制路線</a>，
+    或用<a href="/routes/">路線總覽與選擇器</a>快速篩選。
+  </p>
+
   <div class="grid grid--3">
     {ROUTES.map((r) => <RouteCard route={r} />)}
   </div>
@@ -56,4 +64,14 @@ import { ROUTES } from '../../data/routes';
     水上活動可能因天候、水位、活動或維護暫停，把坐船排進行程前，建議先確認當日是否開放。
   </div>
 
+  <h2 id="next">接下來可以看什麼</h2>
+  <ul>
+    <li><a href="/routes/full-day/">全日遊路線</a>：一天玩完湖區與新竹市區的完整時間表。</li>
+    <li><a href="/routes/by-audience/">按人群定制路線</a>：親子家庭、攝影自然、低體力無障礙三條客製方案。</li>
+    <li><a href="/seasonal/">季節遊覽策略</a>：依季節判斷風勢、水位與生態狀況。</li>
+    <li><a href="/facilities/">訪客服務與周邊設施</a>：洗手間、餐飲、住宿、加油充電等實用資訊。</li>
+    <li><a href="/stewardship/">科普與訪客責任</a>：水域安全、生態禮儀與無痕原則。</li>
+  </ul>
+
+  <SourcesSection title="路線規劃的資料來源" />
 </ContentPage>

@@ -2,9 +2,11 @@
 import ContentPage from '../../layouts/ContentPage.astro';
 import Photo from '../../components/Photo.astro';
 import SourceList from '../../components/SourceList.astro';
+import SourcesSection from '../../components/SourcesSection.astro';
 import { IMAGES } from '../../data/images';
 import { ATTRACTION_PAGES, type Attraction } from '../../data/places';
 import { SITE } from '../../data/site';
+import { ATTRACTION_ENTITY_ID } from '../../data/entity';
 
 export function getStaticPaths() {
   return ATTRACTION_PAGES.map((place) => ({
@@ -19,7 +21,7 @@ interface Props {
 
 const { place } = Astro.props;
 const title = `${place.name}｜位置、步行方式、拍照與停留建議`;
-const description = `${place.name}（${place.nameEn ?? place.name}）導覽：${place.feature}。含位置、從停車場怎麼走、建議停留、拍攝視角、行動友善資訊與下一站。`;
+const description = `${place.name}（${place.nameEn ?? place.name}）是 Green Grass Lake（青草湖）導覽景點：${place.feature}。含位置、從停車場怎麼走、建議停留、拍攝視角、行動友善資訊與下一站。`;
 
 const placeSchema = {
   '@context': 'https://schema.org',
@@ -30,8 +32,9 @@ const placeSchema = {
   url: new URL(place.href, SITE.url).href,
   containedInPlace: {
     '@type': 'Place',
-    name: '青草湖',
-    alternateName: ['Qingcao Lake', 'Green Grass Lake'],
+    name: 'Green Grass Lake（青草湖）',
+    alternateName: ['Qingcao Lake', 'Qing Cao Lake', 'Green Grass Lake'],
+    '@id': ATTRACTION_ENTITY_ID,
   },
 };
 ---
@@ -108,4 +111,6 @@ const placeSchema = {
     keys={place.sourceKeys}
     note="景點位置、步道與現場開放狀況可能因工程或管制調整，出發前請參考最新公告與現場指標。"
   />
+
+  <SourcesSection title={`${place.name}資訊的資料來源`} keys={place.sourceKeys} />
 </ContentPage>

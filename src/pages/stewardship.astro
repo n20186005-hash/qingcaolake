@@ -1,0 +1,115 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+import SourceList from '../components/SourceList.astro';
+import Photo from '../components/Photo.astro';
+import { RESPONSIBILITIES, TOP_THREE_RULES } from '../data/story';
+
+const leaveNoTrace = [
+  { title: '事先規劃與準備', text: '先看天氣、確認開放狀況與動線，減少臨時變更造成的風險與環境破壞。' },
+  { title: '走在既有的步道上', text: '不踩踏植被、不走進泥灘與水草區，避免壓實土壤與破壞鳥類巢位。' },
+  { title: '帶走所有垃圾', text: '包含食物殘渣、果皮與口罩。湖區清運頻率有限，隨手帶走最可靠。' },
+  { title: '不帶走自然物', text: '石頭、貝殼、植物都不要帶走，也不要在設施上留下刻痕。' },
+  { title: '降低用火與照明影響', text: '湖區不適合明火；夜間使用手電筒請避免長時間直射水面與樹林。' },
+  { title: '尊重野生動物', text: '不餵食、不追逐、不放生；保持距離就是最好的觀察方式。' },
+  { title: '尊重其他使用者', text: '禮讓無障礙設施、降低音量、聽從水域活動人員的指示。' },
+];
+
+const capacity = [
+  '假日期間湖畔人潮集中，停車、公廁與步道同時承受壓力，建議錯開上午 11 時至下午 3 時的高峰。',
+  '水域遊憩設施（船隻、碼頭、救生設備）有乘載上限，需要排隊與分流，請耐心配合。',
+  '生態承載力更難察覺：頻繁的驚擾會讓水鳥離開棲地，且不會立刻恢復。',
+];
+---
+<ContentPage
+  title="青草湖科普與訪客責任｜無痕原則、水域安全與生態禮儀"
+  h1="科普與訪客責任"
+  description="青草湖（Green Grass Lake）訪客責任指南：垃圾處理、野生動物觀察禮儀、水域安全、天候判斷、公共設施使用與資訊誠信，並說明承載力與無痕原則如何套用在湖泊環境。"
+  path="/stewardship/"
+  ogImage="trees"
+  intro="一個景點能維持多久，取決於每一位訪客的選擇。這一頁不是規範，而是把「為什麼要這樣做」講清楚，讓你判斷得出來。"
+  crumbs={[{ label: '科普與訪客責任' }]}
+>
+  <p class="lead">
+    青草湖是一座公共湖泊，免費開放，也沒有圍牆。
+    這意味著維護品質的力量，主要來自訪客自己。以下分成四個部分：
+    最重要的三件事、六大責任面向、無痕原則的湖泊版、以及承載力的現實。
+  </p>
+
+  <h2 id="top-three">最重要的三件事</h2>
+  <ol class="rules">
+    {TOP_THREE_RULES.map((rule) => <li>{rule}</li>)}
+  </ol>
+
+  <h2 id="responsibility">六大責任面向</h2>
+  <div class="responsibility-grid">
+    {RESPONSIBILITIES.map((item) => (
+      <section class="responsibility">
+        <h3><span aria-hidden="true">{item.icon}</span>{item.title}</h3>
+        <p>{item.text}</p>
+        <div class="responsibility__cols">
+          <div>
+            <h4 class="is-do">建議這樣做</h4>
+            <ul>
+              {item.doList.map((entry) => <li>{entry}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h4 class="is-dont">請避免</h4>
+            <ul>
+              {item.dontList.map((entry) => <li>{entry}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <Photo name="trees" caption="環湖步道的林蔭與植被，是許多人忽略卻最脆弱的資源" />
+
+  <h2 id="leave-no-trace">無痕原則的「湖泊版」</h2>
+  <p>
+    無痕山林（Leave No Trace）的七大原則原本為山域活動設計，
+    但套用在湖泊與水域環境同樣適用，只需要把「山林」換成「水岸」：
+  </p>
+  <div class="science-grid">
+    {leaveNoTrace.map((item) => (
+      <article class="science">
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="capacity">承載力：為什麼假日體驗會變差</h2>
+  <p>
+    一座湖泊能同時容納的人數、車數與活動量都有上限。
+    超過上限時，最先受到影響的不是風景，而是安全與生態：
+  </p>
+  <ul>
+    {capacity.map((item) => <li>{item}</li>)}
+  </ul>
+  <p>
+    選擇平日造訪、提早抵達，或以步行與大眾運輸取代開車，都是最直接有效的「負責任旅遊」。
+  </p>
+
+  <h2 id="science-link">想更了解原理？</h2>
+  <p>
+    湖泊為什麼會淤積、水色為什麼變綠、為什麼不能餵魚，
+    這些問題的科學解釋都整理在<a href="/story/#science">青草湖的故事・湖泊科普</a>與
+    <a href="/seasonal/">季節攻略</a>中；
+    如果你只想確認今天的天氣與穿著，直接看<a href="/#weather">即時天氣與一週預報</a>。
+  </p>
+
+  <div class="callout">
+    這一頁的原則是通用建議，並非法律規範。實際行為仍須遵守現場公告、
+    水域遊憩活動經營單位的指示，以及相關法規（例如水域遊憩活動管理、野生動物保育等）。
+  </div>
+
+  <SourceList keys={['hsinchu-tourism-water', 'taiwan-tourism-safety', 'taiwan-biodiversity']} />
+  <SourcesSection
+    title="科普與責任內容的資料來源"
+    keys={['taiwan-biodiversity', 'taiwan-tourism-safety', 'hsinchu-environment', 'hsinchu-tourism-water']}
+    showRatingSource={false}
+  />
+</ContentPage>
