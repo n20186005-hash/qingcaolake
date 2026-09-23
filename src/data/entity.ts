@@ -70,14 +70,14 @@ export const ENTITY = {
   // Google 地標評分（易變資訊：附來源與查詢日期，並提醒會隨時間變動）
   rating: {
     value: 4.2,
-    reviewCount: 5584,
+    reviewCount: 5601,
     bestRating: 5,
     category: 'Tourist attraction',
     categoryLocal: '觀光景點',
     sourceLabel: 'Google 地圖 · Green Grass Lake（青草湖）',
     sourceUrl: 'https://maps.app.goo.gl/uAArGuKHK2miGE5T8',
     /** 本站查詢／核對日期 */
-    checkedAt: '2026-09-13',
+    checkedAt: '2026-09-23',
   },
 } as const;
 
@@ -86,7 +86,7 @@ export const ATTRACTION_ENTITY_ID = `${SITE.url}/#attraction`;
 export const WEBSITE_ENTITY_ID = `${SITE.url}/#website`;
 export const ORGANIZATION_ENTITY_ID = `${SITE.url}/#organization`;
 
-/** 數字格式化：5584 → 5,584 */
+/** 數字格式化：5601 → 5,601 */
 export const formatNumber = (value: number): string => value.toLocaleString('en-US');
 
 /** 英文描述（供 schema／OG 使用） */

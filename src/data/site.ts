@@ -1,7 +1,8 @@
 // 全站設定與常數
+// SEO 名稱格式：景點名稱 + 城市 + 旅遊指南（青草湖 + 新竹 + 旅遊指南）
 export const SITE = {
-  name: '青草湖旅遊指南',
-  nameEn: 'Qingcao Lake Visitor Guide',
+  name: '青草湖新竹旅遊指南',
+  nameEn: 'Qingcao Lake Hsinchu Visitor Guide',
   tagline: 'Walk, Paddle and Explore Hsinchu',
   description:
     '新竹青草湖交通、停車、環湖步道、水上活動與半日遊指南',

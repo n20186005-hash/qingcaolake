@@ -1,7 +1,7 @@
 ---
 // 湖區天氣：在伺服器端取得並快取後再輸出。
 // 訪客看到的不是氣象數字，而是「今天該穿什麼、行程怎麼排、帶什麼、有什麼風險」。
-import { getWeatherReport, type WeatherReport } from '../lib/weather';
+import { getWeatherReport, buildDayAdvice, type WeatherReport } from '../lib/weather';
 import { ENTITY } from '../data/entity';
 
 let report: WeatherReport | null = null;
@@ -30,6 +30,7 @@ const stamp = report
 const weekMin = report ? Math.min(...report.daily.map((day) => day.minTemperature)) : 0;
 const weekMax = report ? Math.max(...report.daily.map((day) => day.maxTemperature)) : 1;
 const weekSpan = Math.max(1, weekMax - weekMin);
+const dayAdvice = report ? report.daily.map((day) => buildDayAdvice(day)) : [];
 
 function barStyle(min: number, max: number) {
   const left = ((min - weekMin) / weekSpan) * 100;
@@ -192,7 +193,7 @@ function barStyle(min: number, max: number) {
         <section class="weather-forecast" aria-label="未來七日天氣預報">
           <h3>未來一週</h3>
           <ul class="weather-forecast__list">
-            {report.daily.map((day) => (
+            {report.daily.map((day, i) => (
               <li class="weather-forecast__row">
                 <div class="weather-forecast__day">
                   <strong>{day.label}</strong>
@@ -201,6 +202,10 @@ function barStyle(min: number, max: number) {
                 <div class="weather-forecast__condition">
                   <span aria-hidden="true">{day.icon}</span>
                   {day.condition}
+                  <span class="weather-forecast__hint" data-tone={dayAdvice[i].tone}>
+                    <span aria-hidden="true">{dayAdvice[i].icon}</span>
+                    {dayAdvice[i].hint}
+                  </span>
                 </div>
                 <div class="weather-forecast__rain" data-wet={day.precipitationProbability >= 30 ? 'true' : 'false'}>
                   降雨 {Math.round(day.precipitationProbability)}%

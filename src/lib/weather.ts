@@ -480,6 +480,9 @@ export function buildGuidance(
   }
   if (uv >= 5) {
     pack.push(item('pack', 3, '🧴', '防曬乳、太陽眼鏡、遮陽帽'));
+  } else if (high >= 32) {
+    // 氣溫偏高時，即便紫外線指數未達「偏強」，戶外久留仍要防曬（對應「氣溫≥32℃ → 隨身防曬用品」）
+    pack.push(item('pack', 3, '🧴', '防曬乳與遮陽帽（氣溫偏高，戶外久留仍要防曬）'));
   }
   if (feels >= 28 || high >= 30) {
     pack.push(item('pack', 4, '💧', '充足的飲用水（每人至少 1,000 ml）與簡易防暑用品'));
@@ -559,6 +562,72 @@ export function buildGuidance(
     plan: pick(plan, 4),
     pack: pick(pack, 5),
   };
+}
+
+/** 未來每日起居建議：把該日的預報條件收斂成一句話，直接告訴訪客「這天適不適合去」 */
+export interface DayAdvice {
+  tone: 'good' | 'watch' | 'avoid';
+  icon: string;
+  hint: string;
+}
+
+export function buildDayAdvice(day: WeatherDay): DayAdvice {
+  const code = day.weatherCode;
+  const rainChance = Math.round(day.precipitationProbability);
+  const high = Math.round(day.maxTemperature);
+  const low = Math.round(day.minTemperature);
+  const wind = beaufort(day.maxWindSpeed);
+  const gust = beaufort(day.maxWindGust);
+  const uv = day.uvIndexMax;
+
+  const thunder = THUNDER_CODES.has(code);
+  const heavy = HEAVY_RAIN_CODES.has(code) || day.precipitationSum >= 40 || rainChance >= 85;
+  const clear = CLEAR_CODES.has(code) && !thunder;
+  const cloudy = CLOUDY_CODES.has(code) && !thunder;
+
+  const parts: string[] = [];
+  let tone: DayAdvice['tone'] = 'good';
+  let icon = '✅';
+
+  if (thunder || heavy) {
+    tone = 'avoid';
+    icon = '⚠️';
+    parts.push('易有強降雨，建議安排室內備案');
+  } else if (rainChance >= 60) {
+    tone = 'watch';
+    icon = '🌂';
+    parts.push('降雨機率偏高，出門帶傘');
+  } else if (rainChance >= 30) {
+    parts.push('可能有短暫陣雨，備把傘');
+  }
+
+  if (high >= 34) {
+    if (tone === 'good') tone = 'watch';
+    parts.push('高溫炎熱，避開正午時段');
+  } else if (high >= 32) {
+    parts.push('氣溫偏高，注意防曬補水');
+  }
+  if (low <= 10) parts.push('早晚偏冷，備外套');
+
+  if (wind >= 6 || gust >= 7) {
+    if (tone === 'good') tone = 'watch';
+    parts.push('風勢偏強，水上活動易暫停');
+  }
+  if (uv >= 8) parts.push('紫外線很強，加強防曬');
+
+  if (parts.length === 0) {
+    if (clear) {
+      icon = '☀️';
+      parts.push('天氣穩定，適合安排湖區行程');
+    } else if (cloudy) {
+      icon = '⛅';
+      parts.push('雲量偏多，散步拍照都合適');
+    } else {
+      parts.push('天氣尚穩，出發前再看即時預報');
+    }
+  }
+
+  return { tone, icon, hint: parts.join('；') };
 }
 
 export function upstreamUrl(): URL {

@@ -1,12 +1,29 @@
-.pnpm-store/node_modules/
-dist/
-.env
-*.local
-.DS_Store
-*.log
-apps/web/src/routeTree.gen.ts
-releases/
+# 依賴
 node_modules/
 .pnpm-store/
-.astro
+
+# 建置產物（手動 wrangler deploy 時由 astro build 重新產生）
+dist/
+.astro/
+
+# Cloudflare Workers
 .wrangler/
+.dev.vars
+
+# 環境變數與本機設定
+.env
+.env.*
+*.local
+
+# 系統與日誌
+.DS_Store
+Thumbs.db
+*.log
+
+# 編輯器
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 不需上傳的暫存／發佈目錄
+releases/
