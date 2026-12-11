@@ -16,12 +16,23 @@ const map = attractionMap(place.name, place.address);
 const destination = encodeURIComponent(`${place.name} ${place.address}`);
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
 const next = NEARBY.find((candidate) => candidate.slug === place.nextSlug);
-const hours = place.hours || '依場地開放時間與現場公告。';
+const hours = place.hours || place.hoursAdvice;
+const fee = place.fee || place.feeAdvice;
+const information = place.visitSource || place.website || place.source;
+const lodgingByArea: Record<string, string> = {
+  '公園與丘陵': '以車站轉乘為主，可住新竹車站或市中心一帶。隔天要先走青草湖或丘陵步道，可選有停車位的住宿並先確認夜間進出。',
+  '竹塹舊城': '住在新竹車站前站或東門城一帶，方便步行往返舊城。自駕可先確認住宿車位，白天把車留在住宿點再進巷弄。',
+  '香山與南寮海岸': '連走香山和南寮，可找新竹市區有停車位的住宿，隔天依潮汐和海風安排海岸行程。以臺鐵移動可住新竹車站一帶，再查香山站停靠班次。',
+};
+const ratingLabel = place.rating && `${place.rating.score}／5（${place.rating.count.toLocaleString('zh-TW')} 則）`;
 const faq = [
   { q: `${place.name}怎麼去？`, a: place.transport },
   { q: '開放時間是什麼時候？', a: hours },
   { q: '第一次去可以先看什麼？', a: place.visit },
   { q: place.localQuestion, a: place.localAnswer },
+  { q: '參觀要買票嗎？', a: fee },
+  { q: '建議留多少時間？', a: `可先安排 ${place.stay}。${place.planning}` },
+  { q: place.extraQuestion, a: place.extraAnswer },
   { q: '附近還能去哪裡？', a: next ? `可接著安排${next.name}。` : '可回到青草湖環湖散步。' },
 ];
 const schema = {
@@ -42,11 +53,17 @@ const schema = {
   description={`${place.name}位於${place.address}。${place.about}查看交通、開放資訊與順遊路線。`}
   path={path}
   ogImagePath={place.photo}
-  intro={place.visit}
+  intro={place.tagline}
   crumbs={[{ label: '周邊景點', href: '/nearby/' }, { label: place.name }]}
   jsonld={[schema]}
 >
   <p><a class="btn btn--ghost" href={map}>在 Google 地圖查看{place.name}</a></p>
+  <dl class="attraction-facts">
+    <div><dt>開放資訊</dt><dd>{hours}</dd></div>
+    <div><dt>遊客評價</dt><dd>
+      {place.rating ? <a href="#reviews">{ratingLabel}</a> : <a href={map}>查看 Google 地圖評價</a>}
+    </dd></div>
+  </dl>
   <figure>
     <img src={place.photo} width={place.width} height={place.height} alt={`${place.name}實景`} fetchpriority="high" decoding="async" />
     <figcaption><a href={place.source}>新竹市觀光旅遊網照片</a></figcaption>
@@ -60,34 +77,58 @@ const schema = {
       </p>
       <p>{place.about}</p>
     </div>
-    <h3>建築、地景與觀察重點</h3>
-    <p>{place.features}</p>
   </section>
+
+  <h2>探索{place.name}</h2>
+  <p>{place.visit}</p>
+  <h2>遊覽建議</h2>
+  <p>{place.planning}</p>
+  <h2>景點特色</h2>
+  <p>{place.features}</p>
 
   <h2>基本資訊</h2>
   <dl class="attraction-facts">
+    <div><dt>景點名稱</dt><dd>{place.name}</dd></div>
+    <div><dt>景點類型</dt><dd>{place.kind}</dd></div>
+    <div><dt>建議停留</dt><dd>{place.stay}</dd></div>
     <div><dt>區域</dt><dd>{place.area}</dd></div>
     <div><dt>地址</dt><dd>{place.address}</dd></div>
     <div><dt>開放時間</dt><dd>{hours}</dd></div>
     <div><dt>管理／營運單位</dt><dd>{place.manager}</dd></div>
-    {place.fee && <div><dt>門票</dt><dd>{place.fee}</dd></div>}
+    <div><dt>門票與費用</dt><dd>{fee}</dd></div>
     {place.phone && <div><dt>聯絡電話</dt><dd>{place.phone}</dd></div>}
     <div><dt>地圖</dt><dd><a href={map}>查看{place.name}位置</a></dd></div>
   </dl>
 
+  <h2>開放時間</h2>
+  <p>{hours} <a href={information}>查看開放與參觀公告</a></p>
+  <h2>門票與費用</h2>
+  <p>{fee}</p>
   <h2>交通方式</h2>
   <p>{place.transport}</p>
   <p><a href={directions}>導航至{place.name}</a></p>
+  <h2>到現場怎麼看</h2>
+  <p>{place.walkFocus}</p>
   <h2>步行與順遊路線</h2>
   <ol>
     <li>{place.walk}</li>
     {next && <li>參觀後可接著前往<a href={nearbyPath(next.slug)}>{next.name}</a>。</li>}
   </ol>
+  <h2>遊覽須知</h2>
+  <p>{place.notice}</p>
   <h2>拍攝機位</h2>
   <p>{place.camera}</p>
-  <h2>遊客評價</h2>
+  <h2>住宿建議</h2>
+  <p>{lodgingByArea[place.area]}</p>
+  <h2 id="reviews">遊客評價</h2>
+  {place.rating && <p>
+    <strong>{ratingLabel}</strong>。{place.rating.label}的 Google 地圖評分紀錄（<a href={place.rating.source}>{place.rating.verifiedReading ? '頁面查閱' : '來源頁更新'} {place.rating.date}</a>）。
+  </p>}
   <p><a href={map}>在 Google 地圖查看{place.name}的近期評價與遊客照片</a>。</p>
   <Faq heading="常見問題" items={faq} />
+  <h2>交通指南與地圖</h2>
+  <address>{place.address}</address>
+  <p><a href={map}>查看{place.name}的地圖</a> · <a href={directions}>規劃前往{place.name}的路線</a></p>
   <h2>參觀資訊來源</h2>
   <p><a href={place.source}>新竹市觀光旅遊網・{place.name}</a>
     {place.website && <> · <a href={place.website}>景點相關資料</a></>}

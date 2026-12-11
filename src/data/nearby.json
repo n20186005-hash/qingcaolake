@@ -21,7 +21,26 @@
     "walk": "由當日開放的入口取園區圖，先挑一個有水域的展區，再沿園路走到陸生動物展區。",
     "camera": "觀察窗旁稍微偏離正面，讓相機更靠近玻璃以減少反光。",
     "localQuestion": "動物躲起來還值得等嗎？",
-    "localAnswer": "可先去下一個展區，回程再看；動物會在棲地內自由移動。"
+    "localAnswer": "可先去下一個展區，回程再看；動物會在棲地內自由移動。",
+    "tagline": "從水域到林間的親子動物觀察",
+    "kind": "親子、生態教育",
+    "stay": "90–120 分鐘",
+    "planning": "先排想看的兩個展區，中途留一段休息時間。",
+    "walkFocus": "到主要觀察窗後，讓孩子先找動物活動的位置，再看展牌上的棲地說明。",
+    "notice": "園內有坡道與人流交會處，推車停妥後再靠近觀察窗。",
+    "extraQuestion": "想接麗池散步，應先逛哪一邊？",
+    "extraAnswer": "先按動物園開園時段入園，出園後再到麗池或林蔭步道休息。",
+    "hoursAdvice": "",
+    "feeAdvice": "",
+    "visitSource": "",
+    "rating": {
+      "score": "4.1",
+      "count": 19661,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot44",
+      "label": "新竹市立動物園",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹公園",
@@ -45,7 +64,26 @@
     "walk": "從食品路或公園路進入，先沿麗池走一段，再穿過林蔭走向孔廟外庭。",
     "camera": "在岸道較寬處以近岸樹影框住麗池水面。",
     "localQuestion": "只想散步要進展館嗎？",
-    "localAnswer": "可單走麗池和林蔭步道；各館可另排時間。"
+    "localAnswer": "可單走麗池和林蔭步道；各館可另排時間。",
+    "tagline": "沿麗池走進百年城市公園",
+    "kind": "公園、園林散步",
+    "stay": "30–60 分鐘",
+    "planning": "只留半小時就走麗池岸道，想看館舍再另外排時段。",
+    "walkFocus": "從水面旁轉入林下步道，在樹蔭處停留後再決定是否去孔廟。",
+    "notice": "各館、園區活動及公共步道的出入規則分開看。",
+    "extraQuestion": "動物園門票包含公園散步嗎？",
+    "extraAnswer": "公園散步和動物園入園是兩段行程；要進動物園時再查園方票種。",
+    "hoursAdvice": "白天可安排麗池與林蔭步道；動物園和展館各有開放時間。",
+    "feeAdvice": "公園公共步道免門票，動物園與部分展館另外售票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.4",
+      "count": 7848,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot14",
+      "label": "新竹公園",
+      "verifiedReading": false
+    }
   },
   {
     "name": "十八尖山",
@@ -69,7 +107,26 @@
     "walk": "從寶山路入口沿主徑上行，選第一個適合休息的涼亭折返，熟悉路線後再嘗試支線。",
     "camera": "在彎道外側的路肩收進樹冠與路面，保留通行空間。",
     "localQuestion": "可以從不同入口下山嗎？",
-    "localAnswer": "公園有多個入口。若車停在寶山路附近，原路折返最容易取車。"
+    "localAnswer": "公園有多個入口。若車停在寶山路附近，原路折返最容易取車。",
+    "tagline": "用寶山路入口走一段林蔭丘陵",
+    "kind": "丘陵步道",
+    "stay": "45–90 分鐘",
+    "planning": "第一次來可用原路折返控制步行量。",
+    "walkFocus": "在第一處適合休息的涼亭短停，再依腳力選擇原路下山或續走主徑。",
+    "notice": "雨後留意落葉與下坡；天黑前走回熟悉的出口。",
+    "extraQuestion": "不走完整路線能看到什麼？",
+    "extraAnswer": "入口後的林間彎道和第一段涼亭就能看到林蔭丘陵的起伏。",
+    "hoursAdvice": "",
+    "feeAdvice": "步道健行免門票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.4",
+      "count": 5954,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot37",
+      "label": "十八尖山",
+      "verifiedReading": false
+    }
   },
   {
     "name": "青青草原",
@@ -93,7 +150,26 @@
     "walk": "從草原路入口先上開闊草坡，再循指標選一段林蔭步道，回到入口取車。",
     "camera": "站在側坡斜向構圖，把前景草坡和後方林帶疊在一起。",
     "localQuestion": "帶推車怎麼安排？",
-    "localAnswer": "先看入口附近的鋪面與坡度，遇陡坡就把它當折返點。"
+    "localAnswer": "先看入口附近的鋪面與坡度，遇陡坡就把它當折返點。",
+    "tagline": "從香山草坡走到林緣步道",
+    "kind": "丘陵草地、親子戶外",
+    "stay": "45–90 分鐘",
+    "planning": "日照強時把停留時間留給林蔭，再走到開闊草坡。",
+    "walkFocus": "在草坡側緣停下看地形，再沿有指標的林下步道走回入口。",
+    "notice": "使用遊具時看身高標示，草地活動帶飲水。",
+    "extraQuestion": "午後要把野餐排在哪裡？",
+    "extraAnswer": "先找開放且有遮蔭的休息區，保留草坡和遊具周邊的通行空間。",
+    "hoursAdvice": "草坡與步道建議於日間遊覽；遊具依園區開放告示。",
+    "feeAdvice": "公共草地與步道免門票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 9069,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot38",
+      "label": "青青草原",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹孔廟",
@@ -117,7 +193,26 @@
     "walk": "由公園路進前庭，依開放範圍從泮池方向走向殿前，參觀後接公園步道。",
     "camera": "從前庭正中取門與殿的對稱構圖，祭典時改在側邊拍。",
     "localQuestion": "能靠近大成殿嗎？",
-    "localAnswer": "平日依廟方開放範圍；祭孔或活動期間留意管制。"
+    "localAnswer": "平日依廟方開放範圍；祭孔或活動期間留意管制。",
+    "tagline": "循泮池與大成殿認識新竹文廟",
+    "kind": "歷史建築、文廟",
+    "stay": "20–40 分鐘",
+    "planning": "預留時間從門外觀察中軸線，遇祭典先在外側停留。",
+    "walkFocus": "在泮池旁回看入口，再觀察前庭如何連向大成殿。",
+    "notice": "遵循開放範圍，祭儀進行時避開殿前軸線。",
+    "extraQuestion": "第一次來先辨認哪個構件？",
+    "extraAnswer": "先找泮池與櫺星門，再沿中軸辨認大成殿。",
+    "hoursAdvice": "前庭、殿內及祭孔活動的開放範圍，請看新竹市觀光旅遊網與現場指引。",
+    "feeAdvice": "公園路外側可欣賞外觀；祭孔活動依主辦單位入場公告。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 415,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot18",
+      "label": "新竹孔廟",
+      "verifiedReading": false
+    }
   },
   {
     "name": "玻璃工藝博物館",
@@ -141,7 +236,26 @@
     "walk": "從東大路館址進館，先挑主要展區，再到出口一側回看最想細讀的作品。",
     "camera": "在允許拍攝的展區從側邊取光，避開直射反光與閃燈。",
     "localQuestion": "能和新竹公園一起安排嗎？",
-    "localAnswer": "館舍在公園旁，可在開館時段入館，再到麗池散步。"
+    "localAnswer": "館舍在公園旁，可在開館時段入館，再到麗池散步。",
+    "tagline": "在光線裡看新竹玻璃工藝",
+    "kind": "工藝博物館",
+    "stay": "45–75 分鐘",
+    "planning": "把看展安排在售票截止前，出館後再走公園。",
+    "walkFocus": "挑一組透明與磨砂作品比較，換觀察角度看光線如何穿過玻璃。",
+    "notice": "勿觸摸展件，室內攝影依展場標示。",
+    "extraQuestion": "帶孩子參觀可以怎麼看？",
+    "extraAnswer": "請孩子先找一件可以透光的作品，再比較不同顏色與厚薄。",
+    "hoursAdvice": "",
+    "feeAdvice": "",
+    "visitSource": "",
+    "rating": {
+      "score": "4.4",
+      "count": 1206,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot10",
+      "label": "玻璃工藝博物館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "將軍村",
@@ -165,7 +279,19 @@
     "walk": "由金城二路的園區入口進入，先穿過老屋巷道，再選當日開門的館舍停留。",
     "camera": "在巷口沿屋簷拍，讓連排房舍形成明顯的縱深。",
     "localQuestion": "園區服務時間就是各館營業時間嗎？",
-    "localAnswer": "各館可有不同時段，想造訪特定館舍應先看園區公告。"
+    "localAnswer": "各館可有不同時段，想造訪特定館舍應先看園區公告。",
+    "tagline": "沿眷舍巷道看戰後住宅尺度",
+    "kind": "眷村園區",
+    "stay": "40–75 分鐘",
+    "planning": "先定想逛的館舍，再把巷道慢走留給展前或展後。",
+    "walkFocus": "從主巷轉向前庭，在館舍外比較不同門窗與屋簷的尺度。",
+    "notice": "園區內店家和展館分開營運；進入各館先看門口牌示。",
+    "extraQuestion": "只有半小時怎麼逛？",
+    "extraAnswer": "先走老屋巷道和庭院，挑一處對外開放的館舍停留。",
+    "hoursAdvice": "",
+    "feeAdvice": "戶外巷道步行；館內體驗、商品與餐飲由各館定價。",
+    "visitSource": "",
+    "rating": null
   },
   {
     "name": "靜心湖",
@@ -189,7 +315,26 @@
     "walk": "從竹村七路走到湖岸，循可通行的迴廊接近曲橋，再沿岸回到入口。",
     "camera": "從岸上把亭子和倒影放在同一畫面，避開橋面交會處。",
     "localQuestion": "最適合從哪裡開始？",
-    "localAnswer": "從竹村七路的入口接岸道，附近也有靜心湖 YouBike 站。"
+    "localAnswer": "從竹村七路的入口接岸道，附近也有靜心湖 YouBike 站。",
+    "tagline": "走過曲橋與迴廊看竹科水岸",
+    "kind": "人工湖、園林",
+    "stay": "25–50 分鐘",
+    "planning": "觀察水面倒影時走在岸道，想休息就在通行較寬處停留。",
+    "walkFocus": "在曲橋前回看迴廊，再從另一側比較紅窗與湖心亭的視角。",
+    "notice": "雨天留意岸邊與橋面濕滑，不跨護欄靠近水面。",
+    "extraQuestion": "靜心湖適合排在園區展館前還是後？",
+    "extraAnswer": "按探索館預約時段安排，湖岸散步可排在入館前後的空檔。",
+    "hoursAdvice": "湖岸散步安排在日間，迴廊與橋面依園區設施告示通行。",
+    "feeAdvice": "湖岸散步行程無需安排展館門票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.6",
+      "count": 318,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot36",
+      "label": "靜心湖",
+      "verifiedReading": false
+    }
   },
   {
     "name": "高峰植物園",
@@ -197,7 +342,7 @@
     "manager": "新竹市公園及觀光區設施維護管理中心",
     "transport": "從高翠路與寶山路口附近進入，先記下回程分岔。",
     "visit": "留時間看林下植物和樹冠。雨後留意土徑泥滑。",
-    "about": "植物園位於市區東南側丘陵，保留林間小徑。",
+    "about": "植物園位於市區東南側丘陵，保留林間小徑。 園址前身是1932年設立的新竹州立赤土崎林業試驗場。",
     "nextSlug": "eighteen-peaks",
     "photo": "/nearby/photos/3583.webp",
     "width": 1133,
@@ -213,7 +358,26 @@
     "walk": "從高翠路與寶山路口附近入園，沿清楚的林徑走到下一個有指標的分岔，再循原路回入口。",
     "camera": "在步道上用低角度框入林下植物和上層樹幹，不踏入植栽。",
     "localQuestion": "雨後適合走哪一段？",
-    "localAnswer": "選入口附近容易辨識的路段，土徑泥滑時及早折返。"
+    "localAnswer": "選入口附近容易辨識的路段，土徑泥滑時及早折返。",
+    "tagline": "從赤土崎舊試驗場走入丘陵林徑",
+    "kind": "植物園、自然步道",
+    "stay": "40–70 分鐘",
+    "planning": "把行程留給入口林徑，走清楚的支線並記下折返點。",
+    "walkFocus": "抵達有指標的分岔後停下看林下植物，從相同路線回到入口。",
+    "notice": "穿防滑鞋，走既有步道並保留植栽周邊空間。",
+    "extraQuestion": "要和十八尖山排成同一條步道嗎？",
+    "extraAnswer": "可分別由各自入口走短段，兩處之間依公共道路與導航轉移。",
+    "hoursAdvice": "林徑適合日間進出，天黑前從原入口離開。",
+    "feeAdvice": "植物園步道免門票。",
+    "visitSource": "https://media.taiwan.net.tw/en-us/portal/travel/details/attraction_376580000a_000034",
+    "rating": {
+      "score": "3.9",
+      "count": 1079,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot27",
+      "label": "高峰植物園",
+      "verifiedReading": false
+    }
   },
   {
     "name": "科學園區探索館",
@@ -237,7 +401,26 @@
     "walk": "依預約指示從科技五路館址進入，先從園區沿革讀起，再看不同產業的展件。",
     "camera": "在入口公共空間拍館名與館舍，室內拍攝依展區規定。",
     "localQuestion": "可以臨時到場嗎？",
-    "localAnswer": "參觀須提前預約，請以館方提供的時段及動線安排。"
+    "localAnswer": "參觀須提前預約，請以館方提供的時段及動線安排。",
+    "tagline": "從早期標準廠房讀懂竹科發展",
+    "kind": "產業展館",
+    "stay": "45–75 分鐘",
+    "planning": "先預約再出發，想與靜心湖同遊就以入館時段排順序。",
+    "walkFocus": "閱讀園區發展年表後，挑兩類感興趣的產業看展品如何說明應用。",
+    "notice": "園區道路有通勤車輛，步行請循人行空間。",
+    "extraQuestion": "週末可以把它當雨天備案嗎？",
+    "extraAnswer": "探索館以平日預約為主；週末請另外安排當日有開放的場館。",
+    "hoursAdvice": "",
+    "feeAdvice": "參觀採預約；申請團體導覽最遲請在到館前 7 日填表。",
+    "visitSource": "https://web.sipa.gov.tw/explore/viewContent.do?pno=20141112141624",
+    "rating": {
+      "score": "4.4",
+      "count": 145,
+      "date": "2026-12-11",
+      "source": "https://gopenghu.org.tw/新竹市東區/新竹科學園區探索館/",
+      "label": "新竹科學園區探索館",
+      "verifiedReading": true
+    }
   },
   {
     "name": "新竹市美術館",
@@ -261,7 +444,26 @@
     "walk": "由中央路先看立面，再進展室；參觀後回中央路接護城河。",
     "camera": "站在人行道取門窗與入口，留出畫面讓人看得出街角。",
     "localQuestion": "換展期間能入館嗎？",
-    "localAnswer": "先查文化局當期展訊；到場可先從公共人行區看立面。"
+    "localAnswer": "先查文化局當期展訊；到場可先從公共人行區看立面。",
+    "tagline": "在舊市役所裡看當代展覽",
+    "kind": "美術館、歷史建築",
+    "stay": "40–75 分鐘",
+    "planning": "先查展期，留幾分鐘在戶外看立面再入館。",
+    "walkFocus": "看展時留意舊房間與廊道的比例，出館後沿中央路接護城河。",
+    "notice": "換展與節日以文化局公告，館內拍攝依展區標示。",
+    "extraQuestion": "看展前可以先在哪裡散步？",
+    "extraAnswer": "可先沿護城河走到中央路，再從館外看舊市役所的街角立面。",
+    "hoursAdvice": "",
+    "feeAdvice": "先看當期展覽的入場資訊；有報名的活動依主辦公告。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 1399,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot09",
+      "label": "新竹市美術館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹市鐵道藝術村",
@@ -285,7 +487,26 @@
     "walk": "從花園街64號進入公共參觀區，沿建物長邊走，再看當日開放的展區。",
     "camera": "從展區外的公共路面沿建物長邊拍，保留門與廊道的節奏。",
     "localQuestion": "可沿鐵道走到車站嗎？",
-    "localAnswer": "請沿公共道路走，勿進入鐵軌或作業範圍。"
+    "localAnswer": "請沿公共道路走，勿進入鐵軌或作業範圍。",
+    "tagline": "沿舊鐵道建物看展演空間",
+    "kind": "藝文展館",
+    "stay": "30–60 分鐘",
+    "planning": "依展訊決定停留長度，從花園街正規入口出入。",
+    "walkFocus": "沿開放的長型展室看作品如何借用原先空間，再回到花園街。",
+    "notice": "鐵路用地與展覽區分開，切勿進入軌道和作業區。",
+    "extraQuestion": "館內沒有當期展覽時怎麼排？",
+    "extraAnswer": "先查園區展訊，改以新竹車站或其他當日開館場館作主要行程。",
+    "hoursAdvice": "",
+    "feeAdvice": "個別展演、課程及活動依場次公告辦理。",
+    "visitSource": "",
+    "rating": {
+      "score": "3.6",
+      "count": 1325,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot07",
+      "label": "新竹市鐵道藝術村",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹市影像博物館",
@@ -300,7 +521,7 @@
     "height": 800,
     "area": "竹塹舊城",
     "address": "新竹市東區中正路65號",
-    "hours": "",
+    "hours": "週二至週日 09:30–21:00，週一休館；放映依場次。",
     "phone": "035285840",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3548",
@@ -309,7 +530,26 @@
     "walk": "從東門圓環附近沿中正路到館，先看入口與立面，再依放映或展覽場次入內。",
     "camera": "在公共人行區拍門面，開演前避開門口排隊動線。",
     "localQuestion": "只看外觀可以嗎？",
-    "localAnswer": "外觀可從中正路人行空間欣賞，入內前另查當日活動。"
+    "localAnswer": "外觀可從中正路人行空間欣賞，入內前另查當日活動。",
+    "tagline": "由中正路老戲院走進城市放映史",
+    "kind": "影像文化場館",
+    "stay": "30–60 分鐘，觀影另計",
+    "planning": "挑定場次後再安排東門城散步，觀影前留取票時間。",
+    "walkFocus": "沿人行道看街角的戲院立面，再從開放入口進場。",
+    "notice": "放映或特別活動以場次公告；不要在門廊擋住入場人流。",
+    "extraQuestion": "電影開演前還能逛哪裡？",
+    "extraAnswer": "可由中正路步行到東門城廣場，回程預留取票入場時間。",
+    "hoursAdvice": "",
+    "feeAdvice": "放映與活動依場次頁的票價、索票或報名方式入場。",
+    "visitSource": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000005",
+    "rating": {
+      "score": "4.2",
+      "count": 886,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot05",
+      "label": "影像博物館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "護城河",
@@ -333,7 +573,26 @@
     "walk": "自民族路接河畔人行空間，沿岸走向東門城，跨街時使用行穿線。",
     "camera": "從有行人空間的橋上沿水面取景，帶入兩岸樹影。",
     "localQuestion": "能和東門城走同一段嗎？",
-    "localAnswer": "可從民族路的步道走向東門城，抵達圓環後依廣場入口標示通行。"
+    "localAnswer": "可從民族路的步道走向東門城，抵達圓環後依廣場入口標示通行。",
+    "tagline": "沿舊城水道穿過竹塹街區",
+    "kind": "都市親水步道",
+    "stay": "20–45 分鐘",
+    "planning": "時間短可只走民族路到東門城附近的水岸。",
+    "walkFocus": "在一處有行人空間的橋停留，回看兩岸樹列，再往廣場方向走。",
+    "notice": "勿攀越河邊護欄，跨街循號誌與行穿線。",
+    "extraQuestion": "雨天如何縮短這一站？",
+    "extraAnswer": "挑靠近東門城的一小段河岸，雨勢變大時轉往有開放的市區場館。",
+    "hoursAdvice": "公共步道可安排白天散策；工程或活動封閉請循現場改道指引。",
+    "feeAdvice": "公共河岸步道免門票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.4",
+      "count": 853,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot35",
+      "label": "護城河",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹車站",
@@ -357,7 +616,26 @@
     "walk": "從前站出口到廣場回望站房，再循中華路一帶的人行道走向舊城。",
     "camera": "在站前廣場正對鐘樓，讓左右翼都保留在畫面內。",
     "localQuestion": "一定要買票才能看歷史站房嗎？",
-    "localAnswer": "外觀可從站前公共廣場欣賞；進入付費區依臺鐵規定。"
+    "localAnswer": "外觀可從站前公共廣場欣賞；進入付費區依臺鐵規定。",
+    "tagline": "從前站鐘樓開始走進竹塹舊城",
+    "kind": "鐵路車站、歷史站房",
+    "stay": "15–30 分鐘，乘車另計",
+    "planning": "先留在前站廣場看建築，再接舊城步行。",
+    "walkFocus": "從廣場正面換到側面看延伸的站房輪廓，按號誌離開站前區。",
+    "notice": "拍立面時遠離候車隊伍，進入月台依臺鐵規範。",
+    "extraQuestion": "要走哪個出口才能看到舊站房？",
+    "extraAnswer": "由面向中華路的前站出口出站，在站前廣場回望鐘樓。",
+    "hoursAdvice": "",
+    "feeAdvice": "站前廣場免票；搭乘列車依臺鐵票種計費。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 1716,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot21",
+      "label": "新竹火車站",
+      "verifiedReading": false
+    }
   },
   {
     "name": "東門城",
@@ -381,7 +659,26 @@
     "walk": "由中正路和東門街附近走人行通道接廣場，先看城樓全景，再繞到可觀察石基的位置。",
     "camera": "從廣場低處斜向拍城樓與石砌基座，勿站在圓環車道。",
     "localQuestion": "怎樣走到城門比較安全？",
-    "localAnswer": "依行穿線和廣場出入口通行，避開圓環車流。"
+    "localAnswer": "依行穿線和廣場出入口通行，避開圓環車流。",
+    "tagline": "在圓環廣場看竹塹迎曦門",
+    "kind": "城門、公共廣場",
+    "stay": "15–30 分鐘",
+    "planning": "先從人行通道抵達廣場，再停下看城樓。",
+    "walkFocus": "比較廣場低處看到的石基與外側看見的城樓輪廓。",
+    "notice": "沿人行通道進出廣場，勿穿越圓環內車道。",
+    "extraQuestion": "看完城門往哪裡走比較順？",
+    "extraAnswer": "可接大同路東門市場用餐，或沿水道走到護城河步道。",
+    "hoursAdvice": "",
+    "feeAdvice": "戶外廣場欣賞城門免票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 4208,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot23",
+      "label": "迎曦門(東門城)",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹州廳",
@@ -405,7 +702,26 @@
     "walk": "循中正路步行到120號，在公共人行區看正面與入口，再接中山路。",
     "camera": "站在人行區斜拍窗列，避開辦公入口及洽公動線。",
     "localQuestion": "可以進辦公區參觀嗎？",
-    "localAnswer": "外觀在公共人行區可看；室內依機關出入與活動規定。"
+    "localAnswer": "外觀在公共人行區可看；室內依機關出入與活動規定。",
+    "tagline": "在中正路看日治時期行政廳舍",
+    "kind": "歷史辦公建築",
+    "stay": "10–25 分鐘",
+    "planning": "以戶外看立面為主要行程，留意洽公動線。",
+    "walkFocus": "從人行道的正面和斜角各看一次，對照柱列與窗戶。",
+    "notice": "保持辦公入口暢通，依機關規則使用館內空間。",
+    "extraQuestion": "只有十分鐘從哪裡看？",
+    "extraAnswer": "在中正路的公共人行區看入口與左右窗列即可。",
+    "hoursAdvice": "從中正路人行區欣賞外觀；室內為市府辦公空間。",
+    "feeAdvice": "公共人行區可免費欣賞立面。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.2",
+      "count": 1665,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot20",
+      "label": "新竹市政府(新竹州廳)",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹眷村博物館",
@@ -413,7 +729,7 @@
     "manager": "新竹市文化局",
     "transport": "從東大路二段105號進館，與黑蝙蝠中隊文物館分別查館訊。",
     "visit": "從家庭用品與生活記憶切入，帶孩子找出不同年代的住家細節。",
-    "about": "博物館呈現眷村家庭的遷徙、住宅與社區生活。",
+    "about": "博物館呈現眷村家庭的遷徙、住宅與社區生活。 館舍整建與戶外景觀工程完成後，於2026年5月重新開館。",
     "nextSlug": "black-bat-museum",
     "photo": "/nearby/photos/3561.webp",
     "width": 1133,
@@ -429,7 +745,26 @@
     "walk": "從東大路二段105號進館，先讀聚落沿革，再看居住與日常生活展區。",
     "camera": "從館外取入口和館名，室內拍攝請看展區標示。",
     "localQuestion": "和黑蝙蝠中隊文物館能一起逛嗎？",
-    "localAnswer": "兩館都在東大路二段，可分別核對當天開館時段再串訪。"
+    "localAnswer": "兩館都在東大路二段，可分別核對當天開館時段再串訪。",
+    "tagline": "從住家用品閱讀眷村生活",
+    "kind": "眷村博物館",
+    "stay": "45–75 分鐘",
+    "planning": "先看新展區與常設展示開放安排，再從戶外景觀走到室內。",
+    "walkFocus": "從戶外景觀走到室內，先讀聚落沿革，再對照居住空間與家用品。",
+    "notice": "團體參觀先查文化局導覽資訊；展件攝影依各區告示。",
+    "extraQuestion": "遇到館舍休館還能去哪裡看眷村？",
+    "extraAnswer": "可把將軍村排進行程，先查園區服務時間和各館開門時段。",
+    "hoursAdvice": "館舍於 2026 年 5 月重新開館；參觀時段及展覽查文化局館訊。",
+    "feeAdvice": "參觀或報名導覽請看文化局當期館訊。",
+    "visitSource": "https://www.audit.gov.tw/p/405-1000-11942%2Cc195.php?Lang=zh-tw",
+    "rating": {
+      "score": "4.2",
+      "count": 4830,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot08",
+      "label": "眷村博物館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "辛志平校長故居",
@@ -437,7 +772,7 @@
     "manager": "新竹市文化局",
     "transport": "由東門街32號到故居，可和車站、東門城一起步行。",
     "visit": "從庭院側看屋簷和門廊，室內開放依場地公告。",
-    "about": "辛志平曾任新竹中學校長，故居留下住宅與庭園的尺度。",
+    "about": "辛志平曾任新竹中學校長，故居留下住宅與庭園的尺度。 日治時期原作新竹中學校長宿舍，辛志平自1945年接任校長後居於此，故居於2002年指定為市定古蹟。",
     "nextSlug": "east-market",
     "photo": "/nearby/photos/3565.webp",
     "width": 1133,
@@ -453,7 +788,19 @@
     "walk": "從東門街32號進庭院，先沿屋舍外緣看門廊，再依當日動線入室。",
     "camera": "由庭院斜向拍屋簷與植栽，讓住宅與院落一起入鏡。",
     "localQuestion": "哪一段最適合第一次參觀？",
-    "localAnswer": "先看庭院和木造屋舍外觀，再進開放空間了解辛志平的教育故事。"
+    "localAnswer": "先看庭院和木造屋舍外觀，再進開放空間了解辛志平的教育故事。",
+    "tagline": "在木造故居院落認識新竹教育史",
+    "kind": "歷史住宅",
+    "stay": "25–50 分鐘",
+    "planning": "留時間走一次庭院與門廊；從東門城步行過來即可。",
+    "walkFocus": "先從院落看入母屋屋頂的轉折，再沿門廊辨認柱外露的真壁構造。",
+    "notice": "木造屋舍內依館方告示行走與拍照。",
+    "extraQuestion": "從新竹車站來適合順訪哪裡？",
+    "extraAnswer": "可先過東門城，再沿東門街前往故居，回程順走東門市場。",
+    "hoursAdvice": "安排日間庭院與屋舍參觀，入室時間請看故居館方公告。",
+    "feeAdvice": "看展與活動依館方入場資訊，報名場次另查費用。",
+    "visitSource": "",
+    "rating": null
   },
   {
     "name": "東門市場",
@@ -477,7 +824,19 @@
     "walk": "從大同路入市場，先走一條主通道，再轉入有目標攤位的支道。用餐後回大同路。",
     "camera": "從較寬的入口取攤道縱深，勿在進貨或候位人流中停留。",
     "localQuestion": "哪個時段適合來吃飯？",
-    "localAnswer": "傳統攤商與餐飲店各有時段，建議先查想去的店，再排午餐或晚餐。"
+    "localAnswer": "傳統攤商與餐飲店各有時段，建議先查想去的店，再排午餐或晚餐。",
+    "tagline": "從大同路走進老攤與餐飲小店",
+    "kind": "傳統市場、餐飲",
+    "stay": "30–60 分鐘，用餐另計",
+    "planning": "先選主要用餐時段與店家，逛攤再留給餐前後。",
+    "walkFocus": "從主通道看各支道的攤位，停留時避開候位與補貨通道。",
+    "notice": "市場內通道窄，拍照與同行會合請退到寬處。",
+    "extraQuestion": "只想吃晚餐要注意什麼？",
+    "extraAnswer": "先查個別餐飲店時段，白天市場攤商和夜間餐飲店分開安排。",
+    "hoursAdvice": "傳統攤販與晚間餐飲店分開營業，出發前先看想去的攤位時段。",
+    "feeAdvice": "市場內選購與用餐按各攤標價。",
+    "visitSource": "",
+    "rating": null
   },
   {
     "name": "竹蓮寺",
@@ -501,7 +860,26 @@
     "walk": "由竹蓮街入廟埕，先從側面看屋脊，再依寺方動線走近主殿。",
     "camera": "在廟埕側邊向上拍剪黏和彩繪，保留殿前參拜通道。",
     "localQuestion": "七夕前往要注意什麼？",
-    "localAnswer": "七娘媽相關民俗活動期間人流較多，請依寺方公告與現場分流走。"
+    "localAnswer": "七娘媽相關民俗活動期間人流較多，請依寺方公告與現場分流走。",
+    "tagline": "由廟埕抬頭看剪黏與殿前工藝",
+    "kind": "寺廟、民俗",
+    "stay": "20–40 分鐘",
+    "planning": "從側邊觀察屋脊和彩繪，再依參拜動線入內。",
+    "walkFocus": "在主殿前留意廟埕與殿內的空間變化，循指示由側邊離開。",
+    "notice": "遇節慶與參拜人流時遵循寺方分流。",
+    "extraQuestion": "帶孩子看廟宇可以先找什麼？",
+    "extraAnswer": "先從廟埕找屋脊剪黏與牌匾，再依廟方指引靠近殿前。",
+    "hoursAdvice": "入殿及七夕活動依寺方行事與參拜動線。",
+    "feeAdvice": "參拜與祭儀服務依寺方公告。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.6",
+      "count": 7727,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot17",
+      "label": "竹蓮寺",
+      "verifiedReading": false
+    }
   },
   {
     "name": "黑蝙蝠中隊文物陳列館",
@@ -516,16 +894,35 @@
     "height": 850,
     "area": "竹塹舊城",
     "address": "新竹市東區東大路二段16號",
-    "hours": "",
+    "hours": "週二至週日 09:00–17:00；週一、民俗節日及選舉日休館。",
     "phone": "(03)5425061",
-    "fee": "",
+    "fee": "常設展免費參觀。",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3572",
     "website": "",
     "features": "先從冷戰背景理解任務，再把器材與人員角色連起來看，較容易分辨空勤與地勤工作。",
     "walk": "由東大路二段16號進館，從背景介紹走到人員與器材展示，回程看館舍外觀。",
     "camera": "從入口公共空間拍館名與建物，展件依館方指引拍攝。",
     "localQuestion": "可以和眷村博物館交換參觀順序嗎？",
-    "localAnswer": "可按兩館當天開放時段調整，兩處館址需各自定位。"
+    "localAnswer": "可按兩館當天開放時段調整，兩處館址需各自定位。",
+    "tagline": "從任務背景走到空勤與地勤文物",
+    "kind": "航空史展館",
+    "stay": "35–60 分鐘",
+    "planning": "先看背景說明，較容易把人員角色與展示器材連起來。",
+    "walkFocus": "看完任務背景後，找一件器材對照它由哪一組人員使用。",
+    "notice": "留意館方展件攝影規則，請勿碰觸器材。",
+    "extraQuestion": "和眷村博物館之間需要搭車嗎？",
+    "extraAnswer": "兩處都在東大路二段，可依人行動線步行並先核對開館狀態。",
+    "hoursAdvice": "",
+    "feeAdvice": "",
+    "visitSource": "https://hsinchucitymuseum.hccg.gov.tw/upload/file/2023-01-12/5b1f3112-d350-4fcb-878f-108b5cf8f780/10_%E9%BB%91%E8%9D%99%E8%9D%A0_%E5%9C%8B%E4%B8%AD%E6%95%99%E6%A1%88.pdf#page=40",
+    "rating": {
+      "score": "4.3",
+      "count": 1123,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot02",
+      "label": "黑蝙蝠中隊文物陳列館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "長和宮",
@@ -549,7 +946,26 @@
     "walk": "沿北門街到廟埕，在外圍看屋脊與正門，再依廟方指示入殿。",
     "camera": "由廟埕一角取正門和彩繪，祭祀期間避免站在主軸上。",
     "localQuestion": "長和宮和外媽祖廟是同一處嗎？",
-    "localAnswer": "是。導航仍建議用新竹長和宮與北門街地址一起搜尋。"
+    "localAnswer": "是。導航仍建議用新竹長和宮與北門街地址一起搜尋。",
+    "tagline": "沿北門老街走到外媽祖廟",
+    "kind": "寺廟、舊商街",
+    "stay": "15–30 分鐘",
+    "planning": "從廟埕外側看街屋和屋脊，遇祭典先沿外側移動。",
+    "walkFocus": "從北門街轉進廟埕後回看街屋，再依廟方動線靠近殿門。",
+    "notice": "進香期間勿站在參拜隊伍與殿門之間。",
+    "extraQuestion": "外媽祖廟適合與哪處寺廟串遊？",
+    "extraAnswer": "從北門街往舊城中山路方向續走，可接新竹都城隍廟。",
+    "hoursAdvice": "廟埕散步安排在日間，殿內依廟方開放與祭儀時間。",
+    "feeAdvice": "參拜與祭儀服務依廟方公告。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.7",
+      "count": 951,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot16",
+      "label": "長和宮",
+      "verifiedReading": false
+    }
   },
   {
     "name": "消防博物館",
@@ -573,7 +989,26 @@
     "walk": "先在中山路公共人行區看塔，再按消防局的預約或開放資訊進入展示區。",
     "camera": "從街角斜拍立面與塔身，勿遮擋消防車通道。",
     "localQuestion": "一定能登上瞭望塔嗎？",
-    "localAnswer": "塔樓與樓層依消防局公告開放，戶外可先看整座塔。"
+    "localAnswer": "塔樓與樓層依消防局公告開放，戶外可先看整座塔。",
+    "tagline": "由街角瞭望塔認識消防器材",
+    "kind": "消防史展館",
+    "stay": "30–60 分鐘",
+    "planning": "先看塔樓和消防車出口，預約後再安排室內。",
+    "walkFocus": "從公共路面看塔身後，入館比較不同時期的器材及使用方式。",
+    "notice": "消防車出入口需保持淨空，帶孩子在公共人行區停留。",
+    "extraQuestion": "看消防實體器材需要事先安排嗎？",
+    "extraAnswer": "請先查消防局參觀或預約資訊，再把展示區排進時間表。",
+    "hoursAdvice": "一樓展示區對外開放；二樓和鐘樓暫不開放，請先查消防局預約。",
+    "feeAdvice": "參觀名額與入館方式以消防局預約頁為準。",
+    "visitSource": "https://www.hcfd.gov.tw/museum/",
+    "rating": {
+      "score": "4.3",
+      "count": 1472,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot13",
+      "label": "消防博物館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "都城隍廟",
@@ -597,7 +1032,26 @@
     "walk": "從中山路進廟埕，依參拜動線看殿內，再從外圍接小吃攤道。",
     "camera": "站在廟埕側面拍殿前屋簷，讓進香隊伍先通過。",
     "localQuestion": "只能從廟口主通道進出嗎？",
-    "localAnswer": "人潮集中時可從公共外圍街道繞行，再依現場指示進出。"
+    "localAnswer": "人潮集中時可從公共外圍街道繞行，再依現場指示進出。",
+    "tagline": "從廟殿雕刻走到廟口小吃",
+    "kind": "寺廟、廟埕餐飲",
+    "stay": "30–60 分鐘",
+    "planning": "先看廟殿再吃小吃，可避開攤道內反覆折返。",
+    "walkFocus": "從廟埕外側看殿前屋簷，再依場內動線走到想吃的攤位。",
+    "notice": "參拜與餐飲通道各有用途，拍照選外圍寬處。",
+    "extraQuestion": "先進廟還是先找吃的？",
+    "extraAnswer": "先按祭典和店家時段決定；一般散步可由廟埕進殿，再從外側接小吃攤。",
+    "hoursAdvice": "祭祀依廟方開放資訊；廟口各店自訂營業時間。",
+    "feeAdvice": "餐飲分別計費，祭儀服務依廟方公告。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.4",
+      "count": 9067,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot24",
+      "label": "新竹都城隍廟",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹少年刑務所演武場",
@@ -621,7 +1075,26 @@
     "walk": "由廣州街20巷走到院落，先繞外圍看屋頂，再依公告入館看展。",
     "camera": "站在院落斜前方，把屋脊與兩側外牆收進畫面。",
     "localQuestion": "外觀和展覽可分開安排嗎？",
-    "localAnswer": "可以依開放範圍先看庭院與立面，入館則依當期展覽資訊。"
+    "localAnswer": "可以依開放範圍先看庭院與立面，入館則依當期展覽資訊。",
+    "tagline": "從院落看木構、黑瓦與鬼瓦",
+    "kind": "市定古蹟、展覽",
+    "stay": "25–45 分鐘",
+    "planning": "先留在院落看屋頂，再查看當期展覽。",
+    "walkFocus": "沿院落外緣換視角，從正面和斜側比較屋脊。",
+    "notice": "室內依展場開放指示，請勿觸碰木構。",
+    "extraQuestion": "屋頂細節在哪裡看得最清楚？",
+    "extraAnswer": "從院落斜前方抬頭看屋脊兩端，可辨識鬼瓦與屋面交接。",
+    "hoursAdvice": "",
+    "feeAdvice": "",
+    "visitSource": "",
+    "rating": {
+      "score": "4.7",
+      "count": 158,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot06",
+      "label": "新竹少年刑務所演武場",
+      "verifiedReading": false
+    }
   },
   {
     "name": "國立新竹生活美學館",
@@ -645,7 +1118,26 @@
     "walk": "從武昌街110號到館，按活動公告選展區，離館後再沿舊城街道走向演武場。",
     "camera": "從公共入口區拍下建築和館名，展演期間依主辦方攝影規定。",
     "localQuestion": "所有活動都可以直接入場嗎？",
-    "localAnswer": "各活動的入場或報名方式可能不同，請看該場次公告。"
+    "localAnswer": "各活動的入場或報名方式可能不同，請看該場次公告。",
+    "tagline": "按主題走訪新竹市區藝文展演",
+    "kind": "藝文場館",
+    "stay": "45–90 分鐘，依活動調整",
+    "planning": "先挑展演主題，接著安排舊城周邊步行。",
+    "walkFocus": "到館先辨認需要報名的活動與自由參觀展區，再依場次進場。",
+    "notice": "各活動入場與攝影由主辦方公告。",
+    "extraQuestion": "展覽和演出可以一起安排嗎？",
+    "extraAnswer": "可先選固定時間的演出，再在前後的空檔看對外開放的展覽。",
+    "hoursAdvice": "",
+    "feeAdvice": "展演、講座與課程各有入場或報名方式。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 588,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot01",
+      "label": "國立新竹生活美學館",
+      "verifiedReading": false
+    }
   },
   {
     "name": "香山濕地",
@@ -660,7 +1152,7 @@
     "height": 850,
     "area": "香山與南寮海岸",
     "address": "新竹市香山區中華路五段320巷35號（賞蟹步道入口）",
-    "hours": "",
+    "hours": "賞蟹步道週二至週日 09:00–18:00，週一關閉；依潮汐公告調整。",
     "phone": "035216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3538",
@@ -669,7 +1161,26 @@
     "walk": "從賞蟹步道入口檢視開放告示，沿架高步道走到視線較開闊的位置，再循原路回入口。",
     "camera": "在步道上用長焦拍潮溝與螃蟹，低機位仍留在護欄內側。",
     "localQuestion": "什麼時間比較容易看到螃蟹？",
-    "localAnswer": "優先看退潮前後與步道公告，泥灘露出時再走開放動線。"
+    "localAnswer": "優先看退潮前後與步道公告，泥灘露出時再走開放動線。",
+    "tagline": "沿架高步道看潮溝和招潮蟹",
+    "kind": "國家級濕地、潮間帶",
+    "stay": "30–60 分鐘",
+    "planning": "先看潮汐及開放公告，再排海岸行程。",
+    "walkFocus": "走到架高步道視野開闊處，依序觀察泥灘小孔、潮溝和水線。",
+    "notice": "留在開放步道，勿下泥灘或捕捉生物。",
+    "extraQuestion": "滿潮到場還能依原計畫走嗎？",
+    "extraAnswer": "先看步道是否開放；想看蟹類可改在泥灘露出的時段再訪。",
+    "hoursAdvice": "",
+    "feeAdvice": "先看賞蟹步道開放公告，再依觀察或導覽活動的報名方式安排。",
+    "visitSource": "https://kids.hccg.gov.tw/resources-detail.php?id=JCU4NSMh",
+    "rating": {
+      "score": "4.4",
+      "count": 12257,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot41",
+      "label": "香山濕地賞蟹步道",
+      "verifiedReading": false
+    }
   },
   {
     "name": "新竹漁港",
@@ -693,7 +1204,26 @@
     "walk": "從南寮港區公共入口抵達，沿遊客可通行的岸道看港池，再依路牌轉往魚鱗天梯。",
     "camera": "從公共步道取港池和停靠漁船，避免進入卸貨區。",
     "localQuestion": "從漁港可以接濱海單車嗎？",
-    "localAnswer": "可在南寮一帶接海岸自行車路線，出發前看風勢和租車店營業時段。"
+    "localAnswer": "可在南寮一帶接海岸自行車路線，出發前看風勢和租車店營業時段。",
+    "tagline": "從南寮港池接上海岸自行車路線",
+    "kind": "漁港、海岸休憩",
+    "stay": "40–90 分鐘",
+    "planning": "先看港，再按海風與租車店時段決定是否騎車。",
+    "walkFocus": "在開放岸道上比較漁船區與公共休憩區，再依標示接魚鱗天梯。",
+    "notice": "勿進入船隻裝卸區，風大時保管帽子與隨身物。",
+    "extraQuestion": "想看漁港又不騎車怎麼走？",
+    "extraAnswer": "沿公共港邊步道走一段，體力足夠再步行往魚鱗天梯。",
+    "hoursAdvice": "港區公共岸道建議日間步行；漁市與租車店各有營業時間。",
+    "feeAdvice": "公共步道散步免門票；漁市消費、租車及停車另計。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.3",
+      "count": 207,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot43",
+      "label": "新竹漁港",
+      "verifiedReading": false
+    }
   },
   {
     "name": "港南運河公園",
@@ -717,7 +1247,26 @@
     "walk": "從海埔路進公園，選一側公共步道沿運河走，再從同一側折返。",
     "camera": "在岸邊停妥後沿運河取景，前景保留一段岸線。",
     "localQuestion": "騎車到公園能在哪裡停留？",
-    "localAnswer": "從海岸自行車道轉入後，先找行人休息區停車，留出自行車道。"
+    "localAnswer": "從海岸自行車道轉入後，先找行人休息區停車，留出自行車道。",
+    "tagline": "沿運河樹列走一段濱海慢行路線",
+    "kind": "運河公園",
+    "stay": "25–50 分鐘",
+    "planning": "有海風的日子留一段走運河，騎車時先找好停靠處。",
+    "walkFocus": "在樹列較完整的一段停下看水面，再從同岸返程。",
+    "notice": "行人靠邊走，過單車動線前先留意來車。",
+    "extraQuestion": "沒有自行車可以逛運河嗎？",
+    "extraAnswer": "可從海埔路入園，選一側公共步道步行折返。",
+    "hoursAdvice": "運河步道建議日間遊覽；遇整修依公園告示通行。",
+    "feeAdvice": "公共岸道散步免門票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.2",
+      "count": 3056,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot48",
+      "label": "港南運河公園",
+      "verifiedReading": false
+    }
   },
   {
     "name": "魚鱗天梯",
@@ -741,7 +1290,19 @@
     "walk": "從新港路一側走向上方公共步道，沿海堤換兩個視角，回程接新竹漁港。",
     "camera": "從上層往側前方斜拍弧線和海平線。浪大或管制時留在步道。",
     "localQuestion": "一定要走下階梯才拍得到嗎？",
-    "localAnswer": "從上方就可拍整片魚鱗線條；下層濕滑或封閉時請留在公共步道。"
+    "localAnswer": "從上方就可拍整片魚鱗線條；下層濕滑或封閉時請留在公共步道。",
+    "tagline": "在海堤上方看魚鱗狀的護岸線條",
+    "kind": "海堤景觀",
+    "stay": "15–30 分鐘",
+    "planning": "站上方看弧線即可，留意浪況和開放範圍。",
+    "walkFocus": "沿上方步道先看整排弧線，再移動到斜角看岸線延伸。",
+    "notice": "避免踏上濕滑下層，遇浪大或管制時留在公共步道。",
+    "extraQuestion": "逆光時還有什麼可以拍？",
+    "extraAnswer": "沿上方步道找斜角，利用弧線做剪影，避免靠近浪區。",
+    "hoursAdvice": "建議日間在上方公共步道觀景；浪況、工程與現場管制優先。",
+    "feeAdvice": "公共步道觀景免門票。",
+    "visitSource": "",
+    "rating": null
   },
   {
     "name": "海山漁港",
@@ -765,7 +1326,26 @@
     "walk": "由中華路五段208巷抵達港區，循公共通道走至可開放使用的觀海區。",
     "camera": "從公共觀海位置斜拍漁港與泥灘的交界，避免進入作業面。",
     "localQuestion": "和香山濕地應先去哪裡？",
-    "localAnswer": "若想觀察螃蟹，可先按賞蟹步道開放與潮汐排濕地，再接海山漁港。"
+    "localAnswer": "若想觀察螃蟹，可先按賞蟹步道開放與潮汐排濕地，再接海山漁港。",
+    "tagline": "從公共觀海處看港池與香山泥灘",
+    "kind": "漁港、潮間帶景觀",
+    "stay": "20–40 分鐘",
+    "planning": "把遠望泥灘排在潮位較低時，與賞蟹步道分開定位。",
+    "walkFocus": "在公共觀海區看蚵寮和水線，再從同一路線離開港區。",
+    "notice": "留意漁業車輛，不走進碼頭作業範圍。",
+    "extraQuestion": "海山漁港就是賞蟹步道入口嗎？",
+    "extraAnswer": "兩處分開導航；海山漁港在中華路五段208巷，賞蟹步道走自己的入口。",
+    "hoursAdvice": "白天循港區開放的公共動線到觀海位置，避開漁業作業區。",
+    "feeAdvice": "公共觀海區免門票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.1",
+      "count": 328,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot40",
+      "label": "海山漁港",
+      "verifiedReading": false
+    }
   },
   {
     "name": "香山天后宮",
@@ -789,7 +1369,26 @@
     "walk": "由中華路五段420巷走向廟埕，先停在外圍看屋脊，再依指示進殿。",
     "camera": "從廟埕側緣拍正殿，避免站在祭拜隊伍正前方。",
     "localQuestion": "如何和香山站串訪？",
-    "localAnswer": "先用廟名與地址確認入口，再使用地圖步行導航走公共道路接車站。"
+    "localAnswer": "先用廟名與地址確認入口，再使用地圖步行導航走公共道路接車站。",
+    "tagline": "從香山聚落道路走到天后宮廟埕",
+    "kind": "寺廟、聚落文化",
+    "stay": "15–30 分鐘",
+    "planning": "和香山車站同排時，先看列車時刻再決定走法。",
+    "walkFocus": "在廟埕側邊回望聚落道路，再看屋簷、牌匾與正殿。",
+    "notice": "廟埕保留居民通行和參拜空間。",
+    "extraQuestion": "沿途適合安排在哪一站休息？",
+    "extraAnswer": "可先在香山站確認回程班次，走到廟埕後在不影響通行處短停。",
+    "hoursAdvice": "依廟方開放時段入殿；廟埕參觀避開祭儀進行區。",
+    "feeAdvice": "參拜與祭儀服務依廟方公告。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.6",
+      "count": 647,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot15",
+      "label": "香山天后宮",
+      "verifiedReading": false
+    }
   },
   {
     "name": "香山火車站",
@@ -813,6 +1412,25 @@
     "walk": "在香山站下車後循站內指引出站，先從站前看正面，再沿公共道路走往天后宮。",
     "camera": "從站前斜向拍屋簷與站名，保留一段木造窗列。",
     "localQuestion": "要搭哪一種列車？",
-    "localAnswer": "先查臺鐵停靠香山站的區間車班次，再規劃抵達和回程時間。"
+    "localAnswer": "先查臺鐵停靠香山站的區間車班次，再規劃抵達和回程時間。",
+    "tagline": "在臺鐵月台外看香山木造站房",
+    "kind": "鐵路車站、歷史建築",
+    "stay": "15–30 分鐘，乘車另計",
+    "planning": "先查停靠班次，再把木造正面和廟宇散步安排在回程前。",
+    "walkFocus": "從前方看站名，再走到公共區側面觀察木窗與屋簷。",
+    "notice": "勿越入軌道或鐵路工作範圍。",
+    "extraQuestion": "需要進月台才能看木造外牆嗎？",
+    "extraAnswer": "站前公共區即可看木造立面與窗列，進月台依臺鐵規定。",
+    "hoursAdvice": "車站出入口與月台依臺鐵班次及站務開放。",
+    "feeAdvice": "站前外觀免費欣賞；搭車須購買對應車票。",
+    "visitSource": "",
+    "rating": {
+      "score": "4.4",
+      "count": 525,
+      "date": "2026-07-04",
+      "source": "https://hsinchucity.swipepoint.app/attraction.php?city=hsinchu_city&spot=HsinchuCitySpot19",
+      "label": "香山火車站",
+      "verifiedReading": false
+    }
   }
 ]
