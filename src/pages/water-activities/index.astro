@@ -3,6 +3,11 @@ import ContentPage from '../../layouts/ContentPage.astro';
 import SourceList from '../../components/SourceList.astro';
 import SourcesSection from '../../components/SourcesSection.astro';
 import { WATER_PRICES, WATER_HOURS } from '../../data/facts';
+import { LAKE_LANDMARKS } from '../../data/lake-landmarks';
+import { attractionMap } from '../../data/nearby';
+
+const center = LAKE_LANDMARKS['water-recreation-center'];
+const map = attractionMap('青草湖水域遊憩中心', center.address);
 ---
 <ContentPage
   title="青草湖水上活動｜天鵝船、電動船、SUP 總覽與價格"
@@ -13,6 +18,14 @@ import { WATER_PRICES, WATER_HOURS } from '../../data/facts';
   intro="青草湖的水上活動由水域遊憩中心經營，有天鵝／踩踏船、電動船與 SUP。先幫你判斷該選哪一種，再看價格與注意事項。"
   crumbs={[{ label: '水上活動', href: '/water-activities/' }]}
 >
+  <h2>水域遊憩中心基本資訊</h2>
+  <dl class="attraction-facts">
+    <div><dt>地址</dt><dd><a href={map}>{center.address}</a></dd></div>
+    <div><dt>管理／服務窗口</dt><dd>{center.contact} <a href={center.source}>相關資訊</a></dd></div>
+  </dl>
+  <h2>交通方式</h2>
+  <p>從<a href="/parking/">青草湖停車場</a>沿湖岸步道往碼頭走。<a href={map}>查看遊憩中心位置</a>。</p>
+
   <h2>先判斷：你想要什麼體驗？</h2>
   <div class="decision">
     <div class="decide">
@@ -66,6 +79,14 @@ import { WATER_PRICES, WATER_HOURS } from '../../data/facts';
     <li>SUP 需具基本水性，請全程穿著救生衣、聽從教練指示。</li>
     <li>兒童務必由成人陪同，並依現場人員安排就座。</li>
   </ul>
+
+  <h2>遊客評價</h2>
+  {center.review && <p>
+    <strong>{center.review.score}／5（{center.review.count} 則）</strong>
+    <a href={center.review.source}>{center.review.label}轉載的 Google 地圖評分</a>
+    （{center.review.date}）。
+  </p>}
+  <p><a href={map}>查看 Google 地圖近期評價</a> · <a href="/nearby/">周邊景點</a></p>
 
   <SourceList keys={['hsinchu-tourism-water', 'hsinchu-tourism-lake']} />
 

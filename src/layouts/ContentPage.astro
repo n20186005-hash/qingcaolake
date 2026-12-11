@@ -14,14 +14,15 @@ interface Props {
   path: string;
   crumbs: Crumb[];
   ogImage?: keyof typeof IMAGES;
+  ogImagePath?: string;
   jsonld?: object[];
   intro?: string; // 30 秒結論 / 導言
 }
 
-const { title, h1, description, path, crumbs, ogImage, jsonld, intro } = Astro.props;
+const { title, h1, description, path, crumbs, ogImage, ogImagePath, jsonld, intro } = Astro.props;
 const gallery = PAGE_GALLERIES[path];
 ---
-<Base title={title} description={description} path={path} ogImage={ogImage} type="article" jsonld={jsonld}>
+<Base title={title} description={description} path={path} ogImage={ogImage} ogImagePath={ogImagePath} type="article" jsonld={jsonld}>
   <Breadcrumbs items={crumbs} />
   <article class="container">
     <header class="prose" style="margin-top:1.2em">

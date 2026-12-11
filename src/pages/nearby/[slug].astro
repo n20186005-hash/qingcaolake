@@ -1,0 +1,80 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import Faq from '../../components/Faq.astro';
+import { NEARBY, attractionMap, nearbyPath, type NearbyAttraction } from '../../data/nearby';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return NEARBY.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props { place: NearbyAttraction }
+
+const { place } = Astro.props;
+const path = nearbyPath(place.slug);
+const map = attractionMap(place.name, place.address);
+const next = NEARBY.find((candidate) => candidate.slug === place.nextSlug);
+const hours = place.hours || '依場地開放時間與現場公告。';
+const faq = [
+  { q: `${place.name}怎麼去？`, a: place.transport },
+  { q: '開放時間是什麼時候？', a: hours },
+  { q: '第一次去可以先看什麼？', a: place.visit },
+  { q: '在哪一區？', a: place.address },
+  { q: '附近還能去哪裡？', a: next ? `可接著安排${next.name}。` : '可回到青草湖環湖散步。' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': new URL(`${path}#attraction`, SITE.url).href,
+  name: place.name,
+  url: new URL(path, SITE.url).href,
+  description: place.about,
+  image: new URL(place.photo, SITE.url).href,
+  address: { '@type': 'PostalAddress', streetAddress: place.address, addressCountry: 'TW' },
+  hasMap: map,
+};
+---
+<ContentPage
+  title={`${place.name}｜開放時間、交通與順遊路線・青草湖周邊`}
+  h1={place.name}
+  description={`${place.name}位於${place.address}。${place.about}查看交通、開放資訊與順遊路線。`}
+  path={path}
+  ogImagePath={place.photo}
+  intro={place.about}
+  crumbs={[{ label: '周邊景點', href: '/nearby/' }, { label: place.name }]}
+  jsonld={[schema]}
+>
+  <figure>
+    <img src={place.photo} width={place.width} height={place.height} alt={`${place.name}實景`} fetchpriority="high" decoding="async" />
+    <figcaption><a href={place.source}>新竹市觀光旅遊網照片</a></figcaption>
+  </figure>
+
+  <h2>基本資訊</h2>
+  <dl class="attraction-facts">
+    <div><dt>區域</dt><dd>{place.area}</dd></div>
+    <div><dt>地址</dt><dd>{place.address}</dd></div>
+    <div><dt>開放時間</dt><dd>{hours}</dd></div>
+    <div><dt>管理／營運單位</dt><dd>{place.manager}</dd></div>
+    {place.fee && <div><dt>門票</dt><dd>{place.fee}</dd></div>}
+    {place.phone && <div><dt>聯絡電話</dt><dd>{place.phone}</dd></div>}
+    <div><dt>地圖</dt><dd><a href={map}>查看{place.name}位置</a></dd></div>
+  </dl>
+
+  <h2>遊覽與拍照建議</h2>
+  <p>{place.visit}</p>
+  <h2>交通方式</h2>
+  <p>{place.transport}</p>
+  <h2>順遊路線</h2>
+  <ol>
+    <li><a href={map}>抵達{place.name}</a>後，先確認入口與當日開放範圍。</li>
+    {next && <li>參觀後可接著前往<a href={nearbyPath(next.slug)}>{next.name}</a>。</li>}
+  </ol>
+  <h2>遊客評價</h2>
+  <p><a href={map}>在 Google 地圖查看{place.name}的近期評價與遊客照片</a>。</p>
+  <Faq heading="常見問題" items={faq} />
+  <h2>參觀資訊來源</h2>
+  <p><a href={place.source}>新竹市觀光旅遊網・{place.name}</a>
+    {place.website && <> · <a href={place.website}>景點相關資料</a></>}
+  </p>
+  <p><a href="/nearby/">更多青草湖周邊景點</a> · <a href="/#attractions">青草湖環湖地標</a></p>
+</ContentPage>

@@ -17,6 +17,7 @@ interface Props {
   path: string;
   /** OG 圖片 key，預設用 hero */
   ogImage?: keyof typeof IMAGES;
+  ogImagePath?: string;
   type?: 'website' | 'article';
   /** 額外 JSON-LD 物件（會與預設的 WebSite/Organization/TouristAttraction 併入） */
   jsonld?: object[];
@@ -28,6 +29,7 @@ const {
   description,
   path,
   ogImage = 'hero',
+  ogImagePath,
   type = 'website',
   jsonld = [],
   noindex = false,
@@ -36,13 +38,13 @@ const {
 const canonical = new URL(path, SITE.url).href;
 
 // 產生 OG 圖（1200x630）
-const og = await getImage({
+const og = ogImagePath ?? (await getImage({
   src: IMAGES[ogImage].src,
   width: 1200,
   height: 630,
   format: 'jpg',
-});
-const ogUrl = new URL(og.src, SITE.url).href;
+})).src;
+const ogUrl = new URL(og, SITE.url).href;
 
 // 實體固定圖片：讓 Google 在任何頁面都能取得同一個 TouristAttraction 圖片節點
 const entityImage = await getImage({

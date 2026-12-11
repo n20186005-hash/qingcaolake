@@ -7,6 +7,8 @@ import { IMAGES } from '../../data/images';
 import { ATTRACTION_PAGES, type Attraction } from '../../data/places';
 import { SITE } from '../../data/site';
 import { ATTRACTION_ENTITY_ID } from '../../data/entity';
+import { LAKE_LANDMARKS } from '../../data/lake-landmarks';
+import { attractionMap } from '../../data/nearby';
 
 export function getStaticPaths() {
   return ATTRACTION_PAGES.map((place) => ({
@@ -20,6 +22,8 @@ interface Props {
 }
 
 const { place } = Astro.props;
+const landmark = LAKE_LANDMARKS[place.slug];
+const map = attractionMap(place.name, landmark.address);
 const title = `${place.name}｜位置、步行方式、拍照與停留建議`;
 const description = `${place.name}（${place.nameEn ?? place.name}）是 Green Grass Lake（青草湖）導覽景點：${place.feature}。含位置、從停車場怎麼走、建議停留、拍攝視角、行動友善資訊與下一站。`;
 
@@ -30,6 +34,7 @@ const placeSchema = {
   alternateName: place.nameEn,
   description: place.summary,
   url: new URL(place.href, SITE.url).href,
+  hasMap: map,
   containedInPlace: {
     '@type': 'Place',
     name: 'Green Grass Lake（青草湖）',
@@ -63,6 +68,13 @@ const placeSchema = {
     <div><dt>從停車場出發</dt><dd>{place.fromParking}</dd></div>
     <div><dt>適合對象</dt><dd>{place.friendly}</dd></div>
     <div><dt>下一站</dt><dd>{place.next.name} · {place.next.walking}</dd></div>
+  </dl>
+
+  <h2>基本資訊</h2>
+  <dl class="attraction-facts">
+    <div><dt>位置</dt><dd><a href={map}>{landmark.address} · {place.name}</a></dd></div>
+    <div><dt>開放與進出</dt><dd>{landmark.access}</dd></div>
+    <div><dt>管理／服務窗口</dt><dd>{landmark.contact} <a href={landmark.source}>相關資訊</a></dd></div>
   </dl>
 
   <h2>{place.name}在哪裡？</h2>
@@ -100,8 +112,20 @@ const placeSchema = {
     {place.tips.map((tip) => <li>{tip}</li>)}
   </ul>
 
+  <h2>交通方式</h2>
+  <p>抵達<a href="/transport/">青草湖</a>後，依上方步行路線前往。<a href={map}>在地圖定位{place.name}</a>。</p>
+
+  <h2>遊客評價</h2>
+  {landmark.review && <p>
+    <strong>{landmark.review.score}／5（{landmark.review.count} 則）</strong>
+    <a href={landmark.review.source}>{landmark.review.label}轉載的 Google 地圖評分</a>
+    （{landmark.review.date}）。
+  </p>}
+  <p><a href={map}>在 Google 地圖找{place.name}的評價與遊客照片</a>。</p>
+
   <h2>相關指南</h2>
   <p class="related-links">
+    <a href="/nearby/">周邊景點</a>
     <a href="/transport/">交通停車</a>
     <a href="/parking/">停車收費</a>
     <a href="/trail/">環湖步道</a>

@@ -52,7 +52,7 @@ pnpm dev:cloudflare # 建置後以 Pages 本機環境預覽（含 /api/weather�
 
 ## 圖片授權
 
-站上照片皆為 Wikimedia Commons 之姓名標示（CC BY / CC BY-SA）授權作品，原作者與授權標示於各頁與 `/sources/`。
+原有青草湖照片來自 Wikimedia Commons，原作者與授權標示於各頁與 `/sources/`。周邊景點頁另於圖下連結新竹市觀光旅遊網的照片來源。
 
 ## 非官方聲明
 

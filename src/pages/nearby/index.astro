@@ -1,0 +1,48 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { NEARBY, nearbyPath } from '../../data/nearby';
+import { SITE } from '../../data/site';
+
+const areas = [...new Set(NEARBY.map((place) => place.area))];
+const title = '青草湖周邊景點｜新竹市區、香山與南寮';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  itemListElement: NEARBY.map((place, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: place.name,
+    url: new URL(nearbyPath(place.slug), SITE.url).href,
+  })),
+};
+---
+<ContentPage
+  title={title}
+  h1="青草湖周邊景點"
+  description="從青草湖延伸到新竹公園、竹塹舊城和香山南寮海岸，查各景點的交通、實景照片與專屬地圖。"
+  path="/nearby/"
+  crumbs={[{ label: '周邊景點' }]}
+  intro="上午環青草湖散步，下午可走竹塹舊城、上丘陵步道，或把時間留給香山和南寮的海岸。"
+  jsonld={[schema]}
+>
+  {areas.map((area) => (
+    <section>
+      <h2>{area}</h2>
+      <div class="grid grid--3">
+        {NEARBY.filter((place) => place.area === area).map((place) => (
+          <a class="card" href={nearbyPath(place.slug)}>
+            <div class="card__media">
+              <img src={place.photo} width={place.width} height={place.height} alt={place.name} loading="lazy" decoding="async" />
+            </div>
+            <div class="card__body">
+              <div class="card__title">{place.name}</div>
+              <p>{place.address}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p><a href="/#attractions">回青草湖環湖地標</a></p>
+</ContentPage>
