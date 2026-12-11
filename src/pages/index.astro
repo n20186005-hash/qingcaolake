@@ -238,12 +238,32 @@ const landmarksSchema = {
       <div class="grid grid--3">
         {homeAttractions.map((a) => <AttractionCard a={a} />)}
       </div>
-      <p><a class="btn btn--ghost" href="/nearby/">探索青草湖周邊景點 ›</a></p>
       <PageGallery
         title="更多青草湖實景"
         intro="從湖面全景、於飛島到靈隱寺，先看看不同路段的實際環境，再決定想走哪一段。"
         images={['yufeiView', 'panorama2022', 'lingyinMainHall']}
       />
+    </div>
+  </section>
+
+  <section id="nearby" class="section--alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>周邊遊覽</h2>
+        <p>環湖後可順遊新竹公園、竹塹舊城，或到香山與南寮看海。</p>
+      </div>
+      <div class="grid grid--3">
+        <a class="card" href="/nearby/#parks-and-hills">
+          <div class="card__body"><div class="card__title">公園與丘陵</div><p>新竹公園、十八尖山與高峰植物園</p></div>
+        </a>
+        <a class="card" href="/nearby/#old-town">
+          <div class="card__body"><div class="card__title">竹塹舊城</div><p>東門城、東門市場與老街館舍</p></div>
+        </a>
+        <a class="card" href="/nearby/#coast">
+          <div class="card__body"><div class="card__title">香山與南寮海岸</div><p>香山濕地、新竹漁港與魚鱗天梯</p></div>
+        </a>
+      </div>
+      <p><a class="btn btn--ghost" href="/nearby/">探索青草湖周邊景點 ›</a></p>
     </div>
   </section>
 

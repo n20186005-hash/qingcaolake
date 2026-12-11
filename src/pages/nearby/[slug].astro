@@ -13,13 +13,15 @@ interface Props { place: NearbyAttraction }
 const { place } = Astro.props;
 const path = nearbyPath(place.slug);
 const map = attractionMap(place.name, place.address);
+const destination = encodeURIComponent(`${place.name} ${place.address}`);
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
 const next = NEARBY.find((candidate) => candidate.slug === place.nextSlug);
 const hours = place.hours || '依場地開放時間與現場公告。';
 const faq = [
   { q: `${place.name}怎麼去？`, a: place.transport },
   { q: '開放時間是什麼時候？', a: hours },
   { q: '第一次去可以先看什麼？', a: place.visit },
-  { q: '在哪一區？', a: place.address },
+  { q: place.localQuestion, a: place.localAnswer },
   { q: '附近還能去哪裡？', a: next ? `可接著安排${next.name}。` : '可回到青草湖環湖散步。' },
 ];
 const schema = {
@@ -40,14 +42,27 @@ const schema = {
   description={`${place.name}位於${place.address}。${place.about}查看交通、開放資訊與順遊路線。`}
   path={path}
   ogImagePath={place.photo}
-  intro={place.about}
+  intro={place.visit}
   crumbs={[{ label: '周邊景點', href: '/nearby/' }, { label: place.name }]}
   jsonld={[schema]}
 >
+  <p><a class="btn btn--ghost" href={map}>在 Google 地圖查看{place.name}</a></p>
   <figure>
     <img src={place.photo} width={place.width} height={place.height} alt={`${place.name}實景`} fetchpriority="high" decoding="async" />
     <figcaption><a href={place.source}>新竹市觀光旅遊網照片</a></figcaption>
   </figure>
+
+  <section aria-labelledby="about-place">
+    <h2 id="about-place">關於{place.name}</h2>
+    <div class="callout">
+      <p><strong>管理與營運</strong>　{place.manager}。
+        <a href={place.website || place.source}>管理與參觀資訊</a>
+      </p>
+      <p>{place.about}</p>
+    </div>
+    <h3>建築、地景與觀察重點</h3>
+    <p>{place.features}</p>
+  </section>
 
   <h2>基本資訊</h2>
   <dl class="attraction-facts">
@@ -60,15 +75,16 @@ const schema = {
     <div><dt>地圖</dt><dd><a href={map}>查看{place.name}位置</a></dd></div>
   </dl>
 
-  <h2>遊覽與拍照建議</h2>
-  <p>{place.visit}</p>
   <h2>交通方式</h2>
   <p>{place.transport}</p>
-  <h2>順遊路線</h2>
+  <p><a href={directions}>導航至{place.name}</a></p>
+  <h2>步行與順遊路線</h2>
   <ol>
-    <li><a href={map}>抵達{place.name}</a>後，先確認入口與當日開放範圍。</li>
+    <li>{place.walk}</li>
     {next && <li>參觀後可接著前往<a href={nearbyPath(next.slug)}>{next.name}</a>。</li>}
   </ol>
+  <h2>拍攝機位</h2>
+  <p>{place.camera}</p>
   <h2>遊客評價</h2>
   <p><a href={map}>在 Google 地圖查看{place.name}的近期評價與遊客照片</a>。</p>
   <Faq heading="常見問題" items={faq} />

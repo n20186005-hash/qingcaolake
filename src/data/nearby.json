@@ -16,7 +16,12 @@
     "phone": "03-5222194",
     "fee": "全票 NT$50、優待票 NT$25。",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3535",
-    "website": "https://zoo-info.hccg.gov.tw/visit/price/"
+    "website": "https://zoo-info.hccg.gov.tw/visit/price/",
+    "features": "園路在展區與觀察窗之間起伏，同一個棲地可從不同高度觀看。從水邊觀察窗看河馬時，留意水下活動與換氣的位置。",
+    "walk": "由當日開放的入口取園區圖，先挑一個有水域的展區，再沿園路走到陸生動物展區。",
+    "camera": "觀察窗旁稍微偏離正面，讓相機更靠近玻璃以減少反光。",
+    "localQuestion": "動物躲起來還值得等嗎？",
+    "localAnswer": "可先去下一個展區，回程再看；動物會在棲地內自由移動。"
   },
   {
     "name": "新竹公園",
@@ -35,7 +40,12 @@
     "phone": "",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3536",
-    "website": ""
+    "website": "",
+    "features": "麗池的水面、岸道和樹蔭分出不同停留空間。從湖岸轉入樹下，能感受到百年市區公園的空間尺度。",
+    "walk": "從食品路或公園路進入，先沿麗池走一段，再穿過林蔭走向孔廟外庭。",
+    "camera": "在岸道較寬處以近岸樹影框住麗池水面。",
+    "localQuestion": "只想散步要進展館嗎？",
+    "localAnswer": "可單走麗池和林蔭步道；各館可另排時間。"
   },
   {
     "name": "十八尖山",
@@ -54,7 +64,12 @@
     "phone": "",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3540",
-    "website": ""
+    "website": "",
+    "features": "鋪面主徑沿丘陵起伏，轉彎處和涼亭把連續林道分成幾段。可用涼亭作休息和判斷回程的地標。",
+    "walk": "從寶山路入口沿主徑上行，選第一個適合休息的涼亭折返，熟悉路線後再嘗試支線。",
+    "camera": "在彎道外側的路肩收進樹冠與路面，保留通行空間。",
+    "localQuestion": "可以從不同入口下山嗎？",
+    "localAnswer": "公園有多個入口。若車停在寶山路附近，原路折返最容易取車。"
   },
   {
     "name": "青青草原",
@@ -73,7 +88,12 @@
     "phone": "",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3541",
-    "website": ""
+    "website": "",
+    "features": "開闊草坡與林緣的交界是園區最清楚的地景變化。草坡適合看視野，走進林帶後適合慢走和休息。",
+    "walk": "從草原路入口先上開闊草坡，再循指標選一段林蔭步道，回到入口取車。",
+    "camera": "站在側坡斜向構圖，把前景草坡和後方林帶疊在一起。",
+    "localQuestion": "帶推車怎麼安排？",
+    "localAnswer": "先看入口附近的鋪面與坡度，遇陡坡就把它當折返點。"
   },
   {
     "name": "新竹孔廟",
@@ -92,7 +112,12 @@
     "phone": "03-5216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3544",
-    "website": ""
+    "website": "",
+    "features": "前庭、泮池和大成殿沿軸線配置。從門外先看水池和門的相對位置，再看殿前空間如何拉開視距。",
+    "walk": "由公園路進前庭，依開放範圍從泮池方向走向殿前，參觀後接公園步道。",
+    "camera": "從前庭正中取門與殿的對稱構圖，祭典時改在側邊拍。",
+    "localQuestion": "能靠近大成殿嗎？",
+    "localAnswer": "平日依廟方開放範圍；祭孔或活動期間留意管制。"
   },
   {
     "name": "玻璃工藝博物館",
@@ -111,7 +136,12 @@
     "phone": "03-5626091",
     "fee": "全票 NT$50、優待票 NT$30。",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3558",
-    "website": "http://culture.hccg.gov.tw/"
+    "website": "http://culture.hccg.gov.tw/",
+    "features": "展品的透明度、色澤和受光變化適合放在一起比較。特別留意作品厚薄不同時，同一種光線怎麼穿過玻璃。",
+    "walk": "從東大路館址進館，先挑主要展區，再到出口一側回看最想細讀的作品。",
+    "camera": "在允許拍攝的展區從側邊取光，避開直射反光與閃燈。",
+    "localQuestion": "能和新竹公園一起安排嗎？",
+    "localAnswer": "館舍在公園旁，可在開館時段入館，再到麗池散步。"
   },
   {
     "name": "將軍村",
@@ -130,7 +160,12 @@
     "phone": "",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3553",
-    "website": "https://www.gvillage.tw/"
+    "website": "https://www.gvillage.tw/",
+    "features": "低樓眷舍、窄巷和一戶戶前庭保留原住宅的尺度，從巷內看比只看單一館舍更能理解聚落。",
+    "walk": "由金城二路的園區入口進入，先穿過老屋巷道，再選當日開門的館舍停留。",
+    "camera": "在巷口沿屋簷拍，讓連排房舍形成明顯的縱深。",
+    "localQuestion": "園區服務時間就是各館營業時間嗎？",
+    "localAnswer": "各館可有不同時段，想造訪特定館舍應先看園區公告。"
   },
   {
     "name": "靜心湖",
@@ -149,7 +184,12 @@
     "phone": "-",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3562",
-    "website": "https://www.sipa.gov.tw/home.jsp?contlink=ap%2Ffacilities_5_view.jsp&dataserno=202601050001&menudata=ChineseMenu&mserno=201001210001&serno=201001210001"
+    "website": "https://www.sipa.gov.tw/home.jsp?contlink=ap%2Ffacilities_5_view.jsp&dataserno=202601050001&menudata=ChineseMenu&mserno=201001210001&serno=201001210001",
+    "features": "迴廊、紅窗、曲橋和湖心亭把視線打向不同方向。過橋前後回看岸線，能比較人工湖與庭園的取景方式。",
+    "walk": "從竹村七路走到湖岸，循可通行的迴廊接近曲橋，再沿岸回到入口。",
+    "camera": "從岸上把亭子和倒影放在同一畫面，避開橋面交會處。",
+    "localQuestion": "最適合從哪裡開始？",
+    "localAnswer": "從竹村七路的入口接岸道，附近也有靜心湖 YouBike 站。"
   },
   {
     "name": "高峰植物園",
@@ -168,7 +208,12 @@
     "phone": "(03)5216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3583",
-    "website": ""
+    "website": "",
+    "features": "觀察層次可從腳邊的林下植物移到上層樹冠。轉入較密的林地時，光線與地面濕度都會有變化。",
+    "walk": "從高翠路與寶山路口附近入園，沿清楚的林徑走到下一個有指標的分岔，再循原路回入口。",
+    "camera": "在步道上用低角度框入林下植物和上層樹幹，不踏入植栽。",
+    "localQuestion": "雨後適合走哪一段？",
+    "localAnswer": "選入口附近容易辨識的路段，土徑泥滑時及早折返。"
   },
   {
     "name": "科學園區探索館",
@@ -187,7 +232,12 @@
     "phone": "03-5773311   #1720、1721",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3790",
-    "website": ""
+    "website": "",
+    "features": "標準廠房的舊用途和今日的展覽用途在同一棟建物中交疊。可把園區時間軸與早期廠房的角色一起看。",
+    "walk": "依預約指示從科技五路館址進入，先從園區沿革讀起，再看不同產業的展件。",
+    "camera": "在入口公共空間拍館名與館舍，室內拍攝依展區規定。",
+    "localQuestion": "可以臨時到場嗎？",
+    "localAnswer": "參觀須提前預約，請以館方提供的時段及動線安排。"
   },
   {
     "name": "新竹市美術館",
@@ -206,7 +256,12 @@
     "phone": "035247218",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3542",
-    "website": ""
+    "website": "",
+    "features": "舊市役所的開窗、入口比例和展室尺度仍可從外觀辨識。入館後可觀察當期展覽如何利用既有房間。",
+    "walk": "由中央路先看立面，再進展室；參觀後回中央路接護城河。",
+    "camera": "站在人行道取門窗與入口，留出畫面讓人看得出街角。",
+    "localQuestion": "換展期間能入館嗎？",
+    "localAnswer": "先查文化局當期展訊；到場可先從公共人行區看立面。"
   },
   {
     "name": "新竹市鐵道藝術村",
@@ -225,7 +280,12 @@
     "phone": "035628933",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3546",
-    "website": ""
+    "website": "",
+    "features": "長型空間和連續的建物邊界保留鐵道設施的使用尺度。作品的位置往往能讓讀者看出老空間的深度。",
+    "walk": "從花園街64號進入公共參觀區，沿建物長邊走，再看當日開放的展區。",
+    "camera": "從展區外的公共路面沿建物長邊拍，保留門與廊道的節奏。",
+    "localQuestion": "可沿鐵道走到車站嗎？",
+    "localAnswer": "請沿公共道路走，勿進入鐵軌或作業範圍。"
   },
   {
     "name": "新竹市影像博物館",
@@ -244,7 +304,12 @@
     "phone": "035285840",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3548",
-    "website": ""
+    "website": "",
+    "features": "戲院的入口朝中正路，立面尺度與旁邊街屋不同。站在街角可看出老戲院當年如何面向市區人流。",
+    "walk": "從東門圓環附近沿中正路到館，先看入口與立面，再依放映或展覽場次入內。",
+    "camera": "在公共人行區拍門面，開演前避開門口排隊動線。",
+    "localQuestion": "只看外觀可以嗎？",
+    "localAnswer": "外觀可從中正路人行空間欣賞，入內前另查當日活動。"
   },
   {
     "name": "護城河",
@@ -263,7 +328,12 @@
     "phone": "03-5216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3552",
-    "website": ""
+    "website": "",
+    "features": "護城河今日以水道、樹列和橋串接街區。從橋上往兩端看，能辨識舊城水線與現代道路的關係。",
+    "walk": "自民族路接河畔人行空間，沿岸走向東門城，跨街時使用行穿線。",
+    "camera": "從有行人空間的橋上沿水面取景，帶入兩岸樹影。",
+    "localQuestion": "能和東門城走同一段嗎？",
+    "localAnswer": "可從民族路的步道走向東門城，抵達圓環後依廣場入口標示通行。"
   },
   {
     "name": "新竹車站",
@@ -282,7 +352,12 @@
     "phone": "035237441",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3555",
-    "website": "http://www.railway.gov.tw/"
+    "website": "http://www.railway.gov.tw/",
+    "features": "前站鐘樓和兩側立面構成清楚的正面軸線，站前廣場讓旅客有距離看整座站房。",
+    "walk": "從前站出口到廣場回望站房，再循中華路一帶的人行道走向舊城。",
+    "camera": "在站前廣場正對鐘樓，讓左右翼都保留在畫面內。",
+    "localQuestion": "一定要買票才能看歷史站房嗎？",
+    "localAnswer": "外觀可從站前公共廣場欣賞；進入付費區依臺鐵規定。"
   },
   {
     "name": "東門城",
@@ -301,7 +376,12 @@
     "phone": "03-5216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3556",
-    "website": "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000054"
+    "website": "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000054",
+    "features": "可先比較厚實石基與上方城樓的比例，再看今日圓環道路如何繞過這座舊城門。",
+    "walk": "由中正路和東門街附近走人行通道接廣場，先看城樓全景，再繞到可觀察石基的位置。",
+    "camera": "從廣場低處斜向拍城樓與石砌基座，勿站在圓環車道。",
+    "localQuestion": "怎樣走到城門比較安全？",
+    "localAnswer": "依行穿線和廣場出入口通行，避開圓環車流。"
   },
   {
     "name": "新竹州廳",
@@ -320,7 +400,12 @@
     "phone": "035216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3557",
-    "website": "https://www.hccg.gov.tw/"
+    "website": "https://www.hccg.gov.tw/",
+    "features": "立面由入口、柱列和成排窗戶定出節奏，建築仍作辦公使用，適合把外觀安排成舊城散策的一站。",
+    "walk": "循中正路步行到120號，在公共人行區看正面與入口，再接中山路。",
+    "camera": "站在人行區斜拍窗列，避開辦公入口及洽公動線。",
+    "localQuestion": "可以進辦公區參觀嗎？",
+    "localAnswer": "外觀在公共人行區可看；室內依機關出入與活動規定。"
   },
   {
     "name": "新竹眷村博物館",
@@ -339,7 +424,12 @@
     "phone": "035338442",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3561",
-    "website": ""
+    "website": "",
+    "features": "展覽以住家格局、家庭用品和居民記憶呈現眷村生活。看一件用品時，可對照它出現在住宅的哪個位置。",
+    "walk": "從東大路二段105號進館，先讀聚落沿革，再看居住與日常生活展區。",
+    "camera": "從館外取入口和館名，室內拍攝請看展區標示。",
+    "localQuestion": "和黑蝙蝠中隊文物館能一起逛嗎？",
+    "localAnswer": "兩館都在東大路二段，可分別核對當天開館時段再串訪。"
   },
   {
     "name": "辛志平校長故居",
@@ -358,7 +448,12 @@
     "phone": "035220351",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3565",
-    "website": "https://reurl.cc/a9YnzX"
+    "website": "https://reurl.cc/a9YnzX",
+    "features": "低矮木造屋舍、門廊與庭院構成住宅格局。站在院中能同時看見室內外之間留下的過渡空間。",
+    "walk": "從東門街32號進庭院，先沿屋舍外緣看門廊，再依當日動線入室。",
+    "camera": "由庭院斜向拍屋簷與植栽，讓住宅與院落一起入鏡。",
+    "localQuestion": "哪一段最適合第一次參觀？",
+    "localAnswer": "先看庭院和木造屋舍外觀，再進開放空間了解辛志平的教育故事。"
   },
   {
     "name": "東門市場",
@@ -377,7 +472,12 @@
     "phone": "",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3567",
-    "website": ""
+    "website": "",
+    "features": "窄通道與連續攤位保留傳統市場的排法，新餐飲與舊店招牌並置，是理解不同營業時段的線索。",
+    "walk": "從大同路入市場，先走一條主通道，再轉入有目標攤位的支道。用餐後回大同路。",
+    "camera": "從較寬的入口取攤道縱深，勿在進貨或候位人流中停留。",
+    "localQuestion": "哪個時段適合來吃飯？",
+    "localAnswer": "傳統攤商與餐飲店各有時段，建議先查想去的店，再排午餐或晚餐。"
   },
   {
     "name": "竹蓮寺",
@@ -396,7 +496,12 @@
     "phone": "035244299",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3568",
-    "website": "https://jhulian.org.tw/"
+    "website": "https://jhulian.org.tw/",
+    "features": "屋脊剪黏、殿前工藝和廟埕可以依序觀察，廟埕同時是參拜、集會與節慶的過渡空間。",
+    "walk": "由竹蓮街入廟埕，先從側面看屋脊，再依寺方動線走近主殿。",
+    "camera": "在廟埕側邊向上拍剪黏和彩繪，保留殿前參拜通道。",
+    "localQuestion": "七夕前往要注意什麼？",
+    "localAnswer": "七娘媽相關民俗活動期間人流較多，請依寺方公告與現場分流走。"
   },
   {
     "name": "黑蝙蝠中隊文物陳列館",
@@ -415,7 +520,12 @@
     "phone": "(03)5425061",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3572",
-    "website": ""
+    "website": "",
+    "features": "先從冷戰背景理解任務，再把器材與人員角色連起來看，較容易分辨空勤與地勤工作。",
+    "walk": "由東大路二段16號進館，從背景介紹走到人員與器材展示，回程看館舍外觀。",
+    "camera": "從入口公共空間拍館名與建物，展件依館方指引拍攝。",
+    "localQuestion": "可以和眷村博物館交換參觀順序嗎？",
+    "localAnswer": "可按兩館當天開放時段調整，兩處館址需各自定位。"
   },
   {
     "name": "長和宮",
@@ -434,7 +544,12 @@
     "phone": "(03)5267510",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3574",
-    "website": ""
+    "website": "",
+    "features": "從北門街走近廟埕時，街屋的連續立面會讓出較開放的廟前空間，可以就地比較商街與寺廟的格局。",
+    "walk": "沿北門街到廟埕，在外圍看屋脊與正門，再依廟方指示入殿。",
+    "camera": "由廟埕一角取正門和彩繪，祭祀期間避免站在主軸上。",
+    "localQuestion": "長和宮和外媽祖廟是同一處嗎？",
+    "localAnswer": "是。導航仍建議用新竹長和宮與北門街地址一起搜尋。"
   },
   {
     "name": "消防博物館",
@@ -453,7 +568,12 @@
     "phone": "(03)5229508#427",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3577",
-    "website": ""
+    "website": "",
+    "features": "淺色面磚、方窗與八角瞭望塔保留早期消防廳舍的辨識特徵。從街角抬頭看，比靠近門口更容易看清塔身。",
+    "walk": "先在中山路公共人行區看塔，再按消防局的預約或開放資訊進入展示區。",
+    "camera": "從街角斜拍立面與塔身，勿遮擋消防車通道。",
+    "localQuestion": "一定能登上瞭望塔嗎？",
+    "localAnswer": "塔樓與樓層依消防局公告開放，戶外可先看整座塔。"
   },
   {
     "name": "都城隍廟",
@@ -472,7 +592,12 @@
     "phone": "03-5223666",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3578",
-    "website": "http://www.weiling.org.tw/"
+    "website": "http://www.weiling.org.tw/",
+    "features": "廟殿的彩繪、雕刻與旁邊緊密的攤巷呈現兩種空間尺度，從廟埕走到市場即可感受差異。",
+    "walk": "從中山路進廟埕，依參拜動線看殿內，再從外圍接小吃攤道。",
+    "camera": "站在廟埕側面拍殿前屋簷，讓進香隊伍先通過。",
+    "localQuestion": "只能從廟口主通道進出嗎？",
+    "localAnswer": "人潮集中時可從公共外圍街道繞行，再依現場指示進出。"
   },
   {
     "name": "新竹少年刑務所演武場",
@@ -491,7 +616,12 @@
     "phone": "(03)5239705",
     "fee": "免費入館。",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3588",
-    "website": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000006"
+    "website": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000006",
+    "features": "演武場的木構、黑瓦和入母屋屋頂是最容易從庭院看清的構件。留意屋脊兩端的鬼瓦。",
+    "walk": "由廣州街20巷走到院落，先繞外圍看屋頂，再依公告入館看展。",
+    "camera": "站在院落斜前方，把屋脊與兩側外牆收進畫面。",
+    "localQuestion": "外觀和展覽可分開安排嗎？",
+    "localAnswer": "可以依開放範圍先看庭院與立面，入館則依當期展覽資訊。"
   },
   {
     "name": "國立新竹生活美學館",
@@ -510,7 +640,12 @@
     "phone": "(03)5263176",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3592",
-    "website": ""
+    "website": "",
+    "features": "從入口門廊到展演空間，參觀重點會隨當期節目變化。出發前挑一檔想看的展覽，比到場後逐間找更從容。",
+    "walk": "從武昌街110號到館，按活動公告選展區，離館後再沿舊城街道走向演武場。",
+    "camera": "從公共入口區拍下建築和館名，展演期間依主辦方攝影規定。",
+    "localQuestion": "所有活動都可以直接入場嗎？",
+    "localAnswer": "各活動的入場或報名方式可能不同，請看該場次公告。"
   },
   {
     "name": "香山濕地",
@@ -529,7 +664,12 @@
     "phone": "035216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3538",
-    "website": "https://ssw.hccg.gov.tw/viewpoint/4"
+    "website": "https://ssw.hccg.gov.tw/viewpoint/4",
+    "features": "賞蟹步道抬高於泥灘，能從動線上看見潮溝、裸露泥地與水線。水位不同，觀察到的區域也會改變。",
+    "walk": "從賞蟹步道入口檢視開放告示，沿架高步道走到視線較開闊的位置，再循原路回入口。",
+    "camera": "在步道上用長焦拍潮溝與螃蟹，低機位仍留在護欄內側。",
+    "localQuestion": "什麼時間比較容易看到螃蟹？",
+    "localAnswer": "優先看退潮前後與步道公告，泥灘露出時再走開放動線。"
   },
   {
     "name": "新竹漁港",
@@ -548,7 +688,12 @@
     "phone": "035366210",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3539",
-    "website": "https://www.cna.com.tw/postwrite/chi/448755"
+    "website": "https://www.cna.com.tw/postwrite/chi/448755",
+    "features": "港池、防波堤和作業碼頭構成漁港的基本格局。從公共岸道可比較漁船區與休憩區如何並存。",
+    "walk": "從南寮港區公共入口抵達，沿遊客可通行的岸道看港池，再依路牌轉往魚鱗天梯。",
+    "camera": "從公共步道取港池和停靠漁船，避免進入卸貨區。",
+    "localQuestion": "從漁港可以接濱海單車嗎？",
+    "localAnswer": "可在南寮一帶接海岸自行車路線，出發前看風勢和租車店營業時段。"
   },
   {
     "name": "港南運河公園",
@@ -567,7 +712,12 @@
     "phone": "03-5216121",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3547",
-    "website": ""
+    "website": "",
+    "features": "運河岸線較為筆直，兩側樹列和水面讓視線延伸。可以和附近海岸開闊、風大的地景一起比較。",
+    "walk": "從海埔路進公園，選一側公共步道沿運河走，再從同一側折返。",
+    "camera": "在岸邊停妥後沿運河取景，前景保留一段岸線。",
+    "localQuestion": "騎車到公園能在哪裡停留？",
+    "localAnswer": "從海岸自行車道轉入後，先找行人休息區停車，留出自行車道。"
   },
   {
     "name": "魚鱗天梯",
@@ -586,7 +736,12 @@
     "phone": "",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3549",
-    "website": "https://www.hccepb.gov.tw/service-05-detail.php?Qid=9593"
+    "website": "https://www.hccepb.gov.tw/service-05-detail.php?Qid=9593",
+    "features": "弧線層層排列，把護岸原本的高差變成一段可從上方看清的幾何地景。浪花與回水會改變下方階梯的狀況。",
+    "walk": "從新港路一側走向上方公共步道，沿海堤換兩個視角，回程接新竹漁港。",
+    "camera": "從上層往側前方斜拍弧線和海平線。浪大或管制時留在步道。",
+    "localQuestion": "一定要走下階梯才拍得到嗎？",
+    "localAnswer": "從上方就可拍整片魚鱗線條；下層濕滑或封閉時請留在公共步道。"
   },
   {
     "name": "海山漁港",
@@ -605,7 +760,12 @@
     "phone": "03-5307105",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3559",
-    "website": "https://www.cna.com.tw/postwrite/chi/448755"
+    "website": "https://www.cna.com.tw/postwrite/chi/448755",
+    "features": "觀海位置望出去可看泥灘、蚵寮與港池。退潮時泥灘範圍更容易辨認，滿潮時可比較水線與港灣。",
+    "walk": "由中華路五段208巷抵達港區，循公共通道走至可開放使用的觀海區。",
+    "camera": "從公共觀海位置斜拍漁港與泥灘的交界，避免進入作業面。",
+    "localQuestion": "和香山濕地應先去哪裡？",
+    "localAnswer": "若想觀察螃蟹，可先按賞蟹步道開放與潮汐排濕地，再接海山漁港。"
   },
   {
     "name": "香山天后宮",
@@ -624,7 +784,12 @@
     "phone": "(03)5374327",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3575",
-    "website": ""
+    "website": "",
+    "features": "廟埕開向聚落道路，從側邊可一起看殿前屋簷、牌匾和居民通行動線。",
+    "walk": "由中華路五段420巷走向廟埕，先停在外圍看屋脊，再依指示進殿。",
+    "camera": "從廟埕側緣拍正殿，避免站在祭拜隊伍正前方。",
+    "localQuestion": "如何和香山站串訪？",
+    "localAnswer": "先用廟名與地址確認入口，再使用地圖步行導航走公共道路接車站。"
   },
   {
     "name": "香山火車站",
@@ -643,6 +808,11 @@
     "phone": "(03)5237441",
     "fee": "",
     "source": "https://tourism.hccg.gov.tw/guide/attractions?item=3576",
-    "website": ""
+    "website": "",
+    "features": "木窗、連續屋簷和偏低的站房尺度有別於新式車站。從站前公共區可直接比較木造外牆和站名標示。",
+    "walk": "在香山站下車後循站內指引出站，先從站前看正面，再沿公共道路走往天后宮。",
+    "camera": "從站前斜向拍屋簷與站名，保留一段木造窗列。",
+    "localQuestion": "要搭哪一種列車？",
+    "localAnswer": "先查臺鐵停靠香山站的區間車班次，再規劃抵達和回程時間。"
   }
 ]

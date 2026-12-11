@@ -3,7 +3,11 @@ import ContentPage from '../../layouts/ContentPage.astro';
 import { NEARBY, nearbyPath } from '../../data/nearby';
 import { SITE } from '../../data/site';
 
-const areas = [...new Set(NEARBY.map((place) => place.area))];
+const areas = [
+  { name: '公園與丘陵', id: 'parks-and-hills' },
+  { name: '竹塹舊城', id: 'old-town' },
+  { name: '香山與南寮海岸', id: 'coast' },
+];
 const title = '青草湖周邊景點｜新竹市區、香山與南寮';
 const schema = {
   '@context': 'https://schema.org',
@@ -27,10 +31,10 @@ const schema = {
   jsonld={[schema]}
 >
   {areas.map((area) => (
-    <section>
-      <h2>{area}</h2>
+    <section id={area.id}>
+      <h2>{area.name}</h2>
       <div class="grid grid--3">
-        {NEARBY.filter((place) => place.area === area).map((place) => (
+        {NEARBY.filter((place) => place.area === area.name).map((place) => (
           <a class="card" href={nearbyPath(place.slug)}>
             <div class="card__media">
               <img src={place.photo} width={place.width} height={place.height} alt={place.name} loading="lazy" decoding="async" />
